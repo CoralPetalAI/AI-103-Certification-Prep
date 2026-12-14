@@ -1,0 +1,31 @@
+# Generated data: never commit it (anyone can recreate it with: python generate_data.py)
+Datasets/
+*.csv
+*.parquet
+*.feather
+*.duckdb
+*.duckdb.wal
+*.xlsx
+*.xls
+*.pkl
+*.zip
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Credentials: never commit tokens or passwords
+.env
+*.pem
+*.key
+
+# Operating system and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
