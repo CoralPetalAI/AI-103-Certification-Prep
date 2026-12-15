@@ -33,7 +33,7 @@ Book a 1:1 session with a Coral Petal AI instructor, ask the Petal Agents on you
 the Slack community. Learn more at [coralpetal.ai](https://coralpetal.ai).
 
 This program prepares you for Microsoft's exam AI-103. Coral Petal AI is not affiliated with or endorsed by Microsoft, and the
-Microsoft Certification comes only from passing Microsoft's exam.
+Microsoft Certification comes only from passing Microsoft's exam. Microsoft and Azure are trademarks of Microsoft Corporation.
 
 ---
 
