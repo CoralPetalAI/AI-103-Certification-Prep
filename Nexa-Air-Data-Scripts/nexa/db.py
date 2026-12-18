@@ -12,7 +12,7 @@ DEFAULT_CSV_DIR = Path(__file__).resolve().parents[2] / "Datasets"
 
 
 def connect(csv_dir=DEFAULT_CSV_DIR, database=":memory:", materialize=False):
-    """Return a DuckDB connection with one view per CSV file (view name = file name).
+    """Return a DuckDB connection with one view per CSV file (view name = file name), in UTC.
 
     materialize=True loads each CSV into a table instead: slower to open, much faster for many queries.
     """
@@ -21,6 +21,7 @@ def connect(csv_dir=DEFAULT_CSV_DIR, database=":memory:", materialize=False):
     if not files:
         raise FileNotFoundError(f"No CSV files in {csv_dir}. Run: python generate_data.py")
     con = duckdb.connect(database)
+    con.execute("SET TimeZone='UTC'")  # every date and hour in the data is UTC: same numbers on every laptop
     kind = "TABLE" if materialize else "VIEW"
     for f in files:
         path = f.as_posix().replace("'", "''")
