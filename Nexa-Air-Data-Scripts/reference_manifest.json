@@ -23,7 +23,7 @@
     },
     "disruption_events": {
       "rows": 61,
-      "sha256": "42afa70fd86fb8114fc3016d70865788af516bf4845408e8f34f5742d3a2783f"
+      "sha256": "62716b0417c2478016546bf5a9ec19c0d6b8b24756671490a7a33b70fbbf242f"
     },
     "crew_members": {
       "rows": 4771,
@@ -63,7 +63,7 @@
     },
     "contact_volume_hourly": {
       "rows": 210240,
-      "sha256": "6e67c5f785a34844bca247dc79c9029f95ec3c5c2e789aaf4777a01a00d1335c"
+      "sha256": "7a8eb966a043a9091865b99a49ac7f9e5a870a6340efca45901ebe32944448a4"
     },
     "contacts": {
       "rows": 175563,
