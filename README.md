@@ -17,12 +17,86 @@ learner resources arrive here before the first lessons open.
 [AI-103 - Developing AI Apps and Agents on Azure Certification Prep - Course Structure.pdf](AI-103%20-%20Developing%20AI%20Apps%20and%20Agents%20on%20Azure%20Certification%20Prep%20-%20Course%20Structure.pdf) lists every course, module and lesson, with the quizzes,
 projects and final exam, in the order you take them.
 
+## Quick start: the Nexa Air data
+
+Lesson 1.5 walks you through these steps. You need Python 3.12 or 3.13.
+
+1. Fork this repository to your own GitHub account and clone your fork.
+2. Create a virtual environment and install the pinned packages:
+   ```
+   python -m venv .venv
+   source .venv/bin/activate          # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+3. Generate the data, then check it:
+   ```
+   python generate_data.py
+   python validate_data.py
+   ```
+   `validate_data.py` ends with "All files match": your data is byte for byte the same as everyone else's, so your
+   answers can be compared with the lessons'.
+
+## The data
+
+`generate_data.py` builds Nexa Air's data into a `Datasets/` folder (about half a minute on a laptop, about 160 MB):
+
+| # | What | Files |
+|---|---|---|
+| 1 | Network and operations, 2025 and 2026 | `airports`, `routes`, `fleet`, `flights`, `disruption_events`, `crew_members`, `crew_duties` |
+| 2 | Travelers and bookings (a 2% sample of November and December 2026 travel) | `travelers`, `bookings`, `booking_segments`, `seat_inventory`, `reprotections`, `refunds` |
+| 3 | Passenger-rights decisions, 2025 and 2026 | `compensation_decisions` |
+| 4 | Contact centers | `contact_volume_hourly`, `contacts` (a 1% sample), `messages` |
+| 5 | Baggage | `bag_reports`, `bag_claims` |
+| 6 | The 2026 policy search tool and three test sets | `policy_search_pilot`, `eval_policy_qa`, `eval_disruption_cases`, `search_relevance_labels` |
+| 7 | Phase 1 records, March and May 2027 | `dryrun_traces.jsonl`, `pilot_calls`, `pilot_eval_scores`, `indexer_runs`, `approvals` |
+| 8 | Documents | `documents/`: the policy library (help pages and PDFs), maintenance and ground-equipment documents, claim packs, engagement documents, a safety test set, service notices and the Azure estate export |
+
+Tables are CSV files (UTF-8, a header row) and one JSON Lines file of trace spans. Times ending in `Z` are UTC.
+Money is in US dollars unless a column or document says otherwise.
+
+## Reading the data
+
+```python
+import sys
+sys.path.insert(0, "Nexa-Air-Data-Scripts")
+from nexa.db import connect
+
+con = connect()                              # one DuckDB view per file in Datasets/
+con.sql("SELECT status, COUNT(*) FROM flights GROUP BY status").show()
+```
+
+## Never commit the data
+
+`Datasets/` is generated, large and identical for everyone, so it stays out of Git: the `.gitignore` files make sure
+of it. Commit your notebooks and code, never the data.
+
+## Options
+
+```
+python generate_data.py --scale 0.2          # a smaller, faster sample for quick experiments
+python generate_data.py --out-dir somewhere  # another output folder
+```
+
+Lessons and quizzes always use the default size and seed.
+
+## How reproducibility works
+
+The generator is a fixed program with a fixed seed and pinned package versions, so it builds the same tables and
+documents on Windows, macOS and Linux. `validate_data.py` compares a fingerprint of every file (images by their
+pixels) with `Nexa-Air-Data-Scripts/reference_manifest.json`. The generator ships compiled: the patterns in the
+data are for you to discover in the lessons.
+
 ## Repository layout
 
 ```
 README.md                     this file
 AI-103 - Developing AI Apps and Agents on Azure Certification Prep - Course Structure.pdf
                               every course, module and lesson, with the quizzes, projects and final exam
+generate_data.py              builds the Nexa Air data into Datasets/
+validate_data.py              checks your data matches everyone else's
+requirements.txt              pinned packages
+Nexa-Air-Data-Scripts/        the compiled data engine, the DuckDB helper and the reference fingerprints
+.github/workflows/            checks the data on Windows, macOS and Linux
 .gitignore                    keeps generated data out of GitHub
 assets/                       logos for this README
 ```
