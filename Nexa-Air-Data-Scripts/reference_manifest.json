@@ -67,11 +67,11 @@
     },
     "contacts": {
       "rows": 175563,
-      "sha256": "3a235d09460c94bcfd3f6162af557e34fd3ac55f4f0abd83ba0269d59b0d2608"
+      "sha256": "397c2cb2cbc57b389eb967533e0c8be961f525ac5ac81aae9429ca0f7d75ea29"
     },
     "messages": {
       "rows": 24000,
-      "sha256": "28a38287f66de5dd90e4019a4d58238966586b5c25f651b05c0a1c75678b3524"
+      "sha256": "e325e6243afe406780ede0a2b23c7e9d2bde99c3ae4a26d43d965098ddf1fc0e"
     },
     "policy_search_pilot": {
       "rows": 3000,

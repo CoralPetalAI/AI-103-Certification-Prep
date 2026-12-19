@@ -8,7 +8,8 @@ Compares row counts and SHA-256 checksums of every data file, and the checksum o
 (images by their pixels), against reference_manifest.json (published for the default seed and scale).
 Then checks that the travel and the messages agree in time: a round trip's return flies 2 to 9 days after
 the outbound, and a message that names a flight and a date was sent after that flight landed (or, for a
-question about a flight still to come, before it left).
+question about a flight still to come, before it left). Last, that what a message states about its booking
+(a rebooking offer and its wait, a refund, a bag, when the traveler flies) agrees with that booking's records.
 """
 import argparse
 import json
@@ -84,6 +85,8 @@ def main():
                  f"with the default seed and scale.")
     if timing_checks(args.data_dir):
         sys.exit("\nThe travel and message times disagree (see above). Re-run generate_data.py.")
+    if record_checks(args.data_dir):
+        sys.exit("\nSome messages disagree with their booking's records (see above). Re-run generate_data.py.")
     print("\nAll files match. Your data is identical to everyone else's.")
 
 
@@ -146,6 +149,118 @@ def timing_checks(data_dir):
                           ("'I flew ... today' messages: the flight had landed", today, wrong_today)):
         print(f"{label:<62}{n:>10,}  {'OK' if not bad else f'{bad:,} disagree'}")
     return off + wrong + wrong_today
+
+
+# What a message states about its booking (data engine final, 19 Dec 2026), in its four languages
+STATES = (
+    ("two days", r"two days later|dos días después|deux jours plus tard|zwei Tage später"),
+    ("rebooked", r"rebooking me so quickly|cambiarme tan rápido|replacé si vite|schnelle Umbuchung"),
+    ("declined", r"don't want the new one|no quiero el nuevo|ne veux pas le nouveau|möchte den neuen nicht"),
+    ("money back", r"money back|devolvieron el dinero|pas été remboursé|Geld immer noch nicht"),
+    ("refunded", r"Got my refund|refund went to the card|recibí el reembolso|reçu mon remboursement|"
+                 r"Erstattung ist angekommen"),
+    ("tomorrow", r"I fly tomorrow"),
+    ("cared", r"took such good care|cuidó muy bien|très bien occupée|toll um meinen Vater"),
+    ("return", r"change my return from"),
+    ("bag missing", r"didn't arrive in|no llegó a|n'est pas arrivée à|nicht in .+? angekommen"),
+    ("bag back", r"bag just arrived|delivering my bag|maleta ya llegó|valise est arrivée|Koffer ist im Hotel"),
+)
+LABEL = {"two days": "'the new one leaves two days later': the offer", "rebooked": "'thanks for rebooking me': the offer",
+         "declined": "'I don't want the new one': the offer", "money back": "'still no money back': offer not taken",
+         "refunded": "'got my refund': an approved refund", "tomorrow": "'I fly tomorrow': a flight the next day",
+         "cared": "'the team took care of my dad': flown, way back ahead",
+         "return": "'change my return': a return still ahead", "bag missing": "'my bag didn't arrive': bag reports",
+         "bag back": "'my bag arrived': bag reports"}
+
+
+def record_checks(data_dir):
+    """Messages that state something about the booking they name, against its records (reprotections, refunds,
+    bag_reports, booking_segments, flights), in UTC. A booking outside the sample has no records; for those only
+    the named flight's own timing is checked. Returns the number of disagreements."""
+    def ts(col):
+        return pd.to_datetime(col.astype(str).str.rstrip("Z").replace("", None))
+
+    def read(t):
+        return pd.read_csv(data_dir / table_file(t), keep_default_na=False)
+
+    msgs = read("messages").merge(read("contacts")[["contact_id", "started_at"]], on="contact_id")
+    sent_all = ts(msgs.started_at)
+    fl = read("flights")
+    fl["dep"], fl["landed"] = ts(fl.sched_dep_utc), ts(fl.actual_arr_utc)
+    flight = fl.set_index("flight_id")
+    seg = read("booking_segments").merge(fl, on="flight_id").sort_values(["pnr", "segment_no"])
+    segs_of = {p: g for p, g in seg.groupby("pnr")}
+    rp = read("reprotections")
+    rp["at"] = ts(rp.offered_at)
+    offers_of = {p: g for p, g in rp.groupby("pnr")}
+    rf = read("refunds")
+    rf["at"] = ts(rf.decided_at)
+    refunds_of = {p: g["at"] for p, g in rf[rf.decision == "approved"].groupby("pnr")}
+    br = read("bag_reports")
+    br["done"] = ts(br.delivered_at)
+    bags_of = {p: g for p, g in br.groupby("pnr")}
+    rules = [(name, re.compile(rx)) for name, rx in STATES]
+    counted, wrong = {}, {}
+    for text, sent in zip(msgs.text, sent_all):
+        rule = next((name for name, rx in rules if rx.search(text)), None)
+        if rule is None:
+            continue
+        pnr = next((t for t in re.findall(r"\b[A-Z0-9]{6}\b", text) if t in segs_of), None)
+        num = re.search(r"Nexa Air (\d+)", text)
+        counted[rule] = counted.get(rule, 0) + 1
+        ok = True
+        if pnr is None:                   # outside the sample: "two days later" must still be ahead of the message
+            if rule == "two days":
+                m = FLIGHT_DATE.search(text)
+                ok = bool(m) and (_printed(m[2], sent) - sent.date()).days >= -1
+        elif rule in ("two days", "money back", "rebooked", "declined"):
+            segs, offers = segs_of[pnr], offers_of.get(pnr, rp.iloc[0:0])
+            if rule in ("two days", "money back"):
+                cx = segs[(segs.status == "canceled") & (segs.flight_number == int(num[1]))]
+                offers = offers[offers.original_flight_id.isin(cx.flight_id)]
+            if rule == "money back":
+                ok = len(offers) > 0 and not offers.accepted.isin([True, "true"]).any()
+            else:
+                made = offers[(offers.offered_flight_id != "") & (offers["at"] <= sent)]
+                new = [flight.loc[int(x)] for x in made.offered_flight_id]
+                ahead = [n.dep > sent for n in new]
+                taken = made.accepted.isin([True, "true"]).tolist()
+                if rule == "two days":
+                    old = [flight.loc[int(x)].flight_date for x in made.original_flight_id]
+                    ok = any(a and (date.fromisoformat(n.flight_date) - date.fromisoformat(o)).days == 2
+                             for a, n, o in zip(ahead, new, old))
+                elif rule == "rebooked":
+                    ok = any(a and t for a, t in zip(ahead, taken))
+                else:
+                    ok = any(not t for t in taken)
+        elif rule == "refunded":
+            ok = bool((refunds_of.get(pnr, pd.Series(dtype="datetime64[ns]")) <= sent).any())
+        elif rule == "tomorrow":
+            segs = segs_of[pnr]
+            nxt = (sent.normalize() + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+            ok = bool(((segs.flight_date == nxt) & (segs.dep > sent)).any())
+        elif rule in ("cared", "return"):
+            segs = segs_of[pnr]
+            later = segs.segment_no.to_numpy()[:, None] < segs.segment_no.to_numpy()[None, :]
+            ahead = (segs.dep > sent).to_numpy()
+            if rule == "return":
+                ok = bool(((segs.segment_no > 1) & (segs.dep > sent)).any())
+            else:
+                flown = (segs.landed <= sent).to_numpy()
+                if "today" in text:
+                    flown &= (segs.landed > sent - pd.Timedelta(hours=24)).to_numpy()
+                ok = bool((later[flown] & ahead[None, :]).any())
+        else:
+            bags = bags_of.get(pnr)          # bag reports are a 2% sample: only a report that exists can disagree
+            if bags is not None:
+                ok = bool(((bags.kind == "delayed") & ~(bags.done <= sent)).any() if rule == "bag missing"
+                          else (bags.done <= sent).any())
+        wrong[rule] = wrong.get(rule, 0) + (not ok)
+    print(f"\n{'what a message states about its booking':<62}{'count':>10}  status")
+    for name, _ in STATES:
+        bad = wrong.get(name, 0)
+        print(f"{LABEL[name]:<62}{counted.get(name, 0):>10,}  {'OK' if not bad else f'{bad:,} disagree'}")
+    return sum(wrong.values())
 
 
 if __name__ == "__main__":
