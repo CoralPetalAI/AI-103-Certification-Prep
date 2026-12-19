@@ -39,23 +39,23 @@
     },
     "bookings": {
       "rows": 106581,
-      "sha256": "725f1530e8384637b809d2cca52ff2cf302fad302cb2c83161a47dd61178358d"
+      "sha256": "ba5f31802841c8554344186aed9a597f8d6080ee2aff828ab81191ab5d45a131"
     },
     "booking_segments": {
-      "rows": 154653,
-      "sha256": "bc5266bd5b86bec10c53fb0728bccc325719cfb814d1ea364cec76ae443860c8"
+      "rows": 151116,
+      "sha256": "02a697271c0c24807f5b65e67845f70cf6fd781fcfb0678e66c05ae699841d5c"
     },
     "seat_inventory": {
-      "rows": 58609,
-      "sha256": "e4d5626b692bc514f52163e669a717e70b1a5374363f2362637c4294b55c9d22"
+      "rows": 58605,
+      "sha256": "499ab266ad1406be04ec774fe85bf1ba049682692f3866e39e689dd65f826cf9"
     },
     "reprotections": {
-      "rows": 6535,
-      "sha256": "8b7c31f33ec57bd41eaf9fa013986bf4b43341d5a9e1dd7d3444b972a61a6085"
+      "rows": 6357,
+      "sha256": "52657e271f0b6315e554fa435e4f1fe48ec9d1f96049fa1c95323d1ad2814e30"
     },
     "refunds": {
-      "rows": 31118,
-      "sha256": "acc808ba4036670d1d6d511cbb54073fa2b53a900de13084110a6760c79b0a07"
+      "rows": 31268,
+      "sha256": "aa02cbdd6031da6e6b8a2665811d11c211b8f7cc9ca9157fb5ada6999e460204"
     },
     "compensation_decisions": {
       "rows": 26726,
@@ -67,11 +67,11 @@
     },
     "contacts": {
       "rows": 175563,
-      "sha256": "35387cfa7c2b6a0c540a25d8ee9bd01ab2f63cb937032aec0e662abb7e8bd340"
+      "sha256": "3a235d09460c94bcfd3f6162af557e34fd3ac55f4f0abd83ba0269d59b0d2608"
     },
     "messages": {
       "rows": 24000,
-      "sha256": "3c6779b4203d1fa9394fb1a1602df2bf016c377ae2f6855295c798688cf467db"
+      "sha256": "28a38287f66de5dd90e4019a4d58238966586b5c25f651b05c0a1c75678b3524"
     },
     "policy_search_pilot": {
       "rows": 3000,
@@ -79,7 +79,7 @@
     },
     "bag_reports": {
       "rows": 5733,
-      "sha256": "b08f4f12fe71213309efa9b72d4923b0148668bcb9ac456793ed4176bc69fc22"
+      "sha256": "ed55c62c6749b46bbc15f9bba6597e8e8e93f3fe7d20b121420146f4896ef9b9"
     },
     "bag_claims": {
       "rows": 2400,
