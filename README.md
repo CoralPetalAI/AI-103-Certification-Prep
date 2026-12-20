@@ -5,16 +5,16 @@
   </picture>
 </p>
 
-# AI-103: Developing AI Apps and Agents on Azure Certification Prep: Nexa Air
+# AI-103: Developing AI Apps and Agents on Azure: Nexa Air
 
-A **Petal Exam Prep** program from the Coral Petal AI Academy. You join Coral Petal AI as an Azure AI engineer on the Nexa Air engagement and build its AI apps and agents in Microsoft Foundry while you prepare for Microsoft's exam AI-103.
+A **Petal Certification Prep** program from the Coral Petal AI Academy. You join Coral Petal AI as an Azure AI engineer on the Nexa Air engagement and build its AI apps and agents in Microsoft Foundry while you prepare for Microsoft's exam AI-103.
 
 This repository becomes your lab workspace for the whole program: the setup guide, the Nexa Air lab files and the
 learner resources arrive here before the first lessons open.
 
 ## Course structure
 
-[AI-103 - Developing AI Apps and Agents on Azure Certification Prep - Course Structure.pdf](AI-103%20-%20Developing%20AI%20Apps%20and%20Agents%20on%20Azure%20Certification%20Prep%20-%20Course%20Structure.pdf) lists every course, module and lesson, with the quizzes,
+[AI-103 - Developing AI Apps and Agents on Azure - Course Structure.pdf](AI-103%20-%20Developing%20AI%20Apps%20and%20Agents%20on%20Azure%20-%20Course%20Structure.pdf) lists every course, module and lesson, with the quizzes,
 projects and final exam, in the order you take them.
 
 ## Quick start: the Nexa Air data
@@ -90,7 +90,7 @@ data are for you to discover in the lessons.
 
 ```
 README.md                     this file
-AI-103 - Developing AI Apps and Agents on Azure Certification Prep - Course Structure.pdf
+AI-103 - Developing AI Apps and Agents on Azure - Course Structure.pdf
                               every course, module and lesson, with the quizzes, projects and final exam
 generate_data.py              builds the Nexa Air data into Datasets/
 validate_data.py              checks your data matches everyone else's
