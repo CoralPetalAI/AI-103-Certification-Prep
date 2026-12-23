@@ -70,9 +70,11 @@ Then deploy the mini. It costs nothing while it's idle:
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
 ```
 
-The command prints a block of JSON when it's done. Look for `"provisioningState": "Succeeded"`. The 50 means 50 requests and 50,000
-tokens a minute, and all the labs of this module use it. If you still have a mini with 10 units from Lab 3.2, the same command
-raises it to 50.
+Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
+`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
+
+The 50 in the deploy command means 50 requests and 50,000 tokens a minute, and all the labs of this module use it. If you still have a
+mini with 10 units from Lab 3.2, the same command raises it to 50.
 
 ## 3. Set the endpoint variable
 
@@ -136,7 +138,8 @@ the PDF:
 | 1 | Wrong deployment name | ________ | ______________________________ |
 | 2 | Token for the wrong audience | ________ | ______________________________ |
 
-A missing role often gives the same code as the second call. That's why you read the message, and not only the code.
+A missing role often gives the same code as the second call. That's why you read the whole message when a call of your own fails. This
+script prints only the code and the error's name.
 
 ## 6. Write down the usage fields
 
@@ -178,8 +181,9 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 5 | `APIConnectionError: Connection error` | The address is wrong. Copy `projectEndpoint` again from the end of setup. If you've cleaned up since, run setup again |
 | 6 | `NotFoundError` with code 404 from `--client` | Check that the deployment is called `gpt-5.4-mini`, and that the endpoint ends with `/api/projects/nexa-air-lab`. If the deployment is new, wait five minutes |
 | 7 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403, from `--client` | Your role isn't active yet. Wait at least five minutes after setup has given it to you, then run the script again |
-| 8 | The deployment fails with `InsufficientQuota`, or with a message about the model's version | See rows 1 to 3 of section 7 in Lab 2.2 |
-| 9 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 8 | `None` instead of a code, or 401 twice, from `--errors` | Something else stopped the calls: your sign-in, the address or your role. Run `--client sdk`, and look up its error in rows 4 to 7 |
+| 9 | The deployment fails with `InsufficientQuota`, or with a message about the model's version | See rows 1 to 3 of section 7 in Lab 2.2 |
+| 10 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

@@ -66,7 +66,8 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-nano --model-name gpt-5.4-nano --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
 ```
 
-Each command prints a block of JSON when it's done. Look for `"provisioningState": "Succeeded"`.
+Look for `"provisioningState": "Succeeded"` in each answer. If one says `Creating`, ask again after a minute, for the nano with its own name:
+`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
 
 | # | Option | What it means here |
 |---|---|---|

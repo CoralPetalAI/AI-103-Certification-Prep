@@ -48,7 +48,10 @@ Open a terminal in the root of your fork, and switch your environment on:
 source .venv/bin/activate
 ```
 
-Then set up your lab in Azure. If it's still there from Lab 4.1, with the mini in it, go to the endpoint variable:
+Every command in this lab is one line. If you're reading the PDF, copy the long ones from
+`Resources/Lab 4.2 - Fields, Stream and Board.md` in your fork.
+
+Now set up your lab in Azure. If it's still there from Lab 4.1, with the mini in it, go to the endpoint variable:
 
 ```bash
 az login
@@ -56,11 +59,14 @@ python labs/lab_env.py setup
 ```
 
 Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
-work. Deploy the mini, and wait for `"provisioningState": "Succeeded"`:
+work. Deploy the mini:
 
 ```bash
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
 ```
+
+Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
+`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
 `<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
@@ -76,9 +82,6 @@ $env:FOUNDRY_PROJECT_ENDPOINT = "<projectEndpoint>"
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="<projectEndpoint>"
 ```
-
-Every command in this lab is one line. If you're reading the PDF, copy the long ones from
-`Resources/Lab 4.2 - Fields, Stream and Board.md` in your fork.
 
 ## 2. Run the twenty messages at none and low
 
@@ -102,7 +105,7 @@ type into the fields of the PDF:
 | 6 | `output_tokens` | 660 | 1,303 | ________ | ________ |
 | 7 | `reasoning_tokens` | 0 | 600 | ________ | ________ |
 
-Now look at the topics that don't match. This prints the message, the model's topic and the topic in the data:
+Now look at the topics that don't match. This prints the message's ID, the model's topic and the topic in the data:
 
 ```bash
 python -c "import json; [print(c['message_id'], '|', c['answer']['topic'], '|', c['truth']['topic']) for c in json.load(open('structured_none.json', encoding='utf-8'))['calls'] if not c['answer']['topic'] == c['truth']['topic']]"
@@ -150,7 +153,7 @@ Deploy the nano, with the same low quota as the mini:
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-nano --model-name gpt-5.4-nano --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
 ```
 
-When it says `Succeeded`, run the same twenty messages on it, and let it read the board too:
+When it says `Succeeded`, or a minute after `Creating`, run the same twenty messages on it, and let it read the board too:
 
 ```bash
 python notebooks/lesson_4_2_model_calls.py structured --deployment gpt-5.4-nano --save structured_nano.json
@@ -191,8 +194,8 @@ Now delete the nano. First look at what's there. This only reads:
 az cognitiveservices account deployment list -g rg-ai103-lab -n <name> --query "[].id" --output tsv
 ```
 
-Each line is the long ID of one deployment. Take the one that ends with `/deployments/gpt-5.4-nano`, and delete only that. The command prints
-nothing when it works:
+Each line is the long ID of one deployment. Take the one that ends with `/deployments/gpt-5.4-nano`, and delete only that. The command doesn't
+ask first, and it prints nothing when it works:
 
 ```bash
 az resource delete --ids "<the long ID>"
@@ -218,7 +221,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 1 | `No module named`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, or a sign-in error | See rows 1 to 4 of section 8 in Lab 4.1 |
 | 2 | `NotFoundError` with code 404 | The script can't find the deployment. Check that it's called `gpt-5.4-mini` or `gpt-5.4-nano`. If it's new, wait five minutes |
 | 3 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
-| 4 | `RateLimitError` with code 429 | Your quota for this minute is used up. Wait a minute, then run the same command again. It starts from the first message |
+| 4 | `RateLimitError` with code 429 | Your quota for this minute is used up. Wait a minute, then run the same command again. It starts from the first message. If the error comes back, your mini may have only 10 units: the deploy command of section 1 sets it to 50 |
 | 5 | A deployment fails with `InsufficientQuota`, or with a message about the model's version | See rows 1 to 3 of section 7 in Lab 2.2. With a smaller capacity you'll see row 4 of this table more often |
 | 6 | `APIConnectionError` or `APITimeoutError` | One call got lost on the way. Run the same command again |
 | 7 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |

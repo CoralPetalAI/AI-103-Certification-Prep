@@ -62,6 +62,9 @@ Open a terminal in the root of your fork, and switch your environment on:
 source .venv/bin/activate
 ```
 
+Every command in this lab is one line. If you're reading the PDF, copy the long ones from
+`Resources/Lab 4.3 - The Policy App.md` in your fork.
+
 Look at the library first. This part runs on your computer:
 
 ```bash
@@ -76,14 +79,14 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. Deploy the mini, and wait for `"provisioningState": "Succeeded"`:
+Setup prints a `name` and a `projectEndpoint`. Deploy the mini:
 
 ```bash
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
 ```
 
-Every command in this lab is one line. If you're reading the PDF, copy the long ones from
-`Resources/Lab 4.3 - The Policy App.md` in your fork.
+Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
+`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
 
 ## 3. Create the search service and the embedding deployment
 
@@ -156,11 +159,13 @@ The answer comes back as JSON. Check three things: `citations` names the section
 `baggage-policy-02` is the second section of `Datasets/documents/policy/baggage-policy.html`. Open that page. Does it say what the
 answer says?
 
-Now ask a question of your own, one you think the policies don't answer. What does the app say?
+Now ask a question of your own, one you think the policies don't answer. Leave out `$` and double quotes, because the terminal
+changes them. What does the app say?
 
 ## 6. Run the whole test set
 
-It takes about three minutes:
+It takes about three minutes. It prints nothing until the end and saves nothing before that, so let it run. When your quota is used up,
+the script waits and asks that question twice more. If that isn't enough, see row 8 of section 9:
 
 ```bash
 python notebooks/lesson_4_3_rag_app.py test-set --save rag_test_set.json
@@ -216,13 +221,15 @@ it starts all of that pipeline's jobs. Section 8 of Lab 4.5 explains why.
 
 ## 8. Delete the index and the service, today
 
-Lab 4.6 asks this search service a question too. If you do both labs today, keep it until then. If not, delete it now:
+Two later steps can use this search service: section 8 of Lab 4.5, and the policy question in Lab 4.6. Both are optional. If you do one of
+them today, keep the service until then. If not, delete it now:
 
 ```bash
 python notebooks/lesson_4_3_rag_app.py delete
 ```
 
-That was the index. Now look for the service. This only reads:
+That was the index. If the command stopped with an error, go on all the same: the index goes with the service, and only the service costs
+money. Now look for the service. This only reads:
 
 ```bash
 az search service list -g rg-ai103-lab --query "[].id" --output tsv
@@ -234,7 +241,8 @@ You should see one line, a long ID that ends with your `<name>-search`. Delete t
 az search service delete --ids "<the long ID>"
 ```
 
-Then list the services again. This time the command should print nothing.
+Then list the services again. This time the command should print nothing. If the line is still there, the service still costs
+money: delete it again, with the whole ID.
 
 The mini costs nothing while it's idle, so you can keep the lab for Lab 4.4. Otherwise clean up everything now. Cleanup deletes the whole
 group `rg-ai103-lab` without asking, and a search service that's still in it:
@@ -253,12 +261,13 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 2 | `IndexError: list index out of range` from `chunks` | The policy pages aren't there. Run `python generate_data.py` in the root of your fork |
 | 3 | `KeyError: 'SEARCH_ENDPOINT'` or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | Set both variables again in this terminal window. See section 3 |
 | 4 | The search service can't be created in East US 2, for example `InsufficientResourcesAvailable` | The region is full: it was for us, too, on December 21, 2026. Use `-l eastus` instead. The rest stays the same |
-| 5 | `Forbidden` from `build`, `ask` or `test-set` | A search role isn't active yet, or one is missing. Wait ten minutes, then try again. This command lists your roles: `az role assignment list --scope <the service's ID> --output table` |
+| 5 | `Forbidden` from `build`, `ask` or `test-set` | A search role isn't active yet, or one is missing. Wait ten minutes, then try again. This command lists your roles, with the long ID from section 8: `az role assignment list --scope "<the long ID>" --output table` |
 | 6 | `NotFoundError` with code 404 | Check the two deployments. They must be called `gpt-5.4-mini` and `text-embedding-3-small` |
 | 7 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your **Foundry User** role isn't active yet. Wait at least five minutes after setup has given it to you |
-| 8 | `RateLimitError` with code 429 in the test set | The run stops, and nothing is saved. Check that your mini has 50 units, wait a minute, and start again |
+| 8 | `RateLimitError` with code 429 in the test set | The run stops, and nothing is saved. Run the deploy command of section 2 again: it sets your mini to 50 units. Wait a minute, and start again |
 | 9 | A deployment fails with `InsufficientQuota` | See rows 1 and 2 of section 7 in Lab 2.2. For the embedding model, 20 units are enough |
-| 10 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 10 | `ServiceRequestError` with `Failed to resolve`, or `APIConnectionError` | An address is wrong, or the connection broke. Check both variables in section 3, then run the command again |
+| 11 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 
