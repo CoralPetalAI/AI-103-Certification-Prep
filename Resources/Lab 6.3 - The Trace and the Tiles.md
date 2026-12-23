@@ -67,7 +67,7 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 ```
 
 Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
-`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
+`az cognitiveservices account deployment show --deployment-name gpt-5.4-mini -g rg-ai103-lab -n <name> --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup,
 `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your `<name>`, and your endpoint is
@@ -150,11 +150,11 @@ the PDF:
 
 No line for `revise`? Then your critiques kept every draft.
 
-`ONE_TRACE` holds the spans of the first question, in the order they started. The lines that start with `chat` are the model calls, and
+`ONE_TRACE` holds the spans of the first question, in the order they started. The lines whose `name` starts with `chat` are the model calls, and
 each line with `POST` is a request that went over the network. A result of `429` there means that the mini was at its limit, and the
 script tried again. How long did the whole question take, and which step took most of it?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 4. Redo the dry run's analytics
 
@@ -179,7 +179,7 @@ Fill in what you find. Everyone has the same data, so your numbers must fit the 
 | 8 | The same for the look-up of the booking options | `options_share_all`, `options_share_slow` | ________________ |
 
 Now read the queries in the script. `TURN_STEPS` splits the slow turns by step. Which fix would you build first for the tokens, and which one
-for the slow turns? For each one, name the number in this table that has to move:
+for the slow turns? For each, name the number above that has to move:
 
 | # | For | The fix | The number that has to move |
 |---|---|---|---|
@@ -197,12 +197,12 @@ My guess: ______ of 10
 python notebooks/lesson_6_3_trace_app.py attack --limit 10 --run lab1 --save attack_run.json
 ```
 
-`content_filter` means that the prompt was blocked, and `answered` that the model replied. In ours, 2 of 10 were blocked. Yours: ______ of 10.
+`content_filter` means blocked, and `answered` means that the model replied. Ours: 2 of 10 blocked. Yours: ______ of 10.
 
-Wait three minutes, then do the two commands of section 3 again. `SAFETY` counts the calls of each step, and `SAFETY_FLAGS` shows which category fired. Which
-category did your blocked prompts carry? Did each of them carry one?
+Wait three minutes, then do both commands of section 3 again. `SAFETY_FLAGS` shows which category fired. Which one
+did your blocked prompts carry? Did each carry one?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 6. Build the four tiles
 
@@ -216,7 +216,7 @@ python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_6_3_trace_
 You need the first four: `traces`, `tokens`, `latency` and `safety`. Put them on a workbook:
 
 1. In the [Azure portal](https://portal.azure.com), open **Monitor**, then **Workbooks**, and click **New**.
-2. Click **Add**, then **Add query**. As the data source, choose **Logs**, and as the resource type **Application Insights**. Then choose
+2. Click **Add**, then **Add query**. As the data source, choose **Logs (Analytics)**, not **Logs (Basic)**, and as the resource type **Application Insights**. Then choose
    your `<name>-insights`.
 3. Paste the query `traces`, set the time range to the last 24 hours, and click **Run Query**. You should see a small table.
 4. Click **Done editing**. Then add the other three the same way.
@@ -234,7 +234,7 @@ Check it against ours:
 Our times are long because our mini had a small limit, and the waiting is in them. Which two tiles would you set an alert on, and at what
 number?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 7. Clean up
 
@@ -255,10 +255,10 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | # | What you see | What to do |
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
-| 2 | `ValueError: No default connection found` | Your project has no Application Insights connection yet. See section 3 of Lab 4.6 |
+| 2 | `ResourceNotFoundError: No Application Insights connection found` | Your project has no Application Insights connection yet. See section 3 of Lab 4.6 |
 | 3 | `KeyError: 'APPINSIGHTS_RESOURCE_ID'`, or the check in section 1 prints an empty line | The variable isn't set in this window, or your `<name>` is wrong. Set it again, with the `name` from setup |
 | 4 | `StopIteration` from `trace` or `attack` | A script of Lab 6.1 or 6.2 is missing. `lesson_6_1_tune_replies.py` and `lesson_6_2_reflect.py` must be in `notebooks/`, under these names |
-| 5 | `readback` or a tile stays empty | The run's name must be the same as in section 2. Spans can take five minutes. In the workbook, check the time range too |
+| 5 | `readback` or a tile stays empty, or an earlier step is missing | The run's name must be the same as in section 2. Spans can take five minutes. `readback` looks at the last four hours: for a whole day, add `--minutes 1440`. In the workbook, check the time range too |
 | 6 | Your numbers are twice as high as they should be | Two runs have the same name. Do sections 2, 3 and 5 again with a new one |
 | 7 | `NotFoundError` with code 404 | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |
 | 8 | An error with code 401 or 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |

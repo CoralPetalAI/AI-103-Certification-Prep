@@ -65,7 +65,7 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 ```
 
 Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
-`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
+`az cognitiveservices account deployment show --deployment-name gpt-5.4-mini -g rg-ai103-lab -n <name> --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup,
 `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your `<name>`, and your endpoint is
@@ -120,7 +120,7 @@ You can type into the fields of the PDF:
 The model writes new replies each time, so your numbers will differ from ours. Now open `run_bare.json`, and read three of
 its replies. Which rule would have helped most?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 3. Fix the examples' language slip
 
@@ -146,7 +146,8 @@ For the first one, replace the line `PROMPTS["fewshot"] = PROMPTS["rules"]` in t
 
 ```python
 PROMPTS["fewshot"] = PROMPTS["rules"] + (
-    "\nThe examples show the tone and the length, not the language. Reply in the language of the last message.")
+    "\nThe examples show the tone and the length, not the language. "
+    "Reply in the language of the last message.")
 ```
 
 The other two are changes to the list `EXAMPLES`: each entry is a message, and the reply you'd want. Save the script, and run it again, into
@@ -167,7 +168,7 @@ Print the table again, and the failed replies with `run_fewshot_2.json` in the c
 The language checks are in the line that each run prints, under `by_check`. And one good run isn't a proof: what would you need to
 see before you trust the change?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 4. Probe temperature
 
@@ -187,7 +188,7 @@ effort low, top_p 0.5: 400 Unsupported parameter: 'top_p' is not supported with 
 The script catches the two errors and goes on. Your app wouldn't, unless you wrote that. So when you change the model or the effort in an
 app, which settings do you look at first?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 5. Try the cap and the dial
 
@@ -212,7 +213,7 @@ Print the table again:
 Open `run_cap40.json`, and read a few replies to the end. Then look at how many checks they passed. What do the five checks miss,
 and what check would you add?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 6. Compare effort none and low
 
@@ -229,7 +230,7 @@ python notebooks/lesson_6_1_tune_replies.py run --prompt rules --effort low --sa
 
 Reasoning tokens cost as much as the ones you can read. What did yours buy?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 7. Write down your settings
 

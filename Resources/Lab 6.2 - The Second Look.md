@@ -64,7 +64,7 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 ```
 
 Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
-`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
+`az cognitiveservices account deployment show --deployment-name gpt-5.4-mini -g rg-ai103-lab -n <name> --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup,
 `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your `<name>`, and your endpoint is
@@ -131,7 +131,7 @@ python -c "import json; [print(q['question_id'], q['question'], 'DRAFT: ' + q['d
 
 No output? Then your critique kept all eleven drafts. Otherwise: which of its problems are real, and which revision wasn't needed?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 3. Grade the steps
 
@@ -160,7 +160,7 @@ python -c "import json; [print(q['question_id'], 'REFERENCE: ' + q['reference'],
 
 Where do you and the judge disagree, and who's right?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 4. Grade the same answers again
 
@@ -189,7 +189,7 @@ In ours, 7 of 44 grades changed. Yours: ______ of 44.
 Your second grading is in the summary that `regrade` prints, under `correct`. The numbers in the lesson are those of our second grading. How big
 must a difference between two ways be, before you'd believe it?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 5. Read one summary of the reasoning
 
@@ -202,7 +202,7 @@ python notebooks/lesson_6_2_reflect.py summary --question PQA-17 --save summary_
 Look for `reasoning_summary`. It's the model's own account, so read it next to the page on UK261. Which sentence in it can you check, and
 which one do you have to take its word for?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 An empty list, `[]`, isn't a mistake of yours. Microsoft says that a summary isn't guaranteed for every request. Run the command once more.
 

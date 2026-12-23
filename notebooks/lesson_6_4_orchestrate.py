@@ -167,8 +167,7 @@ def route(oc):
 
 def router(oc, model="auto"):
     """Lesson 6.1's twenty messages through the Foundry model router (model="auto": Auto, model router without a
-    deployment; or your model-router deployment's name), answered with Lesson 6.1's rules prompt. The response's model
-    field names the model that answered: log it."""
+    deployment; or your model-router deployment's name), answered with Lesson 6.1's rules prompt."""
     tr = load("tune_replies", "tune_replies.py", "lesson_6_1_tune_replies.py")
     rows = []
     for m in tr.messages():

@@ -70,7 +70,7 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 ```
 
 Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
-`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
+`az cognitiveservices account deployment show --deployment-name gpt-5.4-mini -g rg-ai103-lab -n <name> --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup,
 `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your `<name>`, and your endpoint is
@@ -129,7 +129,7 @@ Read each one. Sometimes the router is wrong, and sometimes the label is. You ca
 
 Is routing cheaper for these twenty messages, and by how much?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 3. Change one line
 
@@ -158,7 +158,7 @@ python -c "import json; a, b = [json.load(open(f, encoding='utf-8'))['rows'] for
 
 Do you keep the line? Twenty messages are few. What would you test it on before travelers use it?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 4. Four messages through the front door
 
@@ -187,7 +187,7 @@ went. To have it answered, build the index again with Lab 4.3, set `SEARCH_ENDPO
 
 Which of the four results wait for a person before anything happens?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 5. Audit two years of decisions
 
@@ -205,12 +205,12 @@ Everyone has the same data, so your numbers must fit the ones you heard in the l
 | 1 | Decisions checked | `decisions` | ________________ |
 | 2 | Paid, although no rule covers the flight | `wrong`, `paid_not_covered` | ________________ |
 | 3 | Refused, although the rules make it due | `wrong`, `refused_but_due` | ________________ |
-| 4 | Both in US dollars | `usd` | ________________ |
-| 5 | The routes of the wrong payments | `wrong_paid_routes` | ________________ |
+| 4 | Both in US dollars | `usd` | ________________________________ |
+| 5 | The routes of the wrong payments | `wrong_paid_routes` | ________________________________ |
 
 The advisors had the same rules as you. What would you tell them, in one sentence?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 6. The rules flow against the model alone
 
@@ -236,7 +236,7 @@ python -c "import json; rows = json.load(open('hybrid_run.json', encoding='utf-8
 
 Pick one claim where they don't agree. For which of the two answers can you show an advisor the reason?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 7. Ask the engine about fares
 
@@ -287,7 +287,7 @@ python -c "import sys; sys.path.insert(0, 'notebooks'); from rules_engine import
 
 Last, run the audit of section 5 again, with `--save audit_2.json`. Its numbers mustn't move. Why not?
 
-________________________________________________________________
+My answer: ________________________________________________________________
 
 ## 9. Clean up
 
@@ -311,8 +311,9 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 2 | `FileNotFoundError` that names `run_rules.json` or `run_effort_medium.json` | You aren't in the root of your fork, or that run isn't saved yet. See section 2 |
 | 3 | `StopIteration` | A script of Lab 4.3, 4.4, 6.1 or 6.2 is missing in `notebooks/`, or it has another name |
 | 4 | An error behind the policy door, and `SEARCH_ENDPOINT` is still set | Your search service is gone. Run `door` in a new terminal window, with the environment on and only the variable of section 1 set |
-| 5 | `TypeError` with `notice_days` | The new field isn't in `Flight` yet, or the file isn't saved |
-| 6 | `JSONDecodeError`, `BadRequestError`, an error with code 404, 401 or 403, a run that seems to hang, or trouble with the deployment, setup or cleanup | See rows 3 to 9 of section 8 in Lab 6.2 |
+| 5 | `TypeError` with `unexpected keyword argument 'notice_days'` | The new field isn't in `Flight` yet, or the file isn't saved |
+| 6 | `TypeError` with `not supported between instances of` and `NoneType` | Your rule compares the notice while nobody knows it. See step 3 of section 8: first ask whether the notice is known |
+| 7 | `JSONDecodeError`, `BadRequestError`, an error with code 404, 401 or 403, a run that seems to hang, or trouble with the deployment, setup or cleanup | See rows 3 to 9 of section 8 in Lab 6.2 |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 
