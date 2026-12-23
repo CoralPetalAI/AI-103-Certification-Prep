@@ -84,12 +84,13 @@ it rules out, change the tool.
 ## 4. Plan the search for request 10
 
 Request 10 in the catalog reads: "Search maintenance and ground-equipment documents, including scanned ones." It comes
-from the VP Operations Control Center. The documents are in `Datasets/documents/maintenance`. Open a few of them, and try to
-select a line of text in each.
+from the VP Operations Control Center. The documents are in `Datasets/documents/maintenance`. Open a few of them, both
+`.pdf` and `.png` files. Which ones hold text, and which ones are only a picture of a page? On a Mac, you may be able to
+select words in a picture too. That's your Mac reading the picture: the file itself holds no text.
 
-Then fill in your plan:
+Then fill in your plan. You can type into the fields of the PDF:
 
-| # | Decide | Your choice | Why |
+| # | Decide | Your choice | Why, in a few words |
 |---|---|---|---|
 | 1 | Retrieval: keyword, vector or hybrid | ______________ | ________________________________________ |
 | 2 | With the semantic ranker, or without | ______________ | ________________________________________ |
@@ -106,9 +107,9 @@ Keep your plan. You come back to these documents in Module 9.
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named` and a name | Your environment is off, or you're not in the root of your fork. See section 1 |
+| 1 | `No module named` and a name, or `command not found: python` | Your environment is off, or you're not in the root of your fork. See section 1 |
 | 2 | `No such file or directory`, and a path that starts with `Datasets` | Run `python generate_data.py` in the root of your fork (Lesson 1.5) |
-| 3 | `SyntaxError` after your change | Every choice needs its quotes, and a comma at the end |
+| 3 | `SyntaxError` or `KeyError` after your change | Every choice needs its quotes, and a comma at the end. Each `# why:` needs a line of its own |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

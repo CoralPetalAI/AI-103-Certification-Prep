@@ -108,7 +108,7 @@ Cleanup deletes the whole group `rg-ai103-lab` without asking:
 python labs/lab_env.py cleanup
 ```
 
-Wait for the last line, `nothing left from the labs`.
+It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
 > [!TIP]
 > Lab 2.2 needs the same setup. If you do it in the same sitting, clean up once, at the end of Lab 2.2.
@@ -120,7 +120,8 @@ Wait for the last line, `nothing left from the labs`.
 | 1 | `No such file or directory`, and a path that starts with `Datasets` | Go to the root of your fork. If there's no `Datasets` folder, run `python generate_data.py` (Lesson 1.5) |
 | 2 | `list-models failed` | Copy the name again from the end of setup, and check that you're signed in: `az login` |
 | 3 | `The Azure CLI isn't installed` | Follow section 2.3 of the Setup Guide, then open a new terminal |
-| 4 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 4 | `command not found: python` | Your environment is off. Switch it on, as in section 1 |
+| 5 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

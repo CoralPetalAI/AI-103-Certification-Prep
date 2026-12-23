@@ -25,16 +25,20 @@ BRIEFS = {"disruption": "agent-brief-disruption.md", "baggage": "agent-brief-bag
 
 # Our choices (D1.1.3 retrieval and indexing; D1.1.4 memory, tools and knowledge).
 CHOICES = {
-    "disruption": {"retrieval": "hybrid + semantic ranker", "memory": "conversation only (short-term)",
+    "disruption": {"retrieval": "hybrid + semantic ranker",
+                   "memory": "conversation only (short-term)",
                    "tools": "OpenAPI tools for flights and bookings, behind a toolbox (MCP endpoint)",
                    "knowledge": "Foundry IQ knowledge base: the policy library"},
-    "baggage": {"retrieval": "none: it reads what the traveler sends", "memory": "conversation only (short-term)",
+    "baggage": {"retrieval": "none: it reads what the traveler sends",
+                "memory": "conversation only (short-term)",
                 "tools": "Content Understanding and Speech as tools; a function for the draft-claim store",
                 "knowledge": "none"},
-    "policy": {"retrieval": "hybrid + semantic ranker, with citations", "memory": "none",
+    "policy": {"retrieval": "hybrid + semantic ranker, with citations",
+               "memory": "none",
                "tools": "the knowledge base as its one search tool; a function for the rules engine",
                "knowledge": "Foundry IQ knowledge base: the policy library"},
-    "status": {"retrieval": "none: status comes from the flight status API", "memory": "none",
+    "status": {"retrieval": "none: status comes from the flight status API",
+               "memory": "none",
                "tools": "a read-only OpenAPI tool for flight status; Translator",
                "knowledge": "none"},
 }
