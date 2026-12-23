@@ -24,8 +24,9 @@ status, let a reviewer check a draft, and cut a group chat short. The whole lab 
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran the handoff, the sequential check and the group chat with this script on December 20, 2026, on a Mac, in a project of our own. We
-> tested the fourth agent of section 4 and the round limit of section 6 with a stand-in for the model. We haven't run them on a real one.
+> We ran the handoff, the sequential check and the group chat with this script on December 20, 2026, on a Mac, in a project of our own.
+> We tested the fourth agent of section 4 and the round limit of section 6 with a stand-in for the model. We haven't run them on a real
+> one, and we haven't run anything on Windows or Linux.
 
 ## 1. Before you start
 
@@ -63,7 +64,7 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 ```
 
 Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
-`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
+`az cognitiveservices account deployment show --deployment-name gpt-5.4-mini -g rg-ai103-lab -n <name> --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
 `<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
@@ -209,7 +210,8 @@ flight` and `"back, hand off to` become three:
                                 "status_agent. Don't answer booking questions yourself. " + CLOCK
 ```
 
-**Change 4, the places that use the agents.** `agents` now returns four, so three functions need a new line. In `handoff`:
+**Change 4, the places that use the agents.** `agents` now returns four, so three functions change. In `handoff`, these lines
+take the place of five, from `triage, rebooking, refund = agents(` to the line that starts with `replies = [`:
 
 ```python
         triage, rebooking, refund, status = agents(client, api, msg["language"])

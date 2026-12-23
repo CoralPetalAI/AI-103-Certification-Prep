@@ -26,16 +26,17 @@ extras let Foundry run the tools itself: the API and its MCP server in Azure, an
 | 10 | [If something goes wrong](#10-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran sections 3 to 6 on December 19, 2026, on a Mac, and the agents of sections 7 and 8 on December 21 and 23, in a project of our own.
-> `azd up`, the checks of 7.2 and the start of `azd down` ran on December 23, from a clean copy of these files. Three things we haven't run. The commands of
-> 7.3 and 7.4 as they stand here: our agents called an app that we had deployed with the Azure CLI. The sign-in without a key in section
-> 8: it follows Microsoft Learn, and our run used a key. And anything on Windows or Linux.
+> We ran sections 3 to 6 on December 19, 2026, on a Mac, and the agents of sections 7 and 8 on December 21 and 23, in a project of our
+> own. `azd up`, the checks of 7.2 and `azd down` ran on December 23, from a clean copy of these files. Four things we
+> haven't run. Your corrected `local_time()` with a real model: we tested it with a stand-in. The commands of 7.3 and 7.4 as they stand
+> here: our agents called an app that we had deployed with the Azure CLI. The sign-in without a key in section 8: it follows Microsoft
+> Learn, and our run used a key. And anything on Windows or Linux.
 
 ## 1. What it costs
 
 | # | Part | Price | Until when |
 |---|---|---|---|
-| 1 | Sections 3 to 6 | Less than one cent for the mini. One cent for two scanned pages ($5.00 per 1,000 pages). File search has its own charges, as in Lab 5.2 | You delete the store in section 6 |
+| 1 | Sections 3 to 6 | Less than one cent for the mini. One cent for two scanned pages ($5.00 per 1,000 pages). Less than a third of a cent for each search of the policies, as in Lab 5.2 | You delete the store in section 6 |
 | 2 | Section 7, optional | $0.17 a day for a small registry. The app costs nothing while nobody calls it. Less than one cent for the mini | `azd down`, in section 7.6 |
 | 3 | Section 8, optional | **$0.101 an hour** for the search service, about $2.40 a day. Less than one cent for the models | You delete the service in section 8 |
 
@@ -77,7 +78,7 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 ```
 
 Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
-`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
+`az cognitiveservices account deployment show --deployment-name gpt-5.4-mini -g rg-ai103-lab -n <name> --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
 `<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
@@ -176,7 +177,7 @@ Then the same analyzer as a tool. A small agent for the claims team calls it, an
 python notebooks/lesson_5_3_tool_catalog.py claim-agent --save claim_agent_run.json
 ```
 
-Did the agent point out what looks misread? One sentence in its instructions asks for that. Find it in the script, in `main()`.
+Did the agent point out what looks misread? What in the script makes it do that, or not? Look at this command's part of `main()`.
 
 ## 6. Add the local_time function
 
@@ -371,7 +372,8 @@ files, and run the two `az rest` commands again.
 
 ### 7.6 Take it down
 
-First the two connections, because `azd down` doesn't know them:
+First the two connections, because `azd down` doesn't know them. If you haven't made them, or your lab is already gone, skip these two
+commands:
 
 ```bash
 az cognitiveservices account project connection delete -g rg-ai103-lab -n <name> --project-name nexa-air-lab --connection-name nexa-air-api
@@ -398,8 +400,8 @@ azd down
 azd prints the group's name and what's in it, and then `Total resources to delete: 5`. Those are your four, and the group itself. Read
 the name once more. The question at the end has No as its answer if you only press Enter, so type `y`.
 
-The app and the registry go quickly. The environment takes much longer, so leave the window open until azd is done. Then this must print
-`false`:
+The app and the registry go quickly. The Container Apps environment goes last, and takes much longer: `azd down` took about 26 minutes in
+our run on December 23. Leave the window open until azd is done. Then this must print `false`:
 
 ```bash
 az group exists -n rg-nexa-air-tools
@@ -413,8 +415,9 @@ still in it.
 You need the index of Lab 4.3 and its search service. You deleted both that day, so build them again: do sections 3 and 4 of Lab 4.3, and come
 back. **From then on, the service costs $0.101 an hour.**
 
-**Step 1, two roles.** This time it's not you who searches, but your Foundry resource. It has an identity of its own, and Microsoft Learn asks for two
-roles for it. Run these one after the other:
+**Step 1, four roles.** This time it's not you who searches, but Foundry. Your Foundry resource has an identity of its own, and so does
+your project in it. Microsoft's pages don't agree on which of the two signs in to the search service, so give both the same two roles.
+First the resource. Run these one after the other:
 
 ```bash
 az role assignment create --assignee-object-id $(az cognitiveservices account show -g rg-ai103-lab -n <name> --query identity.principalId --output tsv) --assignee-principal-type ServicePrincipal --role "Search Index Data Contributor" --scope $(az search service show -g rg-ai103-lab -n <name>-search --query id --output tsv)
@@ -424,8 +427,18 @@ az role assignment create --assignee-object-id $(az cognitiveservices account sh
 az role assignment create --assignee-object-id $(az cognitiveservices account show -g rg-ai103-lab -n <name> --query identity.principalId --output tsv) --assignee-principal-type ServicePrincipal --role "Search Service Contributor" --scope $(az search service show -g rg-ai103-lab -n <name>-search --query id --output tsv)
 ```
 
-**Step 2, the connection.** Save this as `search_connection.json` in the root of your fork, with your `<name>` in it. There's no key in it, so it
-may stay there:
+Then the project, with the same two roles:
+
+```bash
+az role assignment create --assignee-object-id $(az cognitiveservices account project show -g rg-ai103-lab -n <name> --project-name nexa-air-lab --query identity.principalId --output tsv) --assignee-principal-type ServicePrincipal --role "Search Index Data Contributor" --scope $(az search service show -g rg-ai103-lab -n <name>-search --query id --output tsv)
+```
+
+```bash
+az role assignment create --assignee-object-id $(az cognitiveservices account project show -g rg-ai103-lab -n <name> --project-name nexa-air-lab --query identity.principalId --output tsv) --assignee-principal-type ServicePrincipal --role "Search Service Contributor" --scope $(az search service show -g rg-ai103-lab -n <name>-search --query id --output tsv)
+```
+
+**Step 2, the connection.** Save this as `search_connection.json` in the root of your fork, with your `<name>` in it. There's no key in
+it, so it may stay there:
 
 ```json
 {
@@ -458,8 +471,8 @@ The difference: ________________________________________________________________
 az cognitiveservices account project connection delete -g rg-ai103-lab -n <name> --project-name nexa-air-lab --connection-name nexa-policy-search
 ```
 
-Then the index and the service, as in section 8 of Lab 4.3: list the services, delete yours by its full ID, and list them again. The two
-roles go with it.
+Then the index and the service, as in section 8 of Lab 4.3: list the services, delete yours by its full ID, and list them again. The
+four roles go with it.
 
 ## 9. Clean up
 
@@ -484,7 +497,7 @@ or `crnexaair`, that's section 7: do 7.6 now.
 | # | What you see | What to do |
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, a sign-in error, or `Connection error` | See rows 1 to 5 of section 8 in Lab 4.1 |
-| 2 | `ConnectionError` with `port=8050` in it | The booking API isn't running. Start it, as in section 2 |
+| 2 | `ConnectionError` with `port=8050` in it, or `JSONDecodeError` from `mcp-local` | The booking API isn't running. Start it, as in section 2 |
 | 3 | An error with code 401 or 403, or `HTTPError` with one of them | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
 | 4 | `NotFoundError` with code 404 | Does it name a vector store? The one in `store.json` is deleted: build it again, as in section 6. If not, your mini may be only minutes old, even if it said `Succeeded`: wait five minutes, and try again |
 | 5 | `azd up` says that a namespace isn't registered | Register it with `az provider register -n <namespace> --wait`, for example `Microsoft.App`. Then run `azd up` again |
@@ -492,9 +505,11 @@ or `crnexaair`, that's section 7: do 7.6 now.
 | 7 | The agent of 7.4 says that it can't look the flight up | Ask for `/health` again, then run the command again: the app may have been asleep. If it still fails, compare the address (7.5) and the key in both files (7.3) |
 | 8 | `ResourceNotFoundError` from one of the agents in 7.4 or section 8 | The name after `--connection` isn't in your project. List the connections, as in 7.3 |
 | 9 | The app is in `rg-ai103-lab` after all | Don't run `azd down`. Clean up with section 9: it deletes the whole lab, the app too |
-| 10 | `search-agent` stops with an error about access, or finds nothing | The roles of step 1 may need ten minutes. Then check the address in `search_connection.json` |
+| 10 | `search-agent` stops with an error about access, or finds nothing | The roles of step 1 may need ten minutes. Did you run all four commands? Then check the address in `search_connection.json` |
 | 11 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 12 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 13 | `All connection attempts failed`, or `MCPError`, from `mcp-local` | The MCP server wasn't ready after four seconds. Run the command again. Does it still fail? Then another program is using port 8051: stop that one first |
+| 14 | `environment already exists` from `azd env new` | You've done section 7 before. Is everything from that day deleted, as in 7.6? Then run `azd env remove nexa-air-tools`, answer with `y`, and run `azd env new` again |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

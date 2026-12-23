@@ -25,8 +25,9 @@ the advisor's limit, and watch what happens when the booking system keeps failin
 | 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran the rebooking, the refund, the run around the agent and the chaos profile with this script on December 20, 2026, on a Mac, in a
-> project of our own. We tested your own yes or no of section 5 with a stand-in for the model: we haven't refused a proposal with a real one.
+> We ran the rebooking, the refund, the run around the agent and the chaos profile with this script on December 20, 2026, on a Mac, in
+> a project of our own. We tested your own yes or no of section 5 with a stand-in for the model: we haven't refused a proposal with a
+> real one. We haven't run anything on Windows or Linux.
 
 ## 1. Before you start
 
@@ -64,7 +65,7 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 ```
 
 Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
-`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
+`az cognitiveservices account deployment show --deployment-name gpt-5.4-mini -g rg-ai103-lab -n <name> --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
 `<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
@@ -302,12 +303,12 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named`, `can't open file`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, or a sign-in error | See rows 1 to 4 of section 8 in Lab 4.1 |
+| 1 | `No module named`, `can't open file`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, a sign-in error, or `Connection error` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `ConnectionError` with `port=8050` in it | The booking API isn't running. Start it, as in section 1 |
 | 3 | The API stops with `address already in use`, or on Windows with `only one usage of each socket address` | It's still running in another window, without the faults. Stop that one with `Ctrl+C`, and start it again |
 | 4 | Section 4 shows one try for each call, all with 200 | The API counts its faults from its start, and only with `--faults`. Stop it, start it as in section 1, and run the rebooking again. In section 7, do the same with `chaos` |
 | 5 | `IndentationError` | The spaces in front of your lines in `person_decides` are wrong. Copy the block from the Markdown file |
-| 6 | `IndexError: list index out of range`, or `KeyError: 'refund_id'` | The tool never ran: you typed `n`, or the agent asked something instead of calling it. Read the chat that the run printed, and run it again |
+| 6 | `IndexError: list index out of range`, or `KeyError: 'refund_id'` | The tool never ran: you typed `n`, or the agent asked something instead of calling it. Read the chat that the run printed, and run it again. Was it your second `fallback`? Then the API had used up its faults, and the rebooking worked: start the API again with `--faults chaos` first |
 | 7 | An error with code 404 | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes, even if it said `Succeeded` |
 | 8 | An error with code 401 or 403 that stops the script | Your role isn't active yet. Wait at least five minutes after setup has given it to you. A 403 inside the chat is the booking API at work |
 | 9 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |

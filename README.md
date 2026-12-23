@@ -61,7 +61,7 @@ Python 3.13.
 | 6 | The 2026 policy search tool and three test sets | `policy_search_pilot`, `eval_policy_qa`, `eval_disruption_cases`, `search_relevance_labels` |
 | 7 | Phase 1 records, March and May 2027 | `dryrun_traces.jsonl`, `pilot_calls`, `pilot_eval_scores`, `indexer_runs`, `approvals` |
 | 8 | Documents | `documents/`: the policy library (help pages and PDFs), maintenance and ground-equipment documents, claim packs, engagement documents, a safety test set, service notices and the Azure estate export |
-| 9 | A sample form | `samples/itemized-claim-sheet.pdf`: an itemized claim sheet with a table and tick boxes, for Lesson 9.5 (a sample, not a claim) |
+| 9 | A sample form | `samples/itemized-claim-sheet.pdf`: an itemized claim sheet with a table and checkboxes, for Lesson 9.5 (a sample, not a claim) |
 
 As its last step the script adds the media pack for Modules 7 to 9: 199 photos, 6 masks for editing photos, 6 clips and
 40 customer calls in `Datasets/media/`, one download of 87 MB from this repository's Releases page. If the pack can't be

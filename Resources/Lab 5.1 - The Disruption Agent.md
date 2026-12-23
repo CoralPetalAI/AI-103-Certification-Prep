@@ -25,7 +25,7 @@ give the agent one more tool, and change one of its rules. Our run cost half a c
 
 > [!NOTE]
 > We ran the agent with this script on December 19, 2026, on a Mac, in a project of our own. We tested the code of sections 5 and 6
-> against the API, with a stand-in for the model: we haven't run the agent with them yet.
+> against the API, with a stand-in for the model: we haven't run the agent with them yet. We haven't run anything on Windows or Linux.
 
 ## 1. Before you start
 
@@ -63,7 +63,7 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 ```
 
 Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
-`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
+`az cognitiveservices account deployment show --deployment-name gpt-5.4-mini -g rg-ai103-lab -n <name> --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
 `<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:

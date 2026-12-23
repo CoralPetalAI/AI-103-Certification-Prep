@@ -25,16 +25,16 @@ what broke in Nexa Air's dry run, and what you'd fix first.
 | 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran the tracing, the evaluators and the error analysis with these scripts on December 19 and 20, 2026, on a Mac, in a project of our
-> own. We haven't clicked through the portal steps of sections 4 and 5, so a name on your screen may differ. We tested the way the commands
-> follow each other in your fork with a stand-in for the model and the judge.
+> We ran the tracing, the evaluators and the error analysis with these scripts on December 19 and 20, 2026, on a Mac, in a project of
+> our own. We haven't clicked through the portal steps of sections 4 and 5, so a name on your screen may differ. We tested the way the
+> commands follow each other in your fork with a stand-in for the model and the judge. We haven't run anything on Windows or Linux.
 
 ## 1. What it costs
 
 | # | What | Price | When you pay |
 |---|---|---|---|
 | 1 | The mini, as your agent and as the judge | About 30 cents. In our run, seven cents went to the ten answers, and 23 cents to the two scorings | Each time you run section 6 |
-| 2 | File search | Its own charges, as in Lab 5.2 | For each search, and by the day until you delete the store, at the end of section 6 |
+| 2 | File search | About 3 cents: up to $2.75 for 1,000 searches, and ours did ten. The store is small enough to be free | For each search, in section 6 |
 | 3 | Application Insights and its workspace | $0 for this lab | By the gigabyte of logs. The first 5 GB each month are free |
 
 Section 7 needs no Azure at all. You can do it first, or alone.
@@ -76,7 +76,7 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 ```
 
 Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
-`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
+`az cognitiveservices account deployment show --deployment-name gpt-5.4-mini -g rg-ai103-lab -n <name> --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
 `<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
@@ -126,8 +126,8 @@ for its spans. The end of the command looks up the ID of your Application Insigh
 python notebooks/lesson_5_6_trace_agent.py read --save trace_run.json --resource $(az monitor app-insights component show -g rg-ai103-lab -a <name>-insights --query id --output tsv)
 ```
 
-No lines yet? Wait two more minutes, and run it again. Each line is one span: its milliseconds, its name, and for a model call the tokens in
-and out. You can type into the fields of the PDF:
+No lines yet? Wait two more minutes, and run it again. Each line is one span: its milliseconds, its name, and for a model call or the
+whole agent the tokens in and out. You can type into the fields of the PDF:
 
 | # | What | Ours | Yours |
 |---|---|---|---|
@@ -141,9 +141,9 @@ Our look-up was the first one since the API had started. Now do both commands on
 
 It's ____________________, because ________________________________________________.
 
-The travelers' messages stay out of the trace, because of `enable_sensitive_data=False` in the script. One detail still gets through. Look at
-the request to the booking API: its address ends with `?last_name=Wolf`, and the address goes into the span. What would you change before
-real travelers come?
+The travelers' messages stay out of the trace, because of `enable_sensitive_data=False` in the script. One detail still gets through.
+Look at the request to the booking API. Your terminal shows only its path, but the span holds the whole address, and that one ends with
+`?last_name=Wolf`. What would you change before real travelers come?
 
 I would ________________________________________________________________.
 
@@ -236,7 +236,7 @@ python notebooks/lesson_5_6_evaluate_agent.py evaluate --save agent_eval.json
 Your numbers won't be exactly ours: the judge is a model too. If a small difference matters to you, copy the file and score the copy again
 before you act on it. That's 9 to 15 cents each time.
 
-Now delete the store, because it costs money by the day:
+Now delete the store. Yours is small enough to be free, but a big one costs money every day:
 
 ```bash
 python notebooks/lesson_5_2_policy_agent.py delete-store --store store.json
@@ -307,7 +307,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `ConnectionError` with `port=8050` in it | The booking API isn't running. Start it, as in section 2 |
 | 3 | `No Application Insights connection string found`, and an `AttributeError` with `force_flush` at the end | Your project has no Application Insights connection. See section 2 |
-| 4 | `ValueError: No value for given attribute` from `read` | The command got no resource ID. Check your `<name>`, and that `az` is signed in |
+| 4 | `argument --resource: expected one argument`, or `ValueError: No value for given attribute`, from `read` | The command got no resource ID. Check your `<name>`, and that `az` is signed in |
 | 5 | `read` still prints nothing after ten minutes | Send the message again with `run`, and use the new trace. If you're not the owner of the subscription, you may also need the role **Log Analytics Reader** on your Application Insights |
 | 6 | `NotFoundError` with code 404 that names a vector store | The store in `store.json` is deleted. Build it again, as in section 5, and run the `local-time` command again too: the agent has to know the new store |
 | 7 | `StopIteration` from `collect` | Your project has no version of the agent yet. Run both commands of section 5 |

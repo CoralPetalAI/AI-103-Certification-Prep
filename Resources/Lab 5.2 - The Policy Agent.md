@@ -9,8 +9,8 @@
 
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 5.2
 
-Give the disruption agent Nexa Air's policies, and hold two chats with it. Then ask it something the policies don't cover, and see if it
-says so. Our run cost less than three cents of tokens, and you do two.
+Give the disruption agent Nexa Air's policies, and hold two chats with it. Then ask it something the policies don't cover, and see if
+it says so. Our run cost less than three cents of tokens, and you do two to four. The searches cost a cent or two more.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -23,8 +23,9 @@ says so. Our run cost less than three cents of tokens, and you do two.
 | 7 | [If something goes wrong](#7-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We built the store and ran both chats with this script on December 19, 2026, on a Mac, in a project of our own. We haven't asked the agent the question of
-> section 4. We only searched the policies for an answer, as you do there, and found none.
+> We built the store and ran both chats with this script on December 19, 2026, on a Mac, in a project of our own. We haven't asked the
+> agent the question of section 4. We only searched the policies for an answer, as you do there, and found none. We haven't run
+> anything on Windows or Linux.
 
 ## 1. Before you start
 
@@ -62,7 +63,7 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 ```
 
 Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
-`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
+`az cognitiveservices account deployment show --deployment-name gpt-5.4-mini -g rg-ai103-lab -n <name> --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
 `<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
@@ -106,8 +107,9 @@ python notebooks/lesson_5_2_policy_agent.py build-store --save store.json
 vector store nexa-policy-library: 11 files, completed
 ```
 
-From now on, file search has its own charges, on top of the tokens: one for each search, and one for the storage, by the day. Our store
-holds only 84 KB. The current prices are on Azure's pricing page for Foundry Agent Service.
+From now on, file search has its own charges, on top of the tokens. A thousand searches cost up to $2.75, so one costs less than a
+third of a cent. The storage costs $0.11 a day for each gigabyte, but the first gigabyte is free, and our store holds only 84 KB. We
+read these prices on December 23, 2026, on Azure's pricing page for Azure OpenAI.
 
 You wrote no code that cuts the pages, embeds them or searches them. In Lab 4.3 you did all three. What did you give up for that?
 
@@ -145,12 +147,12 @@ The model writes its own replies and its own search queries, so yours will diffe
   `arguments`. Where did the agent get them from?
 - **The new chat.** What does the agent still know there?
 
-The sentence behind the answer: ________________________________________________________________
+The sentence, its first words: ________________________________________________________________________________________________________________________
 
 ## 4. Ask something the policies don't cover
 
 A traveler with an allergy asks about peanuts. That question matters, and a model can easily make up a friendly answer. First make sure
-that the policies really say nothing. This searches all eleven pages for two words:
+that the policies say nothing. This searches all eleven pages for two words:
 
 ```bash
 python -c "import sys; sys.path.insert(0, 'notebooks'); from lesson_4_3_rag_app import load_library; print([c['id'] for c in load_library() for word in ('peanut', 'allerg') if word in c['content'].lower()])"
@@ -188,12 +190,12 @@ say the same thing in other words.
 
 My question: ________________________________________________________________
 
-The agent answered: ________________________________________________________________
+The agent answered: ________________________________________________________________________________________________________________________
 
 ## 5. Delete the store
 
-You're done with the store, so stop its daily charge. This deletes the store and the uploaded copies of the pages, and nothing on your
-computer:
+You're done with the store. Yours is small enough to be free, but a big one costs money every day, so make this a habit. This deletes
+the store and the uploaded copies of the pages, and nothing on your computer:
 
 ```bash
 python notebooks/lesson_5_2_policy_agent.py delete-store --store store.json
