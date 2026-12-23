@@ -19,7 +19,7 @@ projects and final exam, in the order you take them.
 
 ## Quick start: the Nexa Air data
 
-Lesson 1.5 walks you through these steps. You need Python 3.12 or 3.13.
+Lesson 1.5 walks you through these steps. You need Python 3.13.
 
 1. Fork this repository to your own GitHub account and clone your fork.
 2. Create a virtual environment and install the pinned packages:
@@ -104,6 +104,9 @@ AI-103 - Developing AI Apps and Agents on Azure - Course Structure.pdf
 generate_data.py              builds the Nexa Air data into Datasets/ and adds the media pack
 validate_data.py              checks your data matches everyone else's
 requirements.txt              pinned packages
+Resources/                    the setup guide and the study plan template (Markdown and PDF)
+labs/lab_env.py               checks your tools, creates your budget and lab, and cleans up (Lesson 1.4)
+notebooks/                    the lesson scripts, starting with the first look at the data (Lesson 1.5)
 Nexa-Air-Data-Scripts/        the compiled data engine, the DuckDB helper, the reference fingerprints and the media file list
 .github/workflows/            checks the data on Windows, macOS and Linux
 .gitignore                    keeps generated data out of GitHub
