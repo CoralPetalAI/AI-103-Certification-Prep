@@ -30,8 +30,8 @@ you there. Lesson P3.2 explains the approach. There are no results in here, beca
 
 > [!NOTE]
 > We ran our own solution on December 22, 2026, on a Mac. We tested the starter on December 23, 2026, with a stand-in that gives our saved
-> answers back, not with live Azure services. So your screen may differ from the words here. If a step stops, look in section 13 first,
-> then ask the Petal Agent or your instructor.
+> answers back, not with live Azure services. We haven't tried this project on a Windows or Linux computer. So your screen may differ from
+> the words here. If a step stops, look in section 13 first, then ask the Petal Agent or your instructor.
 
 ## 1. The request
 
@@ -187,6 +187,7 @@ python projects/p3/intake_assistant.py claims
 ```
 
 **Check yourself:** do your complete and incomplete claims add up to 2,400? How far is this from nine in ten, before you've built anything?
+If a claim gives no report number, can you still find its report and its booking?
 
 ## 5. Step 2: Forms and receipts
 
@@ -323,7 +324,7 @@ python projects/p3/intake_assistant.py pii
 Now join it all in `complete()`, first for the 240 packs, then for all the claims of 2026. The order matters:
 
 1. **Fill what the records hold.** If a claim has no bag tag but names its report, the report look-up has the tag. Nobody has to ask the
-   traveler.
+   traveler. On a pack, the report number isn't one of the form's fields: look for it in `form_text()`.
 2. **One claim per bag.** Take the claims in the order they were filed. A second claim on the same bag tag joins the first. You combine it,
    and you never reject it.
 3. **Ask for the rest.** Use your rules from step 1 again. What's still missing, only the traveler can send. Your draft says what to ask for.
@@ -365,6 +366,9 @@ A draft gets the first state that fits:
 | 3 | `a person checks first` | Nothing is missing, but at least one field needs a person |
 | 4 | `ready today` | Everything is there, and no field is in doubt |
 
+A call gives no bank details, so they're missing on its draft. There's one exception to the order: a call that doesn't lead to exactly one bag
+report goes to a person first, because until then nobody knows what's missing.
+
 Then write `handoff()`. It sends each draft to the draft-claim store with `api().post("/baggage/claims", ...)`, and with an idempotency key,
 as in Lesson 5.5. Test the store as well: send one draft twice, then send one with the status `approved`. What does it answer?
 
@@ -385,7 +389,7 @@ Write `projects/p3/memo.md` for someone who has two minutes:
 1. **The answer**, in the first two lines: does it reach nine in ten, or doesn't it? Then one line of evidence.
 2. **Your five answers**, one line each.
 3. **One chart**: the claims as filed and the same claims with your assistant, bars from zero, with the bar of 90%. `matplotlib` is in your
-   environment. Save the picture in `projects/p3`, and put it on the page.
+   environment. Save the picture as a PNG in `projects/p3`, and put it on the page.
 4. **What the test can't tell you**, in plain words.
 5. **What you'd change, and what you need** from the Director of Baggage Services.
 
@@ -429,10 +433,10 @@ Wait for the last line, `nothing left from the labs`. Your code, your saved resu
 | 3 | `... isn't in your fork yet` | A script of an earlier lab is missing. Sync your fork, as in section 3 |
 | 4 | `... isn't there yet. Run this step with --azure` | Nothing is saved for this step so far. Run it with `--azure --limit 2` first |
 | 5 | `FOUNDRY_PROJECT_ENDPOINT isn't set` | A new terminal window doesn't know it. Set it again, as in section 3 |
-| 6 | `Azure answered 401` or `403` | Run `az login` again. If setup is only minutes old, wait five minutes for your role |
-| 7 | HTTP 404 with `DeploymentNotFound` | The mini isn't deployed, or it has another name than `DEPLOYMENT` in the starter |
-| 8 | `Azure answered 400` with a schema in the text | In a strict schema, every field is in `required`, and `additionalProperties` is `False` (Lab 4.2) |
-| 9 | You changed `screen()`, and the result stays the same | The old answers are saved. Delete that step's file in `projects/p3/saved`, then run it with `--azure` again. That costs the same once more |
+| 6 | `Azure answered 401` or `403`, or in step 4 an error with code 401 or 403 | Run `az login` again. If setup is only minutes old, wait five minutes for your role |
+| 7 | `NotFoundError` with code 404, in step 4 | If your mini is new, wait five minutes and try again. If it isn't, check that it's there, and that it's called `gpt-5.4-mini`, like `DEPLOYMENT` in the starter |
+| 8 | `BadRequestError` with code 400, and `schema` in the text | In a strict schema, every field is in `required`, and `additionalProperties` is `False` (Lab 4.2) |
+| 9 | You changed `screen()`, `personal()` or the call's schema or instructions, and some answers stay the same | The starter asks Azure only for what isn't saved yet, so the ones from `--limit 2` stay old. Delete that step's file in `projects/p3/saved`, then run it with `--azure` again. That costs the same once more |
 | 10 | `422` from the draft-claim store | It takes drafts only. That's right |
 | 11 | The check finds a data file or a key | Move the file out of the fork, or take the key out of your code. Sign in with `az login` instead |
 
