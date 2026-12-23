@@ -115,7 +115,7 @@ AI-103 - Developing AI Apps and Agents on Azure - Course Structure.pdf
 generate_data.py              builds the Nexa Air data into Datasets/ and adds the media pack
 validate_data.py              checks your data matches everyone else's
 requirements.txt              pinned packages
-Resources/                    the setup guide and the study plan template (Markdown and PDF)
+Resources/                    the setup guide, the study plan template and the lab guides (Markdown and PDF)
 labs/lab_env.py               checks your tools, creates your budget and lab, and cleans up (Lesson 1.4)
 notebooks/                    the lesson scripts, starting with the first look at the data (Lesson 1.5)
 Nexa-Air-Data-Scripts/        the compiled data engine, the DuckDB helper, the reference fingerprints and the media file list
