@@ -1,0 +1,331 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/coral-petal-ai-academy-dark.svg">
+    <img alt="Coral Petal AI Academy" src="../assets/coral-petal-ai-academy-light.svg" width="320">
+  </picture>
+</p>
+
+# Lab 3.3: The Platform as Code
+
+**AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 3.3
+
+Compile the lesson's template, preview it, provision it with the Azure Developer CLI, and let a pipeline in your fork do the
+same. The template and its two deployments cost nothing while they're idle. You pay only when the pipeline asks the agent its one
+question, and that's a small fraction of a cent.
+
+| # | Section | Lesson |
+|---|---|---|
+| 1 | [Before you start](#1-before-you-start) | 1.4 |
+| 2 | [Compile the template](#2-compile-the-template) | 3.3.3 |
+| 3 | [Preview it with what-if](#3-preview-it-with-what-if) | 3.3.4 |
+| 4 | [Provision it with azd](#4-provision-it-with-azd) | 3.3.5 |
+| 5 | [Set up the pipeline](#5-set-up-the-pipeline) | 3.3.6 |
+| 6 | [Push a change](#6-push-a-change) | 3.3.6, 3.3.8 |
+| 7 | [Add the agent](#7-add-the-agent) | 3.3.7 |
+| 8 | [Clean up](#8-clean-up) | 1.4.8 |
+| 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
+
+> [!NOTE]
+> We've compiled these files, but we haven't deployed them with azd since we fixed the two errors that stopped our last run. We
+> also haven't run the pipeline of sections 5 to 7 from start to finish. What you see may differ from the words here.
+
+## 1. Before you start
+
+- Your fork from Lesson 1.4, the Azure CLI and the Azure Developer CLI. You don't need the Nexa Air data here.
+- These four files. If they aren't in your fork yet, open your fork on GitHub, click **Sync fork**, then **Update branch**, and run
+  `git pull`.
+
+  | # | File | What it is |
+  |---|---|---|
+  | 1 | `infra/main.bicep` | The template: the Foundry resource, its project, two deployments and a role |
+  | 2 | `infra/main.parameters.json` | Fills in the template's values from your azd environment |
+  | 3 | `azure.yaml` | Names the azd project and points to `infra` |
+  | 4 | `.github/workflows/foundry-cicd.yml` | The pipeline |
+
+Open a terminal in the root of your fork, and switch your environment on:
+
+**Windows**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Mac and Linux**
+
+```bash
+source .venv/bin/activate
+```
+
+Then set up your lab in Azure. If it's still there from Lab 3.2, skip this step:
+
+```bash
+az login
+python labs/lab_env.py setup
+```
+
+Setup prints a `name` and a `projectEndpoint`. You need both below. Every command in this lab is one line. If you're reading the PDF,
+copy the commands from `Resources/Lab 3.3 - The Platform as Code.md` in your fork.
+
+## 2. Compile the template
+
+This runs on your computer. The first time, the Azure CLI installs Bicep before it starts:
+
+```bash
+az bicep build --file infra/main.bicep
+```
+
+No output means no mistakes. The command also writes the compiled template to `infra/main.json`. You don't need that file, and Git
+ignores it.
+
+Open `infra/main.bicep` in VS Code and find the settings you wrote down in Lab 3.2. Each row of `deployments` holds a name, a model,
+its version, the type and the capacity. The loop under `modelDeployments` adds the upgrade option and the guardrail.
+
+## 3. Preview it with what-if
+
+The second row of `deployments` is an image model, and it needs two free units of quota. Check yours first. This only reads:
+
+```bash
+az cognitiveservices usage list --location eastus2 --query "[?contains(name.value, 'gpt-image-2.6-flare')].{name:name.value, used:currentValue, limit:limit}" --output table
+```
+
+If `Limit` minus `Used` is less than 2, or if there's no row at all, delete the line that starts with
+`{ name: 'gpt-image-2.6-flare'` from `infra/main.bicep` and save the file. Without the quota, Azure refuses the whole template.
+The rest of the lab works without this model.
+
+Now preview the template against your lab group. What-if changes nothing, and it's free:
+
+```bash
+az deployment group what-if -g rg-ai103-lab --template-file infra/main.bicep --parameters foundryName=<name>
+```
+
+Read each line that starts with a sign:
+
+| # | Sign | What you should find | Is it real? |
+|---|---|---|---|
+| 1 | `+`&nbsp;Create | The deployments your lab doesn't have yet | Yes |
+| 2 | `~`&nbsp;Modify | Your Foundry resource, with values such as `properties.associatedProjects` and `properties.defaultProject` | No, that's noise: the service fills these in |
+| 3 | `~`&nbsp;Modify | The same resource, with lines that start with `tags.` | Yes: this command passes no tags, so the template would take yours away. azd passes them in section 4 |
+| 4 | `~`&nbsp;Modify | Your project `nexa-air-lab`, or a deployment that's still there from Lab 3.2 | Read each property. The ones the service fills in are noise |
+
+Now look for drift. Setup gave you the **Foundry User** role by hand, in Lesson 1.4. Preview the template again, and this time
+let it give you the same role:
+
+```bash
+az deployment group what-if -g rg-ai103-lab --template-file infra/main.bicep --parameters foundryName=<name> developerPrincipalId=$(az ad signed-in-user show --query id --output tsv)
+```
+
+There's one more `+` line, a role assignment. You already have that role, so a real deployment would stop with
+`RoleAssignmentExists`. That's why you leave this value empty in the next section.
+
+## 4. Provision it with azd
+
+Let the Azure Developer CLI use the sign-in you already have:
+
+```bash
+azd config set auth.useAzCliAuth true
+```
+
+This prints your subscription's ID:
+
+```bash
+az account show --query id --output tsv
+```
+
+Create an azd environment for your lab, and fill in the values the parameters file asks for:
+
+```bash
+azd env new ai103-lab --subscription <subscription-id> --location eastus2
+azd env set AZURE_RESOURCE_GROUP=rg-ai103-lab
+azd env set AZURE_FOUNDRY_NAME=<name>
+azd env set AZURE_DEVELOPER_PRINCIPAL_ID=
+```
+
+The last one stays empty on purpose. Check all of them with `azd env get-values`. They're stored in the folder `.azure`, which
+stays out of Git.
+
+Preview once more, this time with azd. It takes a minute or two:
+
+```bash
+azd provision --preview
+```
+
+Then provision. It takes a few minutes, and costs nothing until something uses the deployments:
+
+```bash
+azd provision
+```
+
+Check what's there now:
+
+```bash
+az cognitiveservices account deployment list --query "[].{name:name, type:sku.name, units:sku.capacity}" --output table -g rg-ai103-lab -n <name>
+```
+
+You should see `gpt-5.4-mini` with 10 units, and the image model with 2 if you kept its line.
+
+## 5. Set up the pipeline
+
+### 5.1 Turn on Actions
+
+Open your fork on GitHub and click **Actions**. If workflows are off, turn them on with the button there. This lab's workflow is
+**Foundry platform CI/CD**. The other one, **Validate data**, never touches Azure.
+
+### 5.2 Let azd make the identity
+
+This command creates the pipeline's identity, its federated credential for your fork, and variables on GitHub. It costs nothing.
+Microsoft still labels it Beta:
+
+```bash
+azd pipeline config --provider github --principal-role Contributor
+```
+
+Without `--principal-role`, the identity could also hand out roles, and this pipeline doesn't need that. Contributor covers your
+whole subscription, so section 8 shows you how to remove it.
+
+azd asks questions along the way:
+
+| # | If it asks or offers | Choose |
+|---|---|---|
+| 1 | To sign in to GitHub | Yes, with the account that owns your fork |
+| 2 | How the pipeline signs in to Azure | The federated option (OpenID Connect), never client credentials |
+| 3 | To add a workflow file of its own | No. Your fork has the lesson's |
+| 4 | To commit and push your changes | No, not yet |
+
+### 5.3 Check the variables
+
+On GitHub, open your fork's **Settings**, then **Secrets and variables**, then **Actions**, and the tab **Variables**. The
+workflow needs these six. Add the ones azd didn't make:
+
+| # | Variable | Value |
+|---|---|---|
+| 1 | `AZURE_CLIENT_ID` | The client ID of the new identity. azd sets it |
+| 2 | `AZURE_TENANT_ID` | `az account show --query tenantId --output tsv` prints it |
+| 3 | `AZURE_SUBSCRIPTION_ID` | The ID from section 4 |
+| 4 | `AZURE_LOCATION` | `eastus2` |
+| 5 | `AZURE_RESOURCE_GROUP` | `rg-ai103-lab` |
+| 6 | `AZURE_FOUNDRY_NAME` | Your `<name>` |
+
+They're names and IDs, not passwords.
+
+## 6. Push a change
+
+**When does the workflow run?** Not on every push. Its `paths:` line names the platform's and the agent's files. A push to `main` starts it
+only if it changes `azure.yaml`, the workflow file itself, or something in `infra` or `nexa-triage`. Push a notebook, and nothing
+happens. To start it without a change, open **Actions**, then **Foundry platform CI/CD**, and click **Run workflow**.
+
+1. In `infra/main.bicep`, change the mini's `capacity: 10` to `capacity: 12`, and save the file.
+2. Commit the change and push it:
+
+   ```bash
+   git add infra/main.bicep
+   git commit -m "Raise the mini to 12 units"
+   git push
+   ```
+
+3. Open **Actions** on GitHub, then the run with your commit's message, then the job `platform`. Read the step **Preview the
+   changes** first. The step after it provisions them.
+4. When the job is done, run the last command of section 4 again. The mini has 12 units now, and nobody touched the portal.
+
+The second job, `agent`, says that it was skipped. It waits for section 7.
+
+## 7. Add the agent
+
+1. Install azd's Foundry extension:
+
+   ```bash
+   azd extension install microsoft.foundry
+   ```
+
+2. In the root of your fork, create the project file for the triage agent:
+
+   ```bash
+   azd ai agent init --kind prompt
+   ```
+
+   When it asks, name the agent `nexa-triage`, and choose your lab's project, `nexa-air-lab`, and your deployment, `gpt-5.4-mini`.
+   For the instructions, take the text of `INSTRUCTIONS` in `notebooks/lesson_3_2_triage_agent.py`.
+3. Check that the file `nexa-triage/azure.yaml` is there. The pipeline's second job works in the folder `nexa-triage`.
+4. Give the pipeline's identity the **Foundry User** role on your Foundry resource, so that it may create agents. The long code is
+   the role's ID, the same as in the template:
+
+   ```bash
+   az role assignment create --assignee <AZURE_CLIENT_ID> --role 53ca6127-db72-4b80-b1b0-d745d6d5456d --scope $(az cognitiveservices account show -g rg-ai103-lab -n <name> --query id --output tsv)
+   ```
+
+5. This prints your project's resource ID:
+
+   ```bash
+   az cognitiveservices account project show -g rg-ai103-lab -n <name> --project-name nexa-air-lab --query id --output tsv
+   ```
+
+   Add two more variables, in the same place as in section 5.3. The second job starts only when the first of them exists:
+
+   | # | Variable | Value |
+   |---|---|---|
+   | 1 | `AZURE_AI_PROJECT_ID` | The resource ID you just printed |
+   | 2 | `FOUNDRY_PROJECT_ENDPOINT` | The `projectEndpoint` from setup |
+
+6. Push the agent. Its one question to the mini costs a small fraction of a cent:
+
+   ```bash
+   git add nexa-triage
+   git commit -m "Add the triage agent"
+   git push
+   ```
+
+Watch the second job. Its last step, **Check it answers**, passes when the agent gives an answer. Then change one sentence of the
+instructions and push again: the pipeline deploys a new version.
+
+## 8. Clean up
+
+Cleanup deletes the whole group `rg-ai103-lab` without asking: the Foundry resource, the deployments and the agent.
+
+```bash
+python labs/lab_env.py cleanup
+```
+
+It takes a few minutes. Wait for the last line, `nothing left from the labs`.
+
+> [!WARNING]
+> Don't clean up with `azd down`. It deletes the whole group too, but the lab script also purges the Foundry resource, so its
+> name is free for your next lab.
+
+The pipeline's identity isn't in that group, so it stays. It costs nothing. Decide now:
+
+- **You're going on to the first project:** keep the identity and the variables, because its pipeline signs in the same way. Don't
+  push changes in `infra` while your lab is cleaned up. The **Foundry User** role went with the Foundry resource: after your next
+  setup, give it to the identity again, as in section 7.
+- **You're done with pipelines for now:** remove the identity's role on your subscription, then the identity itself. On GitHub, delete
+  the variable `AZURE_CLIENT_ID`. Without it, the workflow skips both jobs.
+
+  ```bash
+  az role assignment delete --scope /subscriptions/<subscription-id> --assignee <AZURE_CLIENT_ID>
+  az ad app delete --id <AZURE_CLIENT_ID>
+  ```
+
+## 9. If something goes wrong
+
+| # | What you see | What to do |
+|---|---|---|
+| 1 | `InsufficientQuota` | The message names the model. For the image model, see section 3. For the mini, use a smaller `capacity` |
+| 2 | `RoleAssignmentExists` | Run `azd env set AZURE_DEVELOPER_PRINCIPAL_ID=` with nothing after the sign, then provision again. Just trying again doesn't help |
+| 3 | `RequestConflict`, "Another operation is in progress" | Wait a minute, then provision again |
+| 4 | `715-123420`, "unusual activity" | Azure's automatic fraud protection stopped the deployment. Don't delete and create things again: that makes it look worse. Try again later. If it stays, open a support request in the Azure portal |
+| 5 | `environment already exists` | You've done this lab before. Run `azd env select ai103-lab`, then the `azd env set` lines |
+| 6 | `azd` isn't found | Follow section 2.4 of the Setup Guide, then open a new terminal |
+| 7 | `requires interactive input` from `azd pipeline config` | Run it in a normal terminal window, not from a script or an AI assistant |
+| 8 | You pushed, but there's no run | Actions is still off, or your push changed none of the files in section 6 |
+| 9 | Both jobs are skipped | `AZURE_CLIENT_ID` is missing from the tab **Variables**. See section 5.3 |
+| 10 | The sign-in step fails | The federated credential doesn't match your fork or its `main` branch. Run `azd pipeline config` again |
+| 11 | The second job can't find `nexa-triage` | The folder must be in the root of your fork, with that name, and pushed |
+| 12 | The second job stops with an error about permission or access | The role from section 7 isn't active yet. Wait at least five minutes, then click **Re-run failed jobs** |
+| 13 | `Author identity unknown` when you commit | Run the two `git config` commands that Git prints, with your own name and email address, then commit again |
+| 14 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+
+Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
+
+This program prepares you for Microsoft's exam AI-103. Coral Petal AI is not affiliated with or endorsed by Microsoft.
+
+---
+
+<sub>© 2026 Coral Petal AI. All rights reserved.</sub>

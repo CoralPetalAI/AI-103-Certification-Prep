@@ -1,0 +1,78 @@
+# Lesson 3.3: Nexa Air's Foundry platform and its triage agent, deployed from the main branch.
+# A push to main runs it when one of the files under `paths:` changed. You can also start it by hand in the Actions tab.
+# Lab 3.3 in Resources/ walks you through it.
+#
+# Repository variables (Settings > Secrets and variables > Actions > Variables; none of them is a secret):
+#   both jobs    AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID, AZURE_LOCATION, AZURE_RESOURCE_GROUP,
+#                AZURE_FOUNDRY_NAME
+#   the agent    AZURE_AI_PROJECT_ID, FOUNDRY_PROJECT_ENDPOINT
+# Without AZURE_CLIENT_ID both jobs are skipped; without AZURE_AI_PROJECT_ID only the agent's job is. The identity
+# behind AZURE_CLIENT_ID needs a federated credential for this repository's main branch, and roles on the resource
+# group and the project. `azd pipeline config` creates the identity, its federated credential and variables.
+name: Foundry platform CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths: ["infra/**", "azure.yaml", "nexa-triage/**", ".github/workflows/foundry-cicd.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # GitHub OIDC: Azure trusts this workflow's token, so no secret is stored anywhere
+
+concurrency:
+  group: foundry-platform
+  cancel-in-progress: false
+
+env:
+  AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+  AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+  AZURE_ENV_NAME: ci
+
+jobs:
+  platform:
+    if: vars.AZURE_CLIENT_ID != '' # skipped until the pipeline is set up
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Azure/setup-azd@v2
+      - name: Sign in with GitHub OIDC
+        run: azd auth login --client-id "$AZURE_CLIENT_ID" --tenant-id "$AZURE_TENANT_ID" --federated-credential-provider github --no-prompt
+      - name: Create the azd environment
+        run: |
+          azd env new "$AZURE_ENV_NAME" --subscription "$AZURE_SUBSCRIPTION_ID" --location "$AZURE_LOCATION" --no-prompt
+          azd env set AZURE_RESOURCE_GROUP "${{ vars.AZURE_RESOURCE_GROUP }}"
+          azd env set AZURE_FOUNDRY_NAME "${{ vars.AZURE_FOUNDRY_NAME }}"
+      - name: Preview the changes
+        run: azd provision --preview --no-prompt
+      - name: Provision the Foundry resource, project and deployments
+        run: azd provision --no-prompt
+
+  agent:
+    needs: platform
+    if: vars.AZURE_AI_PROJECT_ID != '' # skipped until the agent has its project file
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./nexa-triage # the agent's own azd project, made with `azd ai agent init --kind prompt`
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Azure/setup-azd@v2
+      - name: Install the Foundry extension
+        run: azd extension install microsoft.foundry --no-prompt
+      - name: Sign in with GitHub OIDC
+        run: azd auth login --client-id "$AZURE_CLIENT_ID" --tenant-id "$AZURE_TENANT_ID" --federated-credential-provider github --no-prompt
+      - name: Point azd at the project
+        run: |
+          azd env new "$AZURE_ENV_NAME" --subscription "$AZURE_SUBSCRIPTION_ID" --location "$AZURE_LOCATION" --no-prompt
+          azd env set AZURE_AI_PROJECT_ID "${{ vars.AZURE_AI_PROJECT_ID }}"
+          azd env set FOUNDRY_PROJECT_ENDPOINT "${{ vars.FOUNDRY_PROJECT_ENDPOINT }}"
+      - name: Deploy the agent (a new version)
+        run: azd deploy --all --no-prompt
+      - name: Check it answers
+        run: |
+          azd ai agent show nexa-triage --no-prompt
+          azd ai agent invoke nexa-triage "My Nexa Air 214 flight was canceled." --new-conversation --timeout 120 --no-prompt > /dev/null

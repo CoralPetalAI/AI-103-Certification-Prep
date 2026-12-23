@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+# Lesson 3.3: the Azure Developer CLI project for Nexa Air's Foundry platform. `azd provision` deploys infra/main.bicep
+# into the resource group in AZURE_RESOURCE_GROUP (a resource-group-scoped deployment), with the values in
+# infra/main.parameters.json. The agents get their own azd projects (`azd ai agent init`), deployed by the pipeline.
+name: nexa-air-foundry
+infra:
+  provider: bicep
+  path: infra
+  module: main
