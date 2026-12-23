@@ -1,6 +1,6 @@
 """The media pack: the photos, clips and calls of Modules 7 to 9, the same files for everyone.
 
-generate_data.py calls media_step() last. It downloads the pack from the student repository's release page, or reads a
+generate_data.py calls media_step() last. It downloads the pack from this repository's Releases page, or reads a
 zip you already have, and checks every file against media/media_public_manifest.json. When all files are already there
 and match, nothing is downloaded.
 """

@@ -38,7 +38,7 @@ Lesson 1.5 walks you through these steps. You need Python 3.12 or 3.13.
 
 ## The data
 
-`generate_data.py` builds Nexa Air's data into a `Datasets/` folder (about half a minute on a laptop, about 165 MB):
+`generate_data.py` builds Nexa Air's data into a `Datasets/` folder (one to two minutes on a laptop, about 165 MB):
 
 | # | What | Files |
 |---|---|---|
