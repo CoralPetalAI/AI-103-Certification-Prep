@@ -206,7 +206,7 @@ Everyone has the same data, so your numbers must fit the ones you heard in the l
 | 2 | Paid, although no rule covers the flight | `wrong`, `paid_not_covered` | ________________ |
 | 3 | Refused, although the rules make it due | `wrong`, `refused_but_due` | ________________ |
 | 4 | Both in US dollars | `usd` | ________________________________ |
-| 5 | The routes of the wrong payments | `wrong_paid_routes` | ________________________________ |
+| 5 | The routes of the wrong payments | `wrong_paid_routes` | ______________________________________ |
 
 The advisors had the same rules as you. What would you tell them, in one sentence?
 
