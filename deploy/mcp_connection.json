@@ -1,0 +1,8 @@
+{
+  "properties": {
+    "category": "RemoteTool",
+    "target": "https://<your-container-app>.azurecontainerapps.io/mcp",
+    "authType": "CustomKeys",
+    "credentials": { "keys": { "x-api-key": "<your NEXA_AIR_KEY>" } }
+  }
+}
