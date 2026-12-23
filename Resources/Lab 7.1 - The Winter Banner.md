@@ -276,8 +276,8 @@ My answer: ________________________________________________________________
 
 ## 8. Clean up
 
-Keep `quality.json`, `reference.json` and the pictures in `notebooks/out/` on your computer. Lesson 11.3's lab reads them again. Git leaves that
-folder out of your commits.
+Keep `quality.json`, `reference.json` and the pictures in `notebooks/out/` on your computer: Lab 7.6 and Lesson 11.3's lab use them again.
+Git leaves that folder out of your commits.
 
 Are you doing Lab 7.2 today? Then keep the lab and both deployments: they cost nothing while they're idle. Clean up at the end of the last
 lab you do.
