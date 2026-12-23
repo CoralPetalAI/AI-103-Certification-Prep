@@ -1,5 +1,5 @@
 # AI-103: Developing AI Apps and Agents on Azure: Nexa Air
-# Python 3.12 or 3.13
+# Python 3.13 (the data scripts also run on 3.12)
 # Versions are pinned on purpose: random-number output can change between NumPy/pandas
 # releases, so pinned versions + the same seed = identical data for every student.
 

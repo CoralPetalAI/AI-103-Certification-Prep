@@ -9,8 +9,8 @@
 
 A **Petal Certification Prep** program from the Coral Petal AI Academy. You join Coral Petal AI as an Azure AI engineer on the Nexa Air engagement and build its AI apps and agents in Microsoft Foundry while you prepare for Microsoft's exam AI-103.
 
-This repository becomes your lab workspace for the whole program: the setup guide, the Nexa Air lab files and the
-learner resources arrive here before the first lessons open.
+This repository is your lab workspace for the whole program. Start with the
+[Setup Guide](Resources/Setup%20Guide.md). The files for later lessons arrive here before those lessons open.
 
 ## Course structure
 
@@ -19,15 +19,26 @@ projects and final exam, in the order you take them.
 
 ## Quick start: the Nexa Air data
 
-Lesson 1.5 walks you through these steps. You need Python 3.12 or 3.13.
+The [Setup Guide](Resources/Setup%20Guide.md) explains steps 1 and 2 (Lesson 1.4). Lesson 1.5 covers step 3. You need
+Python 3.13.
 
 1. Fork this repository to your own GitHub account and clone your fork.
-2. Create a virtual environment and install the pinned packages:
+2. Create a virtual environment and install the pinned packages.
+
+   Mac and Linux:
    ```
-   python -m venv .venv
-   source .venv/bin/activate          # Windows: .venv\Scripts\activate
+   python3.13 -m venv .venv
+   source .venv/bin/activate
    pip install -r requirements.txt
    ```
+
+   Windows:
+   ```
+   py -3.13 -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+
 3. Generate the data, then check it:
    ```
    python generate_data.py
@@ -77,13 +88,13 @@ of it. Commit your notebooks and code, never the data.
 
 ## Options
 
-```
-python generate_data.py --scale 0.2          # a smaller, faster sample for quick experiments
-python generate_data.py --out-dir somewhere  # another output folder
-python generate_data.py --no-media           # without the media pack
-python generate_data.py --extras-only        # only the sample form and the media pack, your tables and documents stay as they are
-python generate_data.py --media-zip PATH     # the media pack from a zip you already downloaded
-```
+| # | Command | What it does |
+|---|---|---|
+| 1 | `python generate_data.py --scale 0.2` | Builds a smaller, faster sample for quick experiments |
+| 2 | `python generate_data.py --out-dir somewhere` | Uses another output folder |
+| 3 | `python generate_data.py --no-media` | Leaves out the media pack |
+| 4 | `python generate_data.py --extras-only` | Adds only the sample form and the media pack. Your tables and documents stay as they are |
+| 5 | `python generate_data.py --media-zip PATH` | Takes the media pack from a zip you already downloaded |
 
 Lessons and quizzes always use the default size and seed.
 
@@ -104,6 +115,9 @@ AI-103 - Developing AI Apps and Agents on Azure - Course Structure.pdf
 generate_data.py              builds the Nexa Air data into Datasets/ and adds the media pack
 validate_data.py              checks your data matches everyone else's
 requirements.txt              pinned packages
+Resources/                    the setup guide and the study plan template (Markdown and PDF)
+labs/lab_env.py               checks your tools, creates your budget and lab, and cleans up (Lesson 1.4)
+notebooks/                    the lesson scripts, starting with the first look at the data (Lesson 1.5)
 Nexa-Air-Data-Scripts/        the compiled data engine, the DuckDB helper, the reference fingerprints and the media file list
 .github/workflows/            checks the data on Windows, macOS and Linux
 .gitignore                    keeps generated data out of GitHub
@@ -112,7 +126,7 @@ assets/                       logos for this README
 
 ## Getting help
 
-Book a 1:1 session with a Coral Petal AI instructor, ask the Petal Agents on your student dashboard, or post in
+Book a 1:1 session with a Coral Petal AI instructor, ask the Petal Agent on your student dashboard, or post in
 the Slack community. Learn more at [coralpetal.ai](https://coralpetal.ai).
 
 This program prepares you for Microsoft's exam AI-103. Coral Petal AI is not affiliated with or endorsed by Microsoft, and the

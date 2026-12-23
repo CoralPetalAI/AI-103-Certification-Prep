@@ -1,10 +1,21 @@
 """Generate the Nexa Air dataset as CSV files.
 
 Usage:
-    python generate_data.py                      # the course data (seed 1030)
-    python generate_data.py --scale 0.2          # smaller, faster dataset for a quick test
-    python generate_data.py --extras-only        # only the sample form and the media pack, data untouched
-    python generate_data.py --media-zip PATH     # the media pack from a zip you already have; --no-media skips it
+
+The course data (seed 1030):
+    python generate_data.py
+
+A smaller, faster dataset for a quick test:
+    python generate_data.py --scale 0.2
+
+Only the sample form and the media pack, data untouched:
+    python generate_data.py --extras-only
+
+The media pack from a zip you already have:
+    python generate_data.py --media-zip PATH
+
+The course data without the media pack:
+    python generate_data.py --no-media
 
 Writes one CSV per table to the Datasets folder (next to this script), plus manifest.json, draws the sample
 form, then adds the media pack (87 MB, downloaded once) and checks every file in it.
