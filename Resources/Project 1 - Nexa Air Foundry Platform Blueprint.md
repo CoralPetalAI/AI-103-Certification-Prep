@@ -166,7 +166,7 @@ ask for a tool first? What does that say about the number of calls in a conversa
 Write `demand()` first. It runs on your data and costs nothing:
 
 1. Count the 2026 conversations of US web chat and app messaging, month by month, from `contact_volume_hourly`. Use `offered`, not
-   `answered`: the agent will also meet the travelers who gave up waiting. Find the average month and the busiest one.
+   `handled`: the agent will also meet the travelers who gave up waiting. Find the average month and the busiest one.
 2. Find the disruption days, from `flights`: the days when more than 8% of departures were canceled at either hub. What share of the
    year's chat and app contacts lands on them?
 
