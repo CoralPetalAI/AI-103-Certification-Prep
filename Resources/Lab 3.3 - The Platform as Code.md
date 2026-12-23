@@ -26,14 +26,14 @@ question, and that's a small fraction of a cent.
 | 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We've compiled this template, but we haven't run sections 3 to 7 with it yet, nor the steps in section 8 that remove the
-> pipeline's identity. Our last run, with an older version, stopped on the errors in rows 2 and 3 of section 9, and this version
-> should avoid both. So your screen may differ from the words here. If a step stops, look in section 9 first, then ask the Petal
-> Agent or your instructor.
+> We ran sections 2 to 5 on December 23, 2026, on a Mac, in a new lab, and the steps in section 8 that remove the pipeline's identity.
+> In section 6, the pipeline signed in and previewed the change from 10 to 12 units, but we stopped it before it was done. The agent in
+> the pipeline (section 7, from step 6) hasn't run yet. So your screen may differ from the words there. If a step stops, look in
+> section 9 first, then ask the Petal Agent or your instructor.
 
 ## 1. Before you start
 
-- Your fork from Lesson 1.4, the Azure CLI and the Azure Developer CLI. You don't need the Nexa Air data here.
+- Your fork from Lesson 1.4, the Azure CLI and the Azure Developer CLI. You don't need the Nexa Air data.
 - These four files. If they aren't in your fork yet, open your fork on GitHub, click **Sync fork**, then **Update branch**, and run
   `git pull`.
 
@@ -58,7 +58,7 @@ Open a terminal in the root of your fork, and switch your environment on:
 source .venv/bin/activate
 ```
 
-Then set up your lab in Azure. If it's still there from Lab 3.2, skip this step:
+Then set up your lab in Azure. If it's still there from Lab 3.2, skip this step. Setup can take 15 minutes or more when Azure is slow:
 
 ```bash
 az login
@@ -111,7 +111,7 @@ Read each line that starts with a sign:
 |---|---|---|---|
 | 1 | `+`&nbsp;Create | The deployments your lab doesn't have yet | Yes |
 | 2 | `~`&nbsp;Modify | Your Foundry resource, with values such as `properties.associatedProjects` and `properties.defaultProject` | No, that's noise: the service fills these in |
-| 3 | `~`&nbsp;Modify | The same resource, with lines that start with `tags.` | Yes: this command passes no tags, so the template would take yours away. In section 4, azd passes `program` again and adds a tag of its own. Only `purpose` goes, and nothing needs it |
+| 3 | `~`&nbsp;Modify | The same resource, with a line `- tags:` and your two tags under it | Yes: this command passes no tags, so the template would take yours away. In section 4, azd passes `program` again and adds a tag of its own. Only `purpose` goes, and nothing needs it |
 | 4 | `~`&nbsp;Modify | Your project `nexa-air-lab`, or a deployment that's still there from Lab 3.2 | Read each property. The ones the service fills in are noise |
 
 Under a `~` line, each value has its own sign. A `-` (Delete) there only marks a value that the template doesn't name. Apart from the
@@ -186,8 +186,8 @@ it here. GitHub runs both for free in a public fork. In a private copy, they use
 Check your version with `azd version`. You need 1.37.0 or newer: older versions can't make the agent in section 7, and the oldest
 don't know the sign-in format that GitHub gives new forks. If yours is older, update azd the way you installed it.
 
-This command creates a managed identity for the pipeline, its federated credential for your fork, and the variables on GitHub. It
-costs nothing. Microsoft still labels it Beta:
+This command creates a managed identity for the pipeline, two federated credentials for your fork, one for `main` and one for pull
+requests, and the variables on GitHub. It costs nothing. Microsoft still labels it Beta:
 
 ```bash
 azd pipeline config --provider github --principal-role Contributor
@@ -198,8 +198,8 @@ whole subscription, not only the lab. With it, a workflow in your fork can creat
 can cost money. The command offers nothing narrower. So use a subscription without anything important in it, let nobody else push to
 your fork, and remove the identity in section 8.
 
-azd 1.41.0 asks these questions, in this order. Another version may word them differently. Questions 3 and 9 suggest Yes, so type
-`n` there:
+azd 1.41.0 asks these questions, in this order. Another version may word them differently. Questions 3 and 10 suggest Yes, so type
+`n` there, then press Enter:
 
 | # | Question | Your answer |
 |---|---|---|
@@ -211,7 +211,8 @@ azd 1.41.0 asks these questions, in this order. Another version may word them di
 | 6 | "Pick a resource group to use" | **Create a new resource group.** Never `rg-ai103-lab`, because lab cleanup deletes that one |
 | 7 | "Enter a name for the new resource group" | Press Enter to take `rg-nexa-air-foundry-msi` |
 | 8 | "Select how to configure federated identity credential subjects" | Use detected subjects |
-| 9 | "Commit and push your local changes to start the pipeline?" | **No**, not yet |
+| 9 | "The variable AZURE_ENV_NAME exists in the pipeline but is no longer required. What would you like azd to do?" | Ignore and keep the variable |
+| 10 | "Commit and push your local changes to start the pipeline?" | **No**, not yet |
 
 ### 5.3 Check the variables
 
@@ -249,7 +250,8 @@ there. So never put a key in a variable.
 3. Open **Actions** on GitHub, click **Foundry platform CI/CD** on the left, then the run with your commit's message, then the job
    `platform`. Read the step **Preview the changes** first. It lists each resource with its planned change. Look for the mini's
    deployment: its capacity goes from 10 to 12. The rest is what you saw in section 3, noise and tags. The next step makes the changes.
-4. When the job is done, run the last command of section 4 again. The mini has 12 units now, and nobody touched the portal.
+4. The job can take more than ten minutes. When it's done, run the last command of section 4 again. The mini has 12 units now, and
+   nobody touched the portal.
 
 The second job, `agent`, says that it was skipped. It waits for section 7. The third, `evaluate`, is skipped too. It belongs to Lesson
 4.5, and it stays off, and costs nothing, until you switch it on in Lab 4.5.
@@ -269,7 +271,7 @@ The second job, `agent`, says that it was skipped. It waits for section 7. The t
    ```
 
 3. Create the agent's project file. Do it in the folder above your fork, because the agent gets an azd project of its own. In the root
-   of your fork, azd would add the agent to the platform's `azure.yaml`, and in a folder inside it, azd stops with an error:
+   of your fork, azd changes the platform's `azure.yaml` and then stops with an error, and in a folder inside it, azd stops at once:
 
    ```bash
    cd ..
@@ -388,12 +390,13 @@ identity stays. It costs nothing. Decide now:
 | 7 | `requires interactive input` from `azd pipeline config` | Run it in a normal terminal window, not from a script or an AI assistant |
 | 8 | You pushed, but **Foundry platform CI/CD** has no run | Actions is still off, or your push changed none of the files in section 6 |
 | 9 | All three jobs are skipped | `AZURE_CLIENT_ID` is missing from the tab **Variables**. See section 5.3 |
-| 10 | The sign-in step fails, for example with `AADSTS700213` | The federated credential doesn't match your fork. Check `azd version` (section 5.2), then run `azd pipeline config` again. It keeps the same identity |
+| 10 | The sign-in step fails, for example with `AADSTS700213` | The identity's federated credentials don't match your fork. Check `azd version` (section 5.2), then run `azd pipeline config` again. It keeps the same identity |
 | 11 | `cannot initialize in a subdirectory` | You're inside your fork. Run the command in the folder above it (section 7, step 3) |
-| 12 | The second job can't find `nexa-triage` | The folder must be in the root of your fork, with `azure.yaml` in it, and pushed |
-| 13 | The second job stops with an error about permission or access | The role from section 7 isn't active yet. Wait at least five minutes, then click **Re-run failed jobs** |
-| 14 | `Author identity unknown` when you commit | Run the two `git config` commands that Git prints, with your own name and email address, then commit again |
-| 15 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 12 | `incompatible infrastructure provider "bicep"` | You're in the root of your fork, and azd has changed the platform's `azure.yaml`. Run `git restore azure.yaml`, then run the command in the folder above (section 7, step 3). In step 4, `mkdir` will say that `nexa-triage` exists: azd left that folder there, empty. Go on with the next line |
+| 13 | The second job can't find `nexa-triage` | The folder must be in the root of your fork, with `azure.yaml` in it, and pushed |
+| 14 | The second job stops with an error about permission or access | The role from section 7 isn't active yet. Wait at least five minutes, then click **Re-run failed jobs** |
+| 15 | `Author identity unknown` when you commit | Run the two `git config` commands that Git prints, with your own name and email address, then commit again |
+| 16 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 
