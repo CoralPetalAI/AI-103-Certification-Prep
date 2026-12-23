@@ -196,7 +196,7 @@ python notebooks/lesson_8_1_extract_messages.py digest --save run_digest.json
 Now read all three:
 
 ```bash
-python -c "import json; d = json.load(open('run_digest.json', encoding='utf-8')); print(json.dumps(d['llm']['answer'], indent=1)); print('EXTRACTIVE', *d['extractive'], sep='\n- '); print('ABSTRACTIVE', *d['abstractive'], sep='\n- ')"
+python -c "import json; d = json.load(open('run_digest.json', encoding='utf-8')); print(json.dumps(d['llm']['answer'], indent=1, ensure_ascii=False)); print('EXTRACTIVE', *d['extractive'], sep='\n- '); print('ABSTRACTIVE', *d['abstractive'], sep='\n- ')"
 ```
 
 Which of the three would you give to the Chief Customer Officer? And is there a claim in it that no traveler made?
@@ -234,7 +234,7 @@ python notebooks/my_count_check.py
 | 2 | Refunds and credits | 15 | 24 | ______ |
 | 3 | Baggage | 15 | 25 | ______ |
 
-The recorded counts are the same for you. Is your model's order of the three the right one? And which part of this report would you leave to
+The recorded counts are the same for you. If your model named another topic, write it into its row. Is your model's order of the three the right one? And which part of this report would you leave to
 the model, and which to your code?
 
 My answer: ________________________________________________________________
