@@ -27,8 +27,9 @@ your own. Everything runs on your computer, except the model and the project.
 
 > [!NOTE]
 > We ran the tour and the app with these scripts between December 19 and 23, 2026, on a Mac, in a project that already had its
-> connections. We've checked the commands of sections 3 and 8 piece by piece, but never run them in this order in a new lab. Two more
-> things are still untested: `/policy` with a search service behind it, and the route of section 7 with a real model.
+> connections. We've checked the commands of sections 3 and 8 piece by piece, but never run them in this order in a new lab. Also
+> untested: an old workspace that comes back, the portal steps of section 10.1, `/policy` with a search service, and section 7 with a real
+> model.
 
 ## 1. What it costs
 
@@ -340,7 +341,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, a sign-in error, `Connection error`, or `Failed to resolve` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `ValueError: No default connection found` | Your project has no Application Insights connection yet. See section 3 |
-| 3 | The long command of section 3 fails, or the list shows no `AppInsights` | Check your `<name>` in both halves. If the first half finds no resource, the second has nothing to send. Then look at the list again. Still no line with the category `AppInsights`? Connect it in the Foundry portal: open your project, then **Build**, **Agents**, **Traces**, **Connect**, choose `<name>-insights`, and click **Connect**. You can also use **Manage**, **Project details**, **Connected resources**, **Add connection**, **Application Insights**. The connection may get another name there. That's fine, because the scripts look for its category. Run the list command again. Only if there's still no such line, stop here, because sections 4 to 8 need it: clean up with section 9, and ask the Petal Agent or your instructor |
+| 3 | The long command of section 3 fails, or the list shows no `AppInsights` | Check your `<name>` in both halves, and run it again. If the first half finds no resource, the second has nothing to send. Still no such line in the list? Use the portal: section 10.1 |
 | 4 | `name is already in use`, from the workspace command | For 14 days after a cleanup, the name comes back only in the region it had. Use `-l eastus2`, as printed. Or take a new name, such as `<name>-logs2`, in this command and the next one |
 | 5 | `StopIteration` when the app starts | The script of Lab 4.3 or Lab 4.4 isn't in `notebooks/`. Sync your fork |
 | 6 | `address already in use`, or error 10048 on Windows | Another program uses port 8040, perhaps an app you didn't stop. Stop it, or start this one with `--port 8041` and change the address in the calls |
@@ -352,6 +353,18 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 12 | `AuthorizationPermissionMismatch` | Your storage role isn't active yet. Wait ten minutes, and try again |
 | 13 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 14 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+
+### 10.1 Connect Application Insights in the portal
+
+You need this only for row 3. We haven't clicked through these steps ourselves yet, so a name on your screen may differ:
+
+1. In the Foundry portal, open your project, then **Build**, **Agents**, **Traces**.
+2. Click **Connect**, choose `<name>-insights`, and click **Connect**. There's a second way: **Manage**, **Project details**, **Connected
+   resources**, **Add connection**, **Application Insights**.
+3. Run the list command of section 3 again, and look for the category `AppInsights`. The connection may have another name now. That's
+   fine, because the scripts look for its category.
+4. Still no such line? Then stop here, because sections 4 to 8 need it. Clean up with section 9, and ask the Petal Agent or your
+   instructor.
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

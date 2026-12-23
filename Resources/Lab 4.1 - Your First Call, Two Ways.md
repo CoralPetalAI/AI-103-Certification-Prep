@@ -24,8 +24,8 @@ You pay only for the two calls that work: ours cost less than a tenth of a cent 
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran every call of sections 4 and 5 with this script on December 19, 2026, on a Mac, in a project of our own. The outputs below
-> are from those runs. The setup, deployment and cleanup commands are the ones from your earlier labs.
+> We ran every call of sections 4 and 5 on December 19, 2026, on a Mac, in a project of our own. The outputs below are ours. Setup,
+> deployment and cleanup are the commands of your earlier labs.
 
 ## 1. Before you start
 
@@ -180,7 +180,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 1 | `No module named` and a name, `can't open file`, or `command not found: python` | Your environment is off, or you're not in the root of your fork. See section 1 |
 | 2 | `No CSV files in` and a path | Run `python generate_data.py` in the root of your fork (Lesson 1.5) |
 | 3 | `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | The variable isn't set in this terminal window. See section 3 |
-| 4 | `DefaultAzureCredential failed to retrieve a token`, with `Please run 'az login'` in the list | Sign in with `az login`, then run the script again |
+| 4 | `DefaultAzureCredential failed`, with `Please run 'az login'` in the list | Sign in with `az login`, then run the script again |
 | 5 | `APIConnectionError: Connection error` | The address is wrong. Copy `projectEndpoint` again from the end of setup. If you've cleaned up since, run setup again |
 | 6 | `NotFoundError` with code 404 from `--client` | Check that the deployment is called `gpt-5.4-mini`, and that the endpoint ends with `/api/projects/nexa-air-lab`. If the deployment is new, wait five minutes |
 | 7 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403, from `--client` | Your role isn't active yet. Wait at least five minutes after setup has given it to you, then run the script again |

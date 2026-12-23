@@ -30,7 +30,7 @@ a function and a rule of your own. Our two runs together cost less than one cent
 ## 1. Before you start
 
 - Your fork and its `.venv` from Lesson 1.4, and the data from Lesson 1.5.
-- The scripts `notebooks/lesson_4_4_rebooking_flow.py` and `notebooks/rebooking_tools.py`. If they aren't in your fork yet, open your fork
+- The scripts `notebooks/lesson_4_4_rebooking_flow.py` and `notebooks/rebooking_tools.py`. Not in your fork yet? Open your fork
   on GitHub, click **Sync fork**, then **Update branch**, and run `git pull`.
 
 Open a terminal in the root of your fork, and switch your environment on:
@@ -47,7 +47,7 @@ Open a terminal in the root of your fork, and switch your environment on:
 source .venv/bin/activate
 ```
 
-Then set up your lab in Azure. If it's still there from an earlier lab, with the mini in it, go to the endpoint variable:
+Set up your lab in Azure. If an earlier lab and its mini are still there, go to the endpoint variable:
 
 ```bash
 az login
