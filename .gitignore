@@ -15,6 +15,9 @@ Datasets/
 nexa_air_api_audit.jsonl
 nexa_air_api_ops.jsonl
 
+# What the project's steps save from Azure: it holds the travelers' names (Project 3)
+projects/p3/saved/
+
 # The compiled template that `az bicep build` writes (Lesson 3.3)
 infra/main.json
 
