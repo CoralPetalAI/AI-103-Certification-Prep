@@ -218,7 +218,8 @@ lab.base_url = lambda: "https://pretend"
 lab.get_json = pretend_read
 lab.download = lambda url: REEL.read_bytes()
 run = lab.collect("job-1", "text-to-video/fast", lab.SETTINGS, "pretend-clip", time.time())
-print({key: run.get(key) for key in ("statuses", "polls", "waited_seconds", "file")})
+keys = ("statuses", "polls", "waited_seconds", "seconds", "file")
+print({key: run.get(key) for key in keys})
 ```
 
 ```bash
@@ -260,7 +261,8 @@ The picture becomes frame one, so the prompt says only what moves. This takes th
 python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_7_3_make_video as lab; lab.first_frame(lab.MEDIA / 'clips/CLIP-6.mp4', lab.OUT / 'first-frame.png')"
 ```
 
-Open `notebooks/out/first-frame.png`. Before you read ours, write a prompt for it: what moves, what stays, and what the camera does.
+Open `notebooks/out/first-frame.png`. Before you read ours, write a prompt for it: what moves, what stays, and what the camera does. Is
+it longer than the field? Then keep it in a text file.
 
 My prompt: ________________________________________________________________
 

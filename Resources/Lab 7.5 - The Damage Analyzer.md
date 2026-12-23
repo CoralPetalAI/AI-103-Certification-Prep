@@ -37,7 +37,7 @@ bags and six clips, and find out where they're wrong. The whole lab costs about 
 - The script `notebooks/lesson_7_5_cu_analyze.py`. Not in your fork yet? Open your fork on GitHub, click **Sync fork**, then
   **Update branch**, and run `git pull`.
 - For section 7, the free program ffmpeg. `ffmpeg -version` tells you if you have it. If not, install it, and open a new terminal
-  window: `winget install Gyan.FFmpeg` on Windows, `brew install ffmpeg` on a Mac with Homebrew, `sudo apt install ffmpeg` on Ubuntu.
+  window: `winget install --exact --id Gyan.FFmpeg` on Windows, `brew install ffmpeg` on a Mac with Homebrew, `sudo apt install ffmpeg` on Ubuntu.
 - About an hour and a half. Each run over all the photos took us nineteen minutes.
 
 Open a terminal in the root of your fork, and switch your environment on:
@@ -254,8 +254,8 @@ My answer: ________________________________________________________________
 
 ## 7. Crop one clip to the loader
 
-In `CLIP-3`, the bag is small in a wide picture. Cut out the part around the belt loader, so that the bag fills more of the frame. First save a
-still from second 12:
+In `CLIP-3`, a bag falls off the belt loader, in a wide picture. Cut out the part around the loader, and see if the analyzer finds the fall now.
+First save a still from second 12:
 
 ```bash
 ffmpeg -ss 12 -i Datasets/media/clips/CLIP-3.mp4 -frames:v 1 -update 1 frame.png
@@ -318,7 +318,7 @@ python labs/lab_env.py cleanup
 | 4 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
 | 5 | `HTTPError: 400` from `create`, or `HTTPError: 404` from `photos` or `clips` | Check that your deployment is called `gpt-5.4-mini`. Then run `defaults` and `create`, in this order |
 | 6 | A run seems to hang | Your mini or the service is at its limit. The script waits, and tries the photo again, up to eight times |
-| 7 | `FAILED` in the line of a photo or a clip | It didn't work after eight tries, and the run went on without it. For `photos.json`, run the command again later, because Project 3 needs all 120 |
+| 7 | `FAILED` in the line of a photo or a clip | It didn't work after eight tries, and the run went on without it. Project 3 needs all 120 in `photos.json`, so run the command of section 4 again, and do it before section 5 changes the description |
 | 8 | `UnboundLocalError` with the variable `s` | The service was busy eight times in a row, and nothing was saved. Wait a few minutes, then run the command again |
 | 9 | The second run says the same as the first about everything | You didn't save the script, or you didn't run `create` after the change |
 | 10 | `FileNotFoundError` from `crop`, or `ffmpeg` isn't found | ffmpeg isn't installed, or your terminal window is older than the installation. See section 1 |

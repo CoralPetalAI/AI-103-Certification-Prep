@@ -22,8 +22,7 @@ like these take one file per request. They stay in your resource until you delet
 On our runs (20 Dec 2026), a photo cost about a sixth of a cent, and a clip of 30 to 60 seconds two to five cents.
 Project 3 reads photos.json, with all 120 photos.
 
-The service scales every video frame to 512 x 512 pixels, so a small object gets smaller still. `crop` calls ffmpeg on
-your computer, without Azure: it cuts the box you choose, in pixels, out of every frame of a clip.
+`crop` calls ffmpeg on your computer, without Azure: it cuts the box you choose, in pixels, out of every frame of a clip.
 
 You sign in with `az login`, no key in the code. The Foundry User role from your lab's setup covers Content
 Understanding.

@@ -245,8 +245,10 @@ python notebooks/lesson_7_6_visual_safety.py credentials --save credentials.json
 Now the same look at your own pictures from Labs 7.1 and 7.2:
 
 ```bash
-python -c "import pathlib; [print('yes' if b'c2pa' in p.read_bytes() else 'NO ', p.name) for p in sorted(pathlib.Path('notebooks/out').glob('*.*'))]"
+python -c "import pathlib; [print('yes' if b'c2pa' in p.read_bytes() else 'NO ', p.name) for p in sorted(pathlib.Path('notebooks/out').glob('*.*')) if p.suffix in ('.jpg', '.png')]"
 ```
+
+Did you do Lab 7.3 too? Then its two stills, `first-frame.png` and `last-frame.png`, are in the list as well.
 
 | # | My picture | Credentials? | How was the file made? |
 |---|---|---|---|
@@ -278,7 +280,7 @@ python labs/lab_env.py cleanup
 | 1 | `No module named`, `can't open file`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 4 of section 8 in Lab 4.1 |
 | 2 | `ConnectionError` or `APIConnectionError` | The address is wrong, or you've cleaned up since. Copy `projectEndpoint` again from the end of setup |
 | 3 | `0 of 0 images`, or `FileNotFoundError` with `Datasets` in the path | The pictures aren't there yet. Run `python generate_data.py --extras-only`. The brand guide comes with `python generate_data.py` |
-| 4 | `FileNotFoundError` with `read.json`, `shields.json` or `my_labels.json` | An earlier step is missing. The order is: your labels, `read`, `shields`, `assistant` |
+| 4 | `FileNotFoundError` with `read.json`, `shields.json`, `my_labels.json` or `tail.jpg` | An earlier step is missing. The order is: your labels, `read`, `shields`, `assistant`. The command that makes `tail.jpg` is in section 5 |
 | 5 | `HTTPError` or an error with code 401 or 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
 | 6 | `HTTPError: 429`, or `RateLimitError` | The service or your mini is at its limit, and nothing was saved. Wait a minute, then run the same command again |
 | 7 | `KeyError: 'result'` from `read` | One picture couldn't be read, and nothing was saved. Run the command again |

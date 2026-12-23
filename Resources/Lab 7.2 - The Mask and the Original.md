@@ -225,9 +225,9 @@ else:                         # one paid edit, then the measure and the composit
 python notebooks/my_ramp_snow.py
 ```
 
-Open `notebooks/out/my-mask-preview.png`. Wheels, the loader and the bag carts are coral, too, so the model may redraw them. Fill in `KEEP`: the
-corners of one area around all of them, in order, like the points of a drawing. A corner is a pair, such as `(0.25, 0.66)`, and you
-need at least three. Save, run the command again, and look again, until only bare ground is coral. Ours has seven corners.
+Open `notebooks/out/my-mask-preview.png`. Wheels, a worker in a yellow vest, the loader and the bag carts are coral, too, so the model may
+redraw them. Fill in `KEEP`: the corners of one area around all of them, in order, like the points of a drawing. The photo is 1,536 pixels wide and
+864 high, so the point 384 pixels from the left and 570 from the top is the corner `(0.25, 0.66)`. You need at least three. Save, run the command again, and look again, until only bare ground is coral. Ours has seven corners.
 
 My corners: ________________________________________________________________
 
