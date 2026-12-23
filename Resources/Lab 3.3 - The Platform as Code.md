@@ -172,33 +172,43 @@ Open your fork on GitHub and click **Actions**. If workflows are off, turn them 
 
 ### 5.2 Let azd make the identity
 
-This command creates the pipeline's identity, its federated credential for your fork, and variables on GitHub. It costs nothing.
-Microsoft still labels it Beta:
+Check your version with `azd version`. You need 1.37.0 or newer. GitHub gives repositories made after July 15, 2026, such as your
+fork, a new sign-in format, and azd knows it from version 1.30.0. The agent in section 7 needs 1.37.0. If yours is older, update azd the
+way you installed it.
+
+This command creates a managed identity for the pipeline, its federated credential for your fork, and the variables on GitHub. It
+costs nothing. Microsoft still labels it Beta:
 
 ```bash
 azd pipeline config --provider github --principal-role Contributor
 ```
 
 Without `--principal-role`, the identity could also hand out roles, and this pipeline doesn't need that. Contributor covers your
-whole subscription, so section 8 shows you how to remove it.
+whole subscription, and the command offers nothing narrower, so section 8 shows you how to remove it.
 
-azd asks questions along the way:
+azd 1.41.0 asks these questions, in this order. Another version may word them differently. Questions 3 and 9 suggest Yes, so type
+`n` there:
 
-| # | If it asks or offers | Choose |
+| # | Question | Your answer |
 |---|---|---|
-| 1 | To sign in to GitHub | Yes, with the account that owns your fork |
-| 2 | How the pipeline signs in to Azure | The federated option (OpenID Connect), never client credentials |
-| 3 | To add a workflow file of its own | No. Your fork has the lesson's |
-| 4 | To commit and push your changes | No, not yet |
+| 1 | "Log in using the GitHub CLI?" Only if you aren't signed in | Yes, with the account that owns your fork |
+| 2 | "Select how to authenticate the pipeline to Azure" | **Federated Managed Identity (MSI + OIDC)**, the recommended one. It needs no app registration |
+| 3 | "Add the default azure-dev.yml file?" | **No.** Your fork has the lesson's workflow |
+| 4 | "Create a new User Managed Identity (MSI) or use an existing one?" | Create new |
+| 5 | "Select the location to create the MSI" | East US 2 |
+| 6 | "Pick a resource group to use" | **Create a new resource group.** Never `rg-ai103-lab`, because lab cleanup deletes that one |
+| 7 | "Enter a name for the new resource group" | Press Enter to take `rg-nexa-air-foundry-msi` |
+| 8 | "Select how to configure federated identity credential subjects" | Use detected subjects |
+| 9 | "Commit and push your local changes to start the pipeline?" | **No**, not yet |
 
 ### 5.3 Check the variables
 
-On GitHub, open your fork's **Settings**, then **Secrets and variables**, then **Actions**, and the tab **Variables**. The
-workflow needs these six. Add the ones azd didn't make:
+On GitHub, open your fork's **Settings**, then **Secrets and variables**, then **Actions**, and the tab **Variables**. azd has set
+the six that the workflow needs. If one is missing, add it:
 
 | # | Variable | Value |
 |---|---|---|
-| 1 | `AZURE_CLIENT_ID` | The client ID of the new identity. azd sets it |
+| 1 | `AZURE_CLIENT_ID` | The client ID of the new identity. You need it again in sections 7 and 8 |
 | 2 | `AZURE_TENANT_ID` | `az account show --query tenantId --output tsv` prints it |
 | 3 | `AZURE_SUBSCRIPTION_ID` | The ID from section 4 |
 | 4 | `AZURE_LOCATION` | `eastus2` |
@@ -236,36 +246,57 @@ The second job, `agent`, says that it was skipped. It waits for section 7.
    azd extension install microsoft.foundry
    ```
 
-2. In the root of your fork, create the project file for the triage agent:
+2. This prints your project's resource ID. You need it in steps 3 and 7:
 
    ```bash
-   azd ai agent init --kind prompt
+   az cognitiveservices account project show -g rg-ai103-lab -n <name> --project-name nexa-air-lab --query id --output tsv
    ```
 
-   When it asks, name the agent `nexa-triage`, and choose your lab's project, `nexa-air-lab`, and your deployment, `gpt-5.4-mini`.
-   For the instructions, take the text of `INSTRUCTIONS` in `notebooks/lesson_3_2_triage_agent.py`.
-3. Check that the file `nexa-triage/azure.yaml` is there. The pipeline's second job works in the folder `nexa-triage`.
-4. Give the pipeline's identity the **Foundry User** role on your Foundry resource, so that it may create agents. The long code is
+3. Create the agent's project file. Do it in the folder above your fork, because the agent gets an azd project of its own. In the root
+   of your fork, azd would add the agent to the platform's `azure.yaml`, and in a folder inside it, azd stops with an error:
+
+   ```bash
+   cd ..
+   azd ai agent init --no-prompt --kind prompt --agent-name nexa-triage --model-deployment gpt-5.4-mini --project-id "<project ID>"
+   ```
+
+   `--model-deployment` takes the name of a deployment you already have. `--model` would add a new one. azd makes a folder
+   `nexa-triage`, next to your fork.
+4. Go back into your fork, and copy that one file. Leave the rest: it holds azd's settings and a Git repository of its own.
+
+   ```bash
+   cd <your fork's folder>
+   mkdir nexa-triage
+   cp ../nexa-triage/azure.yaml nexa-triage/azure.yaml
+   ```
+
+5. Open `nexa-triage/azure.yaml` in VS Code. `model:` should say `gpt-5.4-mini`. After `instructions:` there's a placeholder, "You are a
+   helpful AI assistant. Replace these instructions before deploying." Replace it with the triage agent's instructions from Lab 3.2.
+   Keep `instructions:` where it stands, and indent the lines under it a little more:
+
+   ```yaml
+   instructions: |
+     You triage messages from Nexa Air travelers. Reply only with JSON:
+     {"flight_number": "<the Nexa Air flight number, or null>",
+     "language": "<ISO 639-1 code>"}.
+     A booking reference is not a flight number.
+   ```
+
+6. Give the pipeline's identity the **Foundry User** role on your Foundry resource, so that it may create agents. The long code is
    the role's ID, the same as in the template:
 
    ```bash
    az role assignment create --assignee <AZURE_CLIENT_ID> --role 53ca6127-db72-4b80-b1b0-d745d6d5456d --scope $(az cognitiveservices account show -g rg-ai103-lab -n <name> --query id --output tsv)
    ```
 
-5. This prints your project's resource ID:
-
-   ```bash
-   az cognitiveservices account project show -g rg-ai103-lab -n <name> --project-name nexa-air-lab --query id --output tsv
-   ```
-
-   Add two more variables, in the same place as in section 5.3. The second job starts only when the first of them exists:
+7. Add two more variables, in the same place as in section 5.3. The second job starts only when the first of them exists:
 
    | # | Variable | Value |
    |---|---|---|
-   | 1 | `AZURE_AI_PROJECT_ID` | The resource ID you just printed |
+   | 1 | `AZURE_AI_PROJECT_ID` | The resource ID from step 2 |
    | 2 | `FOUNDRY_PROJECT_ENDPOINT` | The `projectEndpoint` from setup |
 
-6. Push the agent. Its one question to the mini costs a small fraction of a cent:
+8. Push the agent. Its one question to the mini costs a small fraction of a cent:
 
    ```bash
    git add nexa-triage
@@ -273,8 +304,8 @@ The second job, `agent`, says that it was skipped. It waits for section 7.
    git push
    ```
 
-Watch the second job. Its last step, **Check it answers**, passes when the agent gives an answer. Then change one sentence of the
-instructions and push again: the pipeline deploys a new version.
+The first job runs again, and then the second. Its last step, **Check it answers**, passes when the agent gives an answer. Then change
+one sentence of the instructions and push again: the pipeline deploys a new version.
 
 ## 8. Clean up
 
@@ -290,18 +321,30 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 > Don't clean up with `azd down`. It deletes the whole group too, but the lab script also purges the Foundry resource, so its
 > name is free for your next lab.
 
-The pipeline's identity isn't in that group, so it stays. It costs nothing. Decide now:
+The pipeline's identity is in its own group, `rg-nexa-air-foundry-msi`. The lab script doesn't touch or count that one, so the
+identity stays. It costs nothing. Decide now:
 
 - **You're going on to the first project:** keep the identity and the variables, because its pipeline signs in the same way. Don't
   push changes in `infra` while your lab is cleaned up. The **Foundry User** role went with the Foundry resource: after your next
   setup, give it to the identity again, as in section 7.
-- **You're done with pipelines for now:** remove the identity's role on your subscription, then the identity itself. On GitHub, delete
-  the variable `AZURE_CLIENT_ID`. Without it, the workflow skips both jobs.
+- **You're done with pipelines for now:** remove the identity in three steps.
 
-  ```bash
-  az role assignment delete --scope /subscriptions/<subscription-id> --assignee <AZURE_CLIENT_ID>
-  az ad app delete --id <AZURE_CLIENT_ID>
-  ```
+  1. Its Contributor role first. The role sits on your subscription, not in the group, so deleting the group wouldn't remove it:
+
+     ```bash
+     az role assignment delete --scope /subscriptions/<subscription-id> --assignee <AZURE_CLIENT_ID>
+     ```
+
+  2. Then its group. The first command should list one resource, the identity `msi-nexa-air-foundry`. The second deletes the
+     group, and with it that identity and its federated credentials, nothing else. The third makes azd forget the identity:
+
+     ```bash
+     az resource list -g rg-nexa-air-foundry-msi --output table
+     az group delete --name rg-nexa-air-foundry-msi
+     azd env set AZURE_PIPELINE_MSI_CLIENT_ID=
+     ```
+
+  3. On GitHub, delete the variable `AZURE_CLIENT_ID`. Without it, the workflow skips both jobs.
 
 ## 9. If something goes wrong
 
@@ -316,11 +359,12 @@ The pipeline's identity isn't in that group, so it stays. It costs nothing. Deci
 | 7 | `requires interactive input` from `azd pipeline config` | Run it in a normal terminal window, not from a script or an AI assistant |
 | 8 | You pushed, but there's no run | Actions is still off, or your push changed none of the files in section 6 |
 | 9 | Both jobs are skipped | `AZURE_CLIENT_ID` is missing from the tab **Variables**. See section 5.3 |
-| 10 | The sign-in step fails | The federated credential doesn't match your fork or its `main` branch. Run `azd pipeline config` again |
-| 11 | The second job can't find `nexa-triage` | The folder must be in the root of your fork, with that name, and pushed |
-| 12 | The second job stops with an error about permission or access | The role from section 7 isn't active yet. Wait at least five minutes, then click **Re-run failed jobs** |
-| 13 | `Author identity unknown` when you commit | Run the two `git config` commands that Git prints, with your own name and email address, then commit again |
-| 14 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 10 | The sign-in step fails, for example with `AADSTS700213` | The federated credential doesn't match your fork. Check `azd version` (section 5.2), then run `azd pipeline config` again. It keeps the same identity |
+| 11 | `cannot initialize in a subdirectory` | You're inside your fork. Run the command in the folder above it (section 7, step 3) |
+| 12 | The second job can't find `nexa-triage` | The folder must be in the root of your fork, with `azure.yaml` in it, and pushed |
+| 13 | The second job stops with an error about permission or access | The role from section 7 isn't active yet. Wait at least five minutes, then click **Re-run failed jobs** |
+| 14 | `Author identity unknown` when you commit | Run the two `git config` commands that Git prints, with your own name and email address, then commit again |
+| 15 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 
