@@ -138,8 +138,9 @@ Type `git --version`. If you don't see a version number, get Git from [git-scm.c
    pip install -r requirements.txt
    ```
 
-Your prompt now starts with `(.venv)`. Switch the environment on again in every new terminal, and run every command
-below from the root of your fork. Commit your code and notebooks, but never `Datasets/`.
+Your prompt now starts with `(.venv)`. When VS Code asks for a kernel, choose **Python Environments**, then `.venv`.
+Switch the environment on again in every new terminal, and run every command below from the root of your fork. Commit
+your code and notebooks, but never `Datasets/`.
 
 ## 4. Sign in and check your tools
 
@@ -188,7 +189,8 @@ The budget emails you at 80% and at 100% of the amount, and when the forecast sa
 python labs/lab_env.py setup
 ```
 
-It takes a few minutes, and creates:
+It takes a few minutes. When Azure is slow, it can take 15 minutes or more with nothing new on the screen, so leave the
+window open. It creates:
 
 | # | What | Name |
 |---|---|---|
@@ -244,7 +246,7 @@ Without the purge, Azure would keep the deleted Foundry resource, and its name, 
 | 3 | `Sign in first: az login` | Run `az login`, then the command again |
 | 4 | Cleanup seems to hang | It waits until Azure lists the deleted resource, so that it can purge it. That can take a few minutes. Let it finish |
 | 5 | `still there:` and a list of names | These resources carry the program's tag. Look them up in the Azure portal, and delete the ones you don't need |
-| 6 | Setup fails and the message mentions a deleted resource, or cleanup says `isn't purged yet` | Azure still holds the old resource. Wait a few minutes, then run `python labs/lab_env.py cleanup` until it prints `purged` and the name. Then run setup again |
+| 6 | Setup fails and the message mentions a deleted resource, or cleanup says `isn't purged yet` | Azure still holds the old resource. Wait a few minutes, then run `python labs/lab_env.py cleanup` until it prints `purged` and the name. Then run setup again. If you purged it yourself in the Azure portal, skip cleanup and run setup |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

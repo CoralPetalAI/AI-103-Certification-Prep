@@ -1,9 +1,16 @@
 """Your AI-103 lab environment: check your tools, set it up, and clean it up after every lab (Lesson 1.4).
 
-    python labs/lab_env.py check                           # tools, sign-in, subscription
-    python labs/lab_env.py budget --amount 50 --email you@example.com   # once: a monthly budget with email alerts
-    python labs/lab_env.py setup                           # resource group, Foundry resource and project, your role
-    python labs/lab_env.py cleanup                         # every lab ends here: delete the group, purge Foundry
+Check your tools, your sign-in and your subscription:
+    python labs/lab_env.py check
+
+Create a monthly budget with email alerts, once:
+    python labs/lab_env.py budget --amount 50 --email you@example.com
+
+Create the resource group, the Foundry resource, its project and your role:
+    python labs/lab_env.py setup
+
+Delete the group and purge Foundry, at the end of every lab:
+    python labs/lab_env.py cleanup
 
 Each command runs plain Azure CLI commands (az), signed in as you. The Setup Guide in Resources/ walks you through them.
 Keyless by design: the Foundry resource has local (key) authentication switched off, and you reach it with your
@@ -108,7 +115,7 @@ def cleanup(_):
     note = Path(tempfile.gettempdir()) / f"{name}-to-purge"
     foundry = note.exists() and time.time() - note.stat().st_mtime < 48 * 3600
     if az("group", "exists", "--name", GROUP):
-        if az("cognitiveservices", "account", "list", "-g", GROUP):
+        if any(a["name"] == name for a in az("cognitiveservices", "account", "list", "-g", GROUP) or []):
             foundry = True
             note.touch()
         print(f"deleting {GROUP} and everything in it (a few minutes)")
@@ -118,9 +125,9 @@ def cleanup(_):
     for _ in range(30 if foundry else 1):               # it can take a few minutes to show up as deleted
         gone = az("cognitiveservices", "account", "list-deleted", check=False) or []
         if any(d["name"] == name for d in gone):
+            note.unlink(missing_ok=True)    # Azure lists it now, so the next cleanup finds it without the note
             az("cognitiveservices", "account", "purge", "-g", GROUP, "-n", name, "-l", LOCATION)
             print(f"purged {name}")
-            note.unlink(missing_ok=True)
             break
         if foundry:
             time.sleep(10)
@@ -128,7 +135,7 @@ def cleanup(_):
         if foundry:
             sys.exit(f"{name} isn't purged yet, because Azure doesn't list it as deleted. "
                      "Run cleanup again in a few minutes.")
-    left = az("resource", "list", "--tag", "program=AI-103", check=False) or []
+    left = az("resource", "list", "--tag", "program=AI-103") or []
     print("nothing left from the labs" if not left else f"still there: {[r['name'] for r in left]}")
 
 

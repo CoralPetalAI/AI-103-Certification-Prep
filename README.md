@@ -23,12 +23,22 @@ The [Setup Guide](Resources/Setup%20Guide.md) explains steps 1 and 2 (Lesson 1.4
 Python 3.13.
 
 1. Fork this repository to your own GitHub account and clone your fork.
-2. Create a virtual environment and install the pinned packages:
+2. Create a virtual environment and install the pinned packages.
+
+   Mac and Linux:
    ```
-   python3.13 -m venv .venv           # Windows: py -3.13 -m venv .venv
-   source .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
+   python3.13 -m venv .venv
+   source .venv/bin/activate
    pip install -r requirements.txt
    ```
+
+   Windows:
+   ```
+   py -3.13 -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+
 3. Generate the data, then check it:
    ```
    python generate_data.py
@@ -78,13 +88,13 @@ of it. Commit your notebooks and code, never the data.
 
 ## Options
 
-```
-python generate_data.py --scale 0.2          # a smaller, faster sample for quick experiments
-python generate_data.py --out-dir somewhere  # another output folder
-python generate_data.py --no-media           # without the media pack
-python generate_data.py --extras-only        # only the sample form and the media pack, your tables and documents stay as they are
-python generate_data.py --media-zip PATH     # the media pack from a zip you already downloaded
-```
+| # | Command | What it does |
+|---|---|---|
+| 1 | `python generate_data.py --scale 0.2` | Builds a smaller, faster sample for quick experiments |
+| 2 | `python generate_data.py --out-dir somewhere` | Uses another output folder |
+| 3 | `python generate_data.py --no-media` | Leaves out the media pack |
+| 4 | `python generate_data.py --extras-only` | Adds only the sample form and the media pack. Your tables and documents stay as they are |
+| 5 | `python generate_data.py --media-zip PATH` | Takes the media pack from a zip you already downloaded |
 
 Lessons and quizzes always use the default size and seed.
 
