@@ -21,12 +21,14 @@ evaluator of your own, and put your app from Lab 4.3 through the same gate.
 | 5 | [Put your saved run through the gate](#5-put-your-saved-run-through-the-gate) | 4.5.8 |
 | 6 | [Add one more evaluator](#6-add-one-more-evaluator) | 4.5.3 |
 | 7 | [Your own app at the gate](#7-your-own-app-at-the-gate) | 4.5.7, 4.5.8 |
-| 8 | [Clean up](#8-clean-up) | 1.4.8 |
-| 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
+| 8 | [Optional: the gate in your pipeline](#8-optional-the-gate-in-your-pipeline) | 4.5.8 |
+| 9 | [Clean up](#9-clean-up) | 1.4.8 |
+| 10 | [If something goes wrong](#10-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
 > We ran both evaluations and the gate with these scripts between December 19 and 23, 2026, on a Mac, in a project of our own. We
-> haven't run the third evaluator of section 6 yet. We've only checked the definition that the script sends.
+> haven't run the third evaluator of section 6 yet, only checked the definition that the script sends. The pipeline job of section 8
+> hasn't run on GitHub yet either.
 
 ## 1. What it costs
 
@@ -37,6 +39,7 @@ evaluator of your own, and put your app from Lab 4.3 through the same gate.
 | 3 | The gate on a saved run | $0 | Your computer. It only counts |
 | 4 | One more evaluator, on ten answers | Less than $0.10 | Your mini |
 | 5 | Your app at the gate | About $0.21 | Your mini |
+| 6 | One run of the pipeline job, optional | About $0.30, and the search service at $0.101 an hour | Your mini, after it has answered the sixty questions |
 
 The prices are Microsoft's list prices for East US 2, from December 2026. The safety sample is the expensive one. With `--limit 5` it
 costs about a quarter, and shows you the same thing.
@@ -77,7 +80,8 @@ work. Deploy the mini, your judge in this lab, and wait for `"provisioningState"
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
 ```
 
-Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup:
+Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
+`<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
 
 **Windows**
 
@@ -239,7 +243,44 @@ The gate said ____________________. If it failed, which rule stopped it, and wha
 
 If you kept the evaluator of section 6, it runs here too. The gate only looks at groundedness.
 
-## 8. Clean up
+## 8. Optional: the gate in your pipeline
+
+You need the pipeline of Lab 3.3 for this, with its agent, and the search service and the index of Lab 4.3. Then the gate becomes the third
+job of `.github/workflows/foundry-cicd.yml`. It's in the file already. GitHub skips it until you add the variable of step 3.
+
+Open the file and find the job `evaluate`. What does `needs: agent` do? Which step gets the sign-in, and where is the key?
+
+**When does it run?** When a push to `main` changes the app, `notebooks/lesson_4_3_rag_app.py`. But this is one workflow with three jobs. So it
+also runs when something in `infra` or `nexa-triage` changes, or `azure.yaml`, or the workflow file itself, and each time all three
+jobs run. That's about $0.30 a run, so push on purpose.
+
+1. **The mini's units.** The first job sets your mini to the number in the template. The sixty questions need 50 units, so change the
+   mini's `capacity` to `50` in `infra/main.bicep`, and save the file.
+2. **Two roles for the pipeline's identity.** Its `AZURE_CLIENT_ID` is in your fork's variables, and section 5.3 of Lab 3.3 has a command
+   that prints it. This role lets the identity search your index:
+
+   ```bash
+   az role assignment create --assignee <AZURE_CLIENT_ID> --role "Search Index Data Reader" --scope $(az search service show -g rg-ai103-lab -n <name>-search --query id --output tsv)
+   ```
+
+   The other one is **Foundry User**, from section 7 of Lab 3.3, step 6. If you've cleaned up since then, give it again. Both can take ten
+   minutes to work.
+3. **The variable.** Add `SEARCH_ENDPOINT` in the same place as the others, with the value `https://<name>-search.search.windows.net`. It shows
+   up in the run logs, and in a public fork others may read them. That's fine for an address: without a role, nobody gets in.
+4. **A change to the app.** Edit one sentence of `INSTRUCTIONS` in `notebooks/lesson_4_3_rag_app.py`. Then commit both files and push:
+
+   ```bash
+   git add infra/main.bicep notebooks/lesson_4_3_rag_app.py
+   git commit -m "Change the policy app, and let the gate decide"
+   git push
+   ```
+
+5. **The result.** Open **Actions** on GitHub, click **Foundry platform CI/CD**, then your run, then the job `evaluate`. Its last step prints the
+   three rules of section 7. If that step is red, the gate has stopped your release. That's its job.
+6. **Switch it off.** Delete the variable `SEARCH_ENDPOINT` first. Then delete the search service today, with section 8 of Lab 4.3. For the
+   identity, section 8 of Lab 3.3 tells you when to keep it, and how to remove it.
+
+## 9. Clean up
 
 Are you doing Lab 4.6 today? Then keep the lab and its mini, which costs nothing while it's idle. Clean up at the end of the last lab you
 do.
@@ -253,7 +294,7 @@ python labs/lab_env.py cleanup
 
 It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
-## 9. If something goes wrong
+## 10. If something goes wrong
 
 | # | What you see | What to do |
 |---|---|---|
@@ -266,7 +307,10 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 7 | One answer has no verdict | The judge gave none for it. The gate counts it as not passed |
 | 8 | `FileNotFoundError` from the gate | It needs a file you saved: section 3 of this lab, or section 6 of Lab 4.3 |
 | 9 | `SyntaxError` after section 6 | Check the comma and the last `]` in `criteria()` |
-| 10 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 10 | GitHub skips the job `evaluate` | The variable `SEARCH_ENDPOINT` is missing, or one of the first two jobs was skipped or failed |
+| 11 | `Run the policy app on the test set` stops with code 429 | The mini is back at the template's units. See step 1 in section 8 |
+| 12 | The same step stops with `Forbidden`, or with code 401 or 403 | A role from step 2 in section 8 isn't active yet. Wait ten minutes, then click **Re-run failed jobs** |
+| 13 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

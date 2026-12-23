@@ -61,7 +61,8 @@ python labs/lab_env.py setup
 ```
 
 Setup prints a `name` and a `projectEndpoint`. You need both. It also gives you the **Foundry User** role, and that can take up to five
-minutes to work.
+minutes to work. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
+`<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`.
 
 Then deploy the mini. It costs nothing while it's idle:
 
@@ -170,7 +171,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named` and a name, or `command not found: python` | Your environment is off, or you're not in the root of your fork. See section 1 |
+| 1 | `No module named` and a name, `can't open file`, or `command not found: python` | Your environment is off, or you're not in the root of your fork. See section 1 |
 | 2 | `No CSV files in` and a path | Run `python generate_data.py` in the root of your fork (Lesson 1.5) |
 | 3 | `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | The variable isn't set in this terminal window. See section 3 |
 | 4 | `DefaultAzureCredential failed to retrieve a token`, with `Please run 'az login'` in the list | Sign in with `az login`, then run the script again |

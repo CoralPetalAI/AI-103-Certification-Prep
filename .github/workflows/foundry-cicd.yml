@@ -1,21 +1,25 @@
 # Lesson 3.3: Nexa Air's Foundry platform and its triage agent, deployed from the main branch.
 # A push to main runs it when one of the files under `paths:` changed. You can also start it by hand in the Actions tab.
-# Lab 3.3 in Resources/ walks you through it.
+# Lab 3.3 in Resources/ walks you through it. Lesson 4.5 adds the third job, evaluate: the policy app of Lesson 4.3 answers
+# its test set, and the evaluation gate decides. Lab 4.5 switches it on.
 #
 # Repository variables (Settings > Secrets and variables > Actions > Variables; none of them is a secret):
-#   both jobs    AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID, AZURE_LOCATION, AZURE_RESOURCE_GROUP,
+#   every job    AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID, AZURE_LOCATION, AZURE_RESOURCE_GROUP,
 #                AZURE_FOUNDRY_NAME
 #   the agent    AZURE_AI_PROJECT_ID, FOUNDRY_PROJECT_ENDPOINT
-# Without AZURE_CLIENT_ID both jobs are skipped; without AZURE_AI_PROJECT_ID only the agent's job is. The identity
+#   evaluate     SEARCH_ENDPOINT
+# Without AZURE_CLIENT_ID every job is skipped; without AZURE_AI_PROJECT_ID the agent and evaluate are; without
+# SEARCH_ENDPOINT only evaluate is. A run of evaluate costs about $0.30 (Lab 4.5). The identity
 # behind AZURE_CLIENT_ID needs a federated credential for this repository's main branch, the Contributor role, and
-# Foundry User on the Foundry resource (Lab 3.3, sections 5 and 7). `azd pipeline config` creates the identity, its
+# Foundry User on the Foundry resource (Lab 3.3, sections 5 and 7), and for evaluate, Search Index Data Reader on the
+# search service. `azd pipeline config` creates the identity, its
 # federated credential, the Contributor role and the first six variables.
 name: Foundry platform CI/CD
 
 on:
   push:
     branches: [main]
-    paths: ["infra/**", "azure.yaml", "nexa-triage/**", ".github/workflows/foundry-cicd.yml"]
+    paths: ["infra/**", "azure.yaml", "nexa-triage/**", "notebooks/lesson_4_3_rag_app.py", ".github/workflows/foundry-cicd.yml"]
   workflow_dispatch:
 
 permissions:
@@ -77,3 +81,32 @@ jobs:
         run: |
           azd ai agent show nexa-triage --no-prompt
           azd ai agent invoke nexa-triage "My Nexa Air 214 flight was canceled." --new-conversation --timeout 120 --no-prompt > /dev/null
+
+  evaluate:
+    needs: agent
+    if: vars.SEARCH_ENDPOINT != '' # skipped until the policy app has its search service (Lab 4.5)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install and generate the test data
+        run: |
+          pip install -r requirements.txt
+          python generate_data.py --no-media
+      - name: Sign in with GitHub OIDC (no secret)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Run the policy app on the test set
+        env:
+          FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT }}
+          SEARCH_ENDPOINT: ${{ vars.SEARCH_ENDPOINT }}
+        run: python notebooks/lesson_4_3_rag_app.py test-set --save rag_test_set.json
+      - name: Evaluation gate
+        env:
+          FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT }}
+        run: python notebooks/lesson_4_5_eval_gate.py --answers rag_test_set.json --threshold 0.9 --save gate.json

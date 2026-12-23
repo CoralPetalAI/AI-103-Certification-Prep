@@ -61,7 +61,8 @@ work. Deploy the mini, and wait for `"provisioningState": "Succeeded"`:
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
 ```
 
-Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup:
+Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
+`<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
 
 **Windows**
 
@@ -258,7 +259,7 @@ python notebooks/lesson_4_4_rebooking_flow.py --save rebooking_rule.json
 
 > [!IMPORTANT]
 > Lab 4.6 puts this flow behind a web address, and Module 5 uses `rebooking_tools.py` again. Leave both files in a state that runs. If you
-> want the originals back, this command throws your changes away: `git restore notebooks/rebooking_tools.py notebooks/lesson_4_4_rebooking_flow.py`.
+> want the originals back, look at your changes with `git diff` first. This command throws them away: `git restore notebooks/rebooking_tools.py notebooks/lesson_4_4_rebooking_flow.py`.
 
 ## 7. Clean up
 

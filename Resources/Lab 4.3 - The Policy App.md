@@ -27,7 +27,8 @@ miss. Plan about an hour, and do it in one sitting: the search service costs abo
 > [!NOTE]
 > We ran the build, the question and the sixty questions with this script's own functions on December 21, 2026, on a Mac. There,
 > the script signed in to the search service with a key. Yours is keyless, and we haven't run the commands of section 3 in this form
-> yet, or the build with those roles. What you see there may differ from the words here.
+> yet, or the build with those roles, or the command in section 8 that deletes the service. What you see there may differ from the words
+> here.
 
 ## 1. What it costs
 
@@ -85,6 +86,9 @@ Every command in this lab is one line. If you're reading the PDF, copy the long 
 `Resources/Lab 4.3 - The Policy App.md` in your fork.
 
 ## 3. Create the search service and the embedding deployment
+
+You need your `<name>` in every command of this section, and your `projectEndpoint` at its end. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
+`<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`.
 
 The embedding deployment costs nothing while it's idle:
 
@@ -207,7 +211,8 @@ the right ones. The app has to say no.
 | 5 | __________ | ________ | ________________________________ |
 
 Do you want to try one change? Edit one sentence of `INSTRUCTIONS` in the script, and save the new run under another name, for
-example `--save rag_test_set_2.json`. It costs another $0.08 or so.
+example `--save rag_test_set_2.json`. It costs another $0.08 or so. If you set up the pipeline in Lab 3.3, don't push this change yet:
+it starts all of that pipeline's jobs. Section 8 of Lab 4.5 explains why.
 
 ## 8. Delete the index and the service, today
 
@@ -215,14 +220,21 @@ Lab 4.6 asks this search service a question too. If you do both labs today, keep
 
 ```bash
 python notebooks/lesson_4_3_rag_app.py delete
-az search service delete -g rg-ai103-lab -n <name>-search
 ```
 
-Type `y` when it asks. Then make sure that nothing is left. This should print nothing:
+That was the index. Now look for the service. This only reads:
 
 ```bash
-az search service list -g rg-ai103-lab --query "[].name" --output tsv
+az search service list -g rg-ai103-lab --query "[].id" --output tsv
 ```
+
+You should see one line, a long ID that ends with your `<name>-search`. Delete the service by this ID, and type `y` when it asks:
+
+```bash
+az search service delete --ids "<the long ID>"
+```
+
+Then list the services again. This time the command should print nothing.
 
 The mini costs nothing while it's idle, so you can keep the lab for Lab 4.4. Otherwise clean up everything now. Cleanup deletes the whole
 group `rg-ai103-lab` without asking, and a search service that's still in it:

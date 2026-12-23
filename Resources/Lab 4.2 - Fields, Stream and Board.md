@@ -25,7 +25,8 @@ task and compare. All our runs together cost less than three cents.
 
 > [!NOTE]
 > We ran every call of this lab with this script between December 19 and 23, 2026, on a Mac, in a project of our own. The numbers
-> below are from those runs. Yours will differ a little, and section 6 shows you how to compare.
+> below are from those runs. Yours will differ a little, and section 6 shows you how to compare. We've checked the command that deletes
+> the nano, but not run it.
 
 ## 1. Before you start
 
@@ -61,7 +62,8 @@ work. Deploy the mini, and wait for `"provisioningState": "Succeeded"`:
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
 ```
 
-Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup:
+Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
+`<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
 
 **Windows**
 
@@ -183,10 +185,17 @@ Your numbers won't be ours, so compare like this:
 
 I would use ____________________ to sort these messages, because ________________________________________.
 
-Now delete the nano. The command prints nothing when it works:
+Now delete the nano. First look at what's there. This only reads:
 
 ```bash
-az cognitiveservices account deployment delete -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-nano
+az cognitiveservices account deployment list -g rg-ai103-lab -n <name> --query "[].id" --output tsv
+```
+
+Each line is the long ID of one deployment. Take the one that ends with `/deployments/gpt-5.4-nano`, and delete only that. The command prints
+nothing when it works:
+
+```bash
+az resource delete --ids "<the long ID>"
 ```
 
 ## 7. Clean up
