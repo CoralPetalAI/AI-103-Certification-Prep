@@ -1,0 +1,8 @@
+{
+  "properties": {
+    "category": "CustomKeys",
+    "target": "https://<your-container-app>.azurecontainerapps.io",
+    "authType": "CustomKeys",
+    "credentials": { "keys": { "x-api-key": "<your NEXA_AIR_KEY>" } }
+  }
+}

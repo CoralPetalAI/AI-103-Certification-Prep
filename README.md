@@ -61,7 +61,7 @@ Python 3.13.
 | 6 | The 2026 policy search tool and three test sets | `policy_search_pilot`, `eval_policy_qa`, `eval_disruption_cases`, `search_relevance_labels` |
 | 7 | Phase 1 records, March and May 2027 | `dryrun_traces.jsonl`, `pilot_calls`, `pilot_eval_scores`, `indexer_runs`, `approvals` |
 | 8 | Documents | `documents/`: the policy library (help pages and PDFs), maintenance and ground-equipment documents, claim packs, engagement documents, a safety test set, service notices and the Azure estate export |
-| 9 | A sample form | `samples/itemized-claim-sheet.pdf`: an itemized claim sheet with a table and tick boxes, for Lesson 9.5 (a sample, not a claim) |
+| 9 | A sample form | `samples/itemized-claim-sheet.pdf`: an itemized claim sheet with a table and checkboxes, for Lesson 9.5 (a sample, not a claim) |
 
 As its last step the script adds the media pack for Modules 7 to 9: 199 photos, 6 masks for editing photos, 6 clips and
 40 customer calls in `Datasets/media/`, one download of 87 MB from this repository's Releases page. If the pack can't be
@@ -118,6 +118,8 @@ requirements.txt              pinned packages
 Resources/                    the setup guide, the study plan template and the lab guides (Markdown and PDF)
 labs/lab_env.py               checks your tools, creates your budget and lab, and cleans up (Lesson 1.4)
 notebooks/                    the lesson scripts, starting with the first look at the data (Lesson 1.5)
+nexa_air_api/, nexa_air_mcp.py  Nexa Air's mock booking API and its MCP server, the tools of Module 5's agents (Lessons 5.1 and 5.3)
+deploy/, .dockerignore        the same API and MCP server on your Azure Container Apps, in a resource group of their own (Lesson 5.3)
 azure.yaml, infra/            Nexa Air's Foundry platform as code: the Azure Developer CLI project and its Bicep template (Lesson 3.3)
 Nexa-Air-Data-Scripts/        the compiled data engine, the DuckDB helper, the reference fingerprints and the media file list
 .github/workflows/            checks the data on Windows, macOS and Linux; foundry-cicd.yml deploys the platform from your fork (Lesson 3.3)
