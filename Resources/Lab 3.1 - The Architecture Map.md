@@ -85,7 +85,7 @@ swedencentral DataZoneStandard                0 of 200 units in use
 Run both commands again with a region close to you. This command lists every region's name:
 
 ```bash
-az account list-locations --query "[].name" --output tsv
+az account list-locations --query "[?metadata.regionType=='Physical'].name" --output tsv
 ```
 
 Then fill in what you found. You can type into the fields of the PDF:
@@ -134,13 +134,13 @@ Keep the script and `architecture.md`. The first project asks for the platform's
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named` and a name, or `command not found: python` | Your environment is off, or you're not in the root of your fork. See section 1 |
+| 1 | `No module named` and a name, `command not found: python`, or `can't open file` | Your environment is off, or you're not in the root of your fork. See section 1 |
 | 2 | `No such file or directory`, and a path that starts with `Datasets` | Run `python generate_data.py` in the root of your fork (Lesson 1.5) |
 | 3 | `Please run 'az login'` | Sign in with `az login`, then run the command again |
 | 4 | `The Azure CLI isn't installed` | Follow section 2.3 of the Setup Guide, then open a new terminal |
 | 5 | A long error with `NoRegisteredProviderFound` | Misspelled, or not offered there. The end of the message lists the regions you can use |
 | 6 | `Azure lists no quota for gpt-5.4-mini here` | Pick another region |
-| 7 | `SyntaxError`, or `not enough values to unpack`, after your change | A row needs four texts in quotes, with commas between them, and a comma after the parenthesis |
+| 7 | `SyntaxError`, `TypeError`, `NameError`, or `not enough values to unpack`, after your change | A row needs four texts in quotes, with commas between them, and a comma after the parenthesis |
 | 8 | The preview says `Parse error`, or your test box is missing | Every short name must be different, and without spaces |
 | 9 | The preview shows only text, no boxes | Update VS Code, or push the file and open it on GitHub |
 
