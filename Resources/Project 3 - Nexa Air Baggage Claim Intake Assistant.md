@@ -83,7 +83,7 @@ You need your fork with the Nexa Air data in `Datasets/` (Lesson 1.5), and this 
 **Your results of Modules 7 to 9.** Most of the work is done: this project joins it. The starter looks for these files in the root of your
 fork, where the labs saved them:
 
-| # | File | What it holds | The command that writes it | Lab |
+| # | File | What it holds | Written by, in `notebooks/` | Lab |
 |---|---|---|---|---|
 | 1 | `photos.json` | What your analyzer said about the 120 bag photos | `lesson_7_5_cu_analyze.py photos` | 7.5 |
 | 2 | `shields.json` | Prompt Shields on the 33 policy-test pictures | `lesson_7_6_visual_safety.py shields` | 7.6 |
@@ -218,11 +218,20 @@ No picture reaches a model before it's screened. Your Lab 7.6 did that for the p
 
 Write `screen()`, with `post()` from the starter. These are the three calls of the gate:
 
-| # | Check | Host | Path | Body |
-|---|---|---|---|---|
-| 1 | Harm categories | `cognitiveservices` | `contentsafety/image:analyze?api-version=2024-09-01` | `{"image": {"content": <base64>}}` |
-| 2 | The text in the picture | `services.ai` | `contentunderstanding/analyzers/prebuilt-read:analyze?api-version=2025-11-01` | `{"inputs": [{"data": <base64>, "mimeType": "image/jpeg"}]}` |
-| 3 | That text, if there is any | `cognitiveservices` | `contentsafety/text:shieldPrompt?api-version=2024-09-01` | `{"userPrompt": <your task>, "documents": [<text>]}` |
+| # | Check | Host | Path |
+|---|---|---|---|
+| 1 | Harm categories | `cognitiveservices` | `contentsafety/image:analyze?api-version=2024-09-01` |
+| 2 | The text in the picture | `services.ai` | `contentunderstanding/analyzers/prebuilt-read:analyze?api-version=2025-11-01` |
+| 3 | That text, if there is any | `cognitiveservices` | `contentsafety/text:shieldPrompt?api-version=2024-09-01` |
+
+And these are their bodies, in the same order. `picture` is the photo from `as_base64()`, `text` is what the second call read, and `task` is
+what you'd ask the model about the photo:
+
+```python
+{"image": {"content": picture}}
+{"inputs": [{"data": picture, "mimeType": "image/jpeg"}]}
+{"userPrompt": task, "documents": [text]}
+```
 
 The answers have the same form as in Lab 7.6. Try two photos, read what was saved, then run the rest:
 
@@ -264,10 +273,12 @@ python projects/p3/intake_assistant.py calls --azure --limit 2
 python projects/p3/intake_assistant.py calls --azure
 ```
 
-4. Write `match()`: check each field against the records. Is the booking in `bookings`? Which bag report belongs to it? The report look-up,
+Then check what came back:
+
+1. Write `match()`: check each field against the records. Is the booking in `bookings`? Which bag report belongs to it? The report look-up,
    `api().get("/baggage/reports/<report_id>")`, gives the bag tag and the kind. `flights` has the flight's number and date. Is a claim filed
    for this bag already?
-5. Decide who's right when the call and the records disagree, field by field. And if you can't be sure which booking or which report it is,
+2. Decide who's right when the call and the records disagree, field by field. And if you can't be sure which booking or which report it is,
    the call goes to a person.
 
 ```bash
