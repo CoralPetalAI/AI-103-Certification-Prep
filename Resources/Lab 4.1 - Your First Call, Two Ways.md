@@ -32,6 +32,9 @@ You pay only for the two calls that work: ours cost less than a tenth of a cent 
 - Your fork and its `.venv` from Lesson 1.4, and the data from Lesson 1.5.
 - The script `notebooks/lesson_4_1_first_call.py`. If it isn't in your fork yet, open your fork on GitHub, click **Sync fork**, then
   **Update branch**, and run `git pull`.
+- **Only if you set up the pipeline of Lab 3.3:** this update changes its workflow file, so **Sync fork** may start it. If your lab is
+  cleaned up, or you don't want a run, first delete the variable `AZURE_CLIENT_ID` in your fork. Section 5.3 of Lab 3.3 shows where it is,
+  and how to get it back.
 
 Open a terminal in the root of your fork, and switch your environment on:
 

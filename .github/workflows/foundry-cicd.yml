@@ -9,11 +9,11 @@
 #   the agent    AZURE_AI_PROJECT_ID, FOUNDRY_PROJECT_ENDPOINT
 #   evaluate     SEARCH_ENDPOINT
 # Without AZURE_CLIENT_ID every job is skipped; without AZURE_AI_PROJECT_ID the agent and evaluate are; without
-# SEARCH_ENDPOINT only evaluate is. A run of evaluate costs about $0.30 (Lab 4.5). The identity
-# behind AZURE_CLIENT_ID needs a federated credential for this repository's main branch, the Contributor role, and
-# Foundry User on the Foundry resource (Lab 3.3, sections 5 and 7), and for evaluate, Search Index Data Reader on the
-# search service. `azd pipeline config` creates the identity, its
-# federated credential, the Contributor role and the first six variables.
+# SEARCH_ENDPOINT only evaluate is. A run of evaluate costs about $0.30 (Lab 4.5).
+# The identity behind AZURE_CLIENT_ID needs a federated credential for this repository's main branch, the Contributor
+# role, and Foundry User on the Foundry resource (Lab 3.3, sections 5 and 7), and for evaluate, Search Index Data Reader
+# on the search service. `azd pipeline config` creates the identity, its federated credential, the Contributor role and
+# the first six variables.
 name: Foundry platform CI/CD
 
 on:

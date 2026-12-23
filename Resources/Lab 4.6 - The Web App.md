@@ -71,11 +71,14 @@ python labs/lab_env.py setup
 ```
 
 Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
-work. Deploy the mini, and wait for `"provisioningState": "Succeeded"`:
+work. Deploy the mini:
 
 ```bash
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
 ```
+
+Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
+`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
 `<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
@@ -106,10 +109,13 @@ First, a workspace that will hold the logs:
 az monitor log-analytics workspace create -g rg-ai103-lab -n <name>-logs -l eastus2 --tags program=AI-103 purpose=lab
 ```
 
-Then Application Insights itself. If the CLI asks to install the extension `application-insights`, type `Y`:
+Did you do this lab before, and clean up less than 14 days ago? Then this brings your old workspace back, with its logs. That's fine.
+
+Then Application Insights itself. If the CLI asks to install the extension `application-insights`, type `Y`. The answer would hold the
+connection string, so `--output none` keeps it off your screen:
 
 ```bash
-az monitor app-insights component create -g rg-ai103-lab -a <name>-insights -l eastus2 --workspace <name>-logs --kind web --application-type web --tags program=AI-103 purpose=lab
+az monitor app-insights component create -g rg-ai103-lab -a <name>-insights -l eastus2 --workspace <name>-logs --kind web --application-type web --tags program=AI-103 purpose=lab --output none
 ```
 
 Now the connection. The first half of this command reads the resource's ID and its connection string. The second half hands both to your
@@ -129,7 +135,8 @@ Check it:
 az cognitiveservices account project connection list -g rg-ai103-lab -n <name> --project-name nexa-air-lab --query "[].{name:name, category:properties.category, default:properties.isDefault}" --output table
 ```
 
-You should see `app-insights`, with the category `AppInsights`, and `True` under `Default`.
+Look for a line with the category `AppInsights`, and `True` under `Default`. Its name is `app-insights`. If the line isn't there, see row 3
+of section 10.
 
 ## 4. Run the SDK tour
 
@@ -195,7 +202,7 @@ Without a search service, the app says what's missing, and that's what you want 
 |---|---|---|---|
 | 1 | `/health` | ________ | ________________________________ |
 | 2 | `/rebooking` | ________ | ________________________________ |
-| 3 | `/policy` | ________ | ________________________________ |
+| 3 | `/policy` | ________ | ________________________________________________ |
 
 You can also open `http://localhost:8040/docs` in your browser. FastAPI builds that page from your routes, and you can call them there.
 
@@ -240,7 +247,7 @@ def sorting(q: Question):
 ```
 
 It uses the client that the app made when it started, and the instructions and the schema of Lab 4.2. Nothing is copied. Before you call it,
-write down what you expect for this message:
+write down what you expect for this message. The topics to choose from are in `TOPICS`, in the script of Lab 4.2:
 
 ```text
 Booking X2CJLY, last name Hill. My flight today was canceled.
@@ -248,7 +255,7 @@ Booking X2CJLY, last name Hill. My flight today was canceled.
 
 | # | Field | I expect | I got |
 |---|---|---|---|
-| 1 | `topic` | ____________________ | ____________________ |
+| 1 | `topic` | ________________________________ | ________________________________ |
 | 2 | `flight_number` | ____________________ | ____________________ |
 | 3 | `booking_reference` | ____________________ | ____________________ |
 | 4 | `language` | ____________________ | ____________________ |
@@ -259,7 +266,7 @@ Stop the app, start it again, and call your route:
 python -c "import requests; r = requests.post('http://localhost:8040/sorting', json={'question': 'Booking X2CJLY, last name Hill. My flight today was canceled.'}); print(r.status_code, r.text)"
 ```
 
-Then try one that's all yours. A route doesn't need a model: `flow.tools_mod.get_flight_status(297, "2026-12-22")` gives you a flight's status
+The message names no flight, so `flight_number` should be `null`. Then try one that's all yours. A route doesn't need a model: `flow.tools_mod.get_flight_status(297, "2026-12-22")` gives you a flight's status
 from the data, for free. What should your route answer when the flight doesn't exist?
 
 My route is ____________________, and it returns ________________________________.
@@ -331,18 +338,20 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, or a sign-in error | See rows 1 to 4 of section 8 in Lab 4.1 |
+| 1 | `No module named`, `can't open file`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, a sign-in error, `Connection error`, or `Failed to resolve` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `ValueError: No default connection found` | Your project has no Application Insights connection yet. See section 3 |
-| 3 | The long command of section 3 fails | Check your `<name>` in both halves. If the first half finds no resource, the second has nothing to send. Then look at the list again |
-| 4 | `StopIteration` when the app starts | The script of Lab 4.3 or Lab 4.4 isn't in `notebooks/`. Sync your fork |
-| 5 | `address already in use`, or error 10048 on Windows | Another program uses port 8040, perhaps an app you didn't stop. Stop it, or start this one with `--port 8041` and change the address in the calls |
-| 6 | `ConnectionError` in the second window | The app isn't running. Look at its window |
-| 7 | `500 Internal Server Error` | The real error is in the app's window, in its last lines. A 404 there means the deployment is missing, and a 401 or 403 that a role isn't active yet |
-| 8 | `422` and `Field required` | The app expects JSON with a field called `question` |
-| 9 | `503` from `/policy`, though you have a search service | `SEARCH_ENDPOINT` must be set in the app's window, before the app starts |
-| 10 | `StorageAccountAlreadyTaken` | Somebody has that name. Add a digit, and use the new name in every command and in `connection.json` |
-| 11 | `AuthorizationPermissionMismatch` | Your storage role isn't active yet. Wait ten minutes, and try again |
-| 12 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 3 | The long command of section 3 fails, or the list shows no `AppInsights` | Check your `<name>` in both halves. If the first half finds no resource, the second has nothing to send. Then look at the list again. Still no line with the category `AppInsights`? Connect it in the Foundry portal: open your project, then **Build**, **Agents**, **Traces**, **Connect**, choose `<name>-insights`, and click **Connect**. You can also use **Manage**, **Project details**, **Connected resources**, **Add connection**, **Application Insights**. The connection may get another name there. That's fine, because the scripts look for its category. Run the list command again. Only if there's still no such line, stop here, because sections 4 to 8 need it: clean up with section 9, and ask the Petal Agent or your instructor |
+| 4 | `name is already in use`, from the workspace command | For 14 days after a cleanup, the name comes back only in the region it had. Use `-l eastus2`, as printed. Or take a new name, such as `<name>-logs2`, in this command and the next one |
+| 5 | `StopIteration` when the app starts | The script of Lab 4.3 or Lab 4.4 isn't in `notebooks/`. Sync your fork |
+| 6 | `address already in use`, or error 10048 on Windows | Another program uses port 8040, perhaps an app you didn't stop. Stop it, or start this one with `--port 8041` and change the address in the calls |
+| 7 | `ConnectionError` in the second window | The app isn't running. Look at its window |
+| 8 | `500 Internal Server Error` | The real error is in the app's window, in its last lines. A 404 there means the deployment is missing, and a 401 or 403 that a role isn't active yet |
+| 9 | `422` and `Field required` | The app expects JSON with a field called `question` |
+| 10 | `503` from `/policy`, though you have a search service | `SEARCH_ENDPOINT` must be set in the app's window, before the app starts |
+| 11 | `StorageAccountAlreadyTaken` | Somebody has that name. Add a digit, and use the new name in every command and in `connection.json` |
+| 12 | `AuthorizationPermissionMismatch` | Your storage role isn't active yet. Wait ten minutes, and try again |
+| 13 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
+| 14 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

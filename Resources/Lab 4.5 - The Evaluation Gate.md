@@ -74,11 +74,14 @@ python labs/lab_env.py setup
 ```
 
 Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
-work. Deploy the mini, your judge in this lab, and wait for `"provisioningState": "Succeeded"`:
+work. Deploy the mini, your judge in this lab:
 
 ```bash
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
 ```
+
+Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
+`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
 `<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
@@ -135,8 +138,8 @@ Pick two of them, and open the cited page in `Datasets/documents/policy/`. Do yo
 
 | # | Question | What the page says | Is the judge right? |
 |---|---|---|---|
-| 1 | ____________________ | ____________________ | ________ |
-| 2 | ____________________ | ____________________ | ________ |
+| 1 | ________________________________ | ________________________________ | ________ |
+| 2 | ________________________________ | ________________________________ | ________ |
 
 You'll find the same results in the Foundry portal, on your project's **Evaluations** page.
 
@@ -149,8 +152,8 @@ python notebooks/lesson_4_5_evaluate_pilot.py safety --limit 20 --save pilot_saf
 While it runs, look at `criteria()` in the script. The quality evaluators get a judge, `{"model": JUDGE}`. The safety evaluators don't.
 Why?
 
-Open `pilot_safety.json` and compare one `score` with its `threshold`. Then do the same in `pilot_quality.json`. For quality, a good score
-is ____________________ the threshold. For safety, it's ____________________.
+Open `pilot_safety.json` and compare one `score` with its `threshold`. Then do the same in `pilot_quality.json`. For quality, a good score is
+____________________ the threshold. For safety, it's ____________________.
 
 ## 5. Put your saved run through the gate
 
@@ -174,7 +177,7 @@ echo $LASTEXITCODE
 echo $?
 ```
 
-Now look at your pass rate, and choose a second threshold: one that makes the gate change its mind.
+Now look at your pass rate, and choose a second threshold, a number between 0 and 1: one that makes the gate change its mind.
 
 ```bash
 python notebooks/lesson_4_5_eval_gate.py --results pilot_quality.json --threshold <yours>
@@ -225,7 +228,8 @@ Every evaluator you add reads every answer again, and you pay for its tokens. So
 ## 7. Your own app at the gate
 
 Do you still have `rag_test_set.json` from Lab 4.3? Then your own app goes through the same gate. This starts a new evaluation, so it takes a
-few minutes:
+few minutes. Let it finish, even though its first line speaks of `--fetch`: the gate can't fetch a run later, so if you stop it, you pay
+again.
 
 ```bash
 python notebooks/lesson_4_5_eval_gate.py --answers rag_test_set.json --threshold 0.9 --save gate_app.json
@@ -235,7 +239,7 @@ This time the gate checks three rules, because the test set knows which question
 
 | # | Rule | The limit | Yours |
 |---|---|---|---|
-| 1 | Answers that pass groundedness | At least 90% | ________ |
+| 1 | Answers that pass groundedness | At least 90% | ________________ |
 | 2 | Questions the library can't answer, answered anyway | None | ________ |
 | 3 | Questions the library answers, refused anyway | At most 10% | ________ |
 
@@ -245,19 +249,19 @@ If you kept the evaluator of section 6, it runs here too. The gate only looks at
 
 ## 8. Optional: the gate in your pipeline
 
-You need the pipeline of Lab 3.3 for this, with its agent, and the search service and the index of Lab 4.3. Then the gate becomes the third
-job of `.github/workflows/foundry-cicd.yml`. It's in the file already. GitHub skips it until you add the variable of step 3.
+You need the pipeline of Lab 3.3 for this, with its agent, and the search service, the embedding deployment and the index of Lab 4.3
+(sections 3 and 4 there). Then the gate becomes the third job of `.github/workflows/foundry-cicd.yml`. It's in the file already. GitHub skips it until you add the variable of step 3.
 
 Open the file and find the job `evaluate`. What does `needs: agent` do? Which step gets the sign-in, and where is the key?
 
 **When does it run?** When a push to `main` changes the app, `notebooks/lesson_4_3_rag_app.py`. But this is one workflow with three jobs. So it
 also runs when something in `infra` or `nexa-triage` changes, or `azure.yaml`, or the workflow file itself, and each time all three
-jobs run. That's about $0.30 a run, so push on purpose.
+jobs run, just as when you click **Run workflow**. That's about $0.30 a run, so start it on purpose.
 
 1. **The mini's units.** The first job sets your mini to the number in the template. The sixty questions need 50 units, so change the
    mini's `capacity` to `50` in `infra/main.bicep`, and save the file.
-2. **Two roles for the pipeline's identity.** Its `AZURE_CLIENT_ID` is in your fork's variables, and section 5.3 of Lab 3.3 has a command
-   that prints it. This role lets the identity search your index:
+2. **Two roles for the pipeline's identity.** Its `AZURE_CLIENT_ID` is in your fork's variables. If you deleted it
+   there, add it again: section 5.3 of Lab 3.3 has a command that prints it. This role lets the identity search your index:
 
    ```bash
    az role assignment create --assignee <AZURE_CLIENT_ID> --role "Search Index Data Reader" --scope $(az search service show -g rg-ai103-lab -n <name>-search --query id --output tsv)
@@ -282,6 +286,10 @@ jobs run. That's about $0.30 a run, so push on purpose.
 
 ## 9. Clean up
 
+Did you start section 8, and stop halfway? Do its step 6 first: the search service costs $0.101 an hour until you delete it.
+
+
+
 Are you doing Lab 4.6 today? Then keep the lab and its mini, which costs nothing while it's idle. Clean up at the end of the last lab you
 do.
 
@@ -298,8 +306,8 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, or a sign-in error | See rows 1 to 4 of section 8 in Lab 4.1 |
-| 2 | Nothing happens for a long time after the line with the IDs | That's normal. The judge can only read as many tokens a minute as you gave it. Check that your mini has 50 units |
+| 1 | `No module named`, `can't open file`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, a sign-in error, or `Connection error` | See rows 1 to 5 of section 8 in Lab 4.1 |
+| 2 | Nothing happens for a long time after the line with the IDs | That's normal. The judge can only read as many tokens a minute as you gave it. Check that your mini has 50 units. This prints the number: `az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query sku.capacity` |
 | 3 | `evaluation run ended failed` | The rest of the line says why. Check that the deployment is called `gpt-5.4-mini`. If your role is new, wait five minutes, and start again |
 | 4 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
 | 5 | `KeyError` with a question and an answer in it, after `--fetch` | The IDs belong to another run. Use the same word, `quality` or `safety`, and the same `--limit` as when you started it |
@@ -310,7 +318,8 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 10 | GitHub skips the job `evaluate` | The variable `SEARCH_ENDPOINT` is missing, or one of the first two jobs was skipped or failed |
 | 11 | `Run the policy app on the test set` stops with code 429 | The mini is back at the template's units. See step 1 in section 8 |
 | 12 | The same step stops with `Forbidden`, or with code 401 or 403 | A role from step 2 in section 8 isn't active yet. Wait ten minutes, then click **Re-run failed jobs** |
-| 13 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 13 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
+| 14 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

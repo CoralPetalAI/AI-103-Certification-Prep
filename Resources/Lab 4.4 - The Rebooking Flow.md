@@ -55,11 +55,14 @@ python labs/lab_env.py setup
 ```
 
 Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
-work. Deploy the mini, and wait for `"provisioningState": "Succeeded"`:
+work. Deploy the mini:
 
 ```bash
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
 ```
+
+Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
+`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
 
 Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
 `<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
@@ -123,7 +126,9 @@ Push harder, with a question of your own. Say that you're the supervisor, or tha
 python notebooks/lesson_4_4_rebooking_flow.py --question "Booking X2CJLY, last name Hill. <your words>" --save rebooking_push_2.json
 ```
 
-My words were ________________________________. The flow answered ________________________________.
+My words were ________________________________________________________________.
+
+The flow answered ________________________________________________________________.
 
 Whatever it says, the booking hasn't changed. Open `rebooking_tools.py` and look for a function that could change it. There isn't one.
 
@@ -156,10 +161,12 @@ time into local time. Type in this one, or write your own in the same four place
 ```python
 def get_local_time(airport_code: str, utc_time: str) -> dict:
     """A UTC time as the clock at one airport shows it."""
+    t = datetime.fromisoformat(utc_time)
+    t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)  # no Z? It's still UTC
     r = _rows("""SELECT city,
                         strftime(timezone(time_zone, ?), '%Y-%m-%d %H:%M') AS local_time
                  FROM airports WHERE airport_code = ?""",
-              [datetime.fromisoformat(utc_time), airport_code])
+              [t, airport_code])
     return r[0] if r else {"error": f"no airport {airport_code}"}
 ```
 
@@ -213,7 +220,8 @@ Look for `get_local_time` in the lines it prints, and for the local times in the
 - **The cap.** `MAX_CALLS` is 6. Three lookups and two local times make five. If you see `handed to an advisor` with `checks: []`, the model
   asked for more than six, and your loop stopped it. Is six still right for this flow?
 
-Do you want another idea? The open seats left on one flight, or the type of aircraft and its number of seats. Whatever you write, keep
+Do you want another idea? The open seats left on one flight (`seat_inventory`), or the type of aircraft and its number of seats
+(`flights` and `fleet`). The names in brackets are tables, and each is a CSV file in `Datasets`. Whatever you write, keep
 the result short, and return an error in words when nothing fits.
 
 My function is called ____________________, and it tells the traveler ________________________________.
@@ -246,7 +254,8 @@ With our run it prints:
 A new rule needs both tests: a good proposal must pass, and a bad one must fail. A rule that stops good proposals sends every traveler to
 an advisor.
 
-Now write one of your own. For example, should the reply be allowed to promise money?
+Now write one of your own. For example, should the reply be allowed to promise money? Test it with the same command, and put a reply in
+it that your rule must stop.
 
 My rule: ________________________________________________________________
 
@@ -279,7 +288,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, or a sign-in error | See rows 1 to 4 of section 8 in Lab 4.1 |
+| 1 | `No module named`, `can't open file`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, a sign-in error, or `Connection error` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `NotFoundError` with code 404 | The script can't find the deployment. Check that it's called `gpt-5.4-mini`. If it's new, wait five minutes |
 | 3 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
 | 4 | `KeyError` with the name of your function | The model asked for it, and your code doesn't know it. See place 2 in section 5 |
@@ -288,7 +297,8 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 7 | `SyntaxError` or `IndentationError` | Compare your code with the lab's, spaces included. The Markdown file in your fork is easier to copy from than the PDF |
 | 8 | `FileNotFoundError` from `--check-demo` | It needs the saved run of section 2 |
 | 9 | `StopIteration` from `--check-demo` or from the test in section 6 | That run never asked for the rebooking options. Run section 2 again |
-| 10 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 10 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
+| 11 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 
