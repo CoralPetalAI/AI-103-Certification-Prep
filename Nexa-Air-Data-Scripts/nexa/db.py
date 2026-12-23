@@ -2,7 +2,7 @@
 
     from nexa.db import connect
     con = connect()                       # default: Datasets/ in the repository root (works from any subfolder)
-    con.sql("SELECT COUNT(*) FROM orders").show()
+    con.sql("SELECT COUNT(*) FROM flights").show()
 """
 from pathlib import Path
 

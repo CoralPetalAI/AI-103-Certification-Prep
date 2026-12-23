@@ -120,8 +120,7 @@ Type `git --version`. If you don't see a version number, get Git from [git-scm.c
    cd AI-103-Certification-Prep
    ```
 
-3. Create a virtual environment, switch it on, and install the pinned packages. The lesson shows `python -m venv .venv`.
-   The commands below name 3.13, in case you have another Python too.
+3. Create a virtual environment, switch it on, and install the pinned packages.
 
    **Windows**
 
@@ -144,7 +143,8 @@ below from the root of your fork. Commit your code and notebooks, but never `Dat
 
 ## 4. Sign in and check your tools
 
-The check is a script in your fork, so it comes after the clone.
+The check is a script in your fork, so it comes after the clone. It looks at the command line tools, your Python
+version, and which subscription you're signed in to. It doesn't look for VS Code.
 
 ```bash
 az login
@@ -152,7 +152,7 @@ python labs/lab_env.py check
 ```
 
 Sign in with the account that owns your subscription. This is a real run, on a Mac without the Azure Developer CLI.
-On your computer, every tool should say `ok`:
+On your computer, the first four lines should all say `ok`:
 
 ```text
 python  ok
@@ -199,7 +199,8 @@ It takes a few minutes, and creates:
 
 At the end, it prints the resource's name, its endpoint, your project's endpoint, `localAuthDisabled` and the state.
 Check that `localAuthDisabled` is `true`: local authentication is disabled, so there are no keys. To see the lines from
-the lesson, put in the name that setup printed:
+the lesson, run this command with the name that setup printed. It's one line. If you're reading the PDF, copy it from
+`Resources/Setup Guide.md` in your fork:
 
 ```bash
 az cognitiveservices account show -g rg-ai103-lab -n <name> --query "{kind:kind, location:location, localAuthDisabled:properties.disableLocalAuth, state:properties.provisioningState}"
@@ -243,6 +244,7 @@ Without the purge, Azure would keep the deleted Foundry resource, and its name, 
 | 3 | `Sign in first: az login` | Run `az login`, then the command again |
 | 4 | Cleanup seems to hang | It waits until Azure lists the deleted resource, so that it can purge it. That can take a few minutes. Let it finish |
 | 5 | `still there:` and a list of names | These resources carry the program's tag. Look them up in the Azure portal, and delete the ones you don't need |
+| 6 | Setup fails and the message mentions a deleted resource, or cleanup says `isn't purged yet` | Azure still holds the old resource. Wait a few minutes, then run `python labs/lab_env.py cleanup` until it prints `purged` and the name. Then run setup again |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

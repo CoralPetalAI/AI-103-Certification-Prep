@@ -4,7 +4,8 @@ Run it from the root of your fork, after `python generate_data.py` and `python v
 
     python notebooks/lesson_1_5_first_look.py
 
-Your turn (1.5.9): change the dates, and compare the storm with the week before it.
+Your turn (1.5.9): change the dates in STORM_FLIGHTS and STORM_WEEK_CONTACTS, and compare the storm with the week
+before it. The labels in main() stay the same, so change those too.
 """
 import sys
 

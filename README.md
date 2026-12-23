@@ -9,8 +9,8 @@
 
 A **Petal Certification Prep** program from the Coral Petal AI Academy. You join Coral Petal AI as an Azure AI engineer on the Nexa Air engagement and build its AI apps and agents in Microsoft Foundry while you prepare for Microsoft's exam AI-103.
 
-This repository becomes your lab workspace for the whole program: the setup guide, the Nexa Air lab files and the
-learner resources arrive here before the first lessons open.
+This repository is your lab workspace for the whole program. Start with the
+[Setup Guide](Resources/Setup%20Guide.md). The files for later lessons arrive here before those lessons open.
 
 ## Course structure
 
@@ -19,13 +19,14 @@ projects and final exam, in the order you take them.
 
 ## Quick start: the Nexa Air data
 
-Lesson 1.5 walks you through these steps. You need Python 3.13.
+The [Setup Guide](Resources/Setup%20Guide.md) explains steps 1 and 2 (Lesson 1.4). Lesson 1.5 covers step 3. You need
+Python 3.13.
 
 1. Fork this repository to your own GitHub account and clone your fork.
 2. Create a virtual environment and install the pinned packages:
    ```
-   python -m venv .venv
-   source .venv/bin/activate          # Windows: .venv\Scripts\activate
+   python3.13 -m venv .venv           # Windows: py -3.13 -m venv .venv
+   source .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
    pip install -r requirements.txt
    ```
 3. Generate the data, then check it:
@@ -115,7 +116,7 @@ assets/                       logos for this README
 
 ## Getting help
 
-Book a 1:1 session with a Coral Petal AI instructor, ask the Petal Agents on your student dashboard, or post in
+Book a 1:1 session with a Coral Petal AI instructor, ask the Petal Agent on your student dashboard, or post in
 the Slack community. Learn more at [coralpetal.ai](https://coralpetal.ai).
 
 This program prepares you for Microsoft's exam AI-103. Coral Petal AI is not affiliated with or endorsed by Microsoft, and the

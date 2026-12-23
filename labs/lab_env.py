@@ -103,9 +103,14 @@ def setup(_):
 def cleanup(_):
     acct = account()
     name = foundry_name(acct["id"])
-    foundry = False
+    # A note on this computer, from the delete to the purge. If you stop cleanup in between, or Azure is slow, the next
+    # cleanup still knows that a purge is due. After 48 hours Azure has purged the resource itself.
+    note = Path(tempfile.gettempdir()) / f"{name}-to-purge"
+    foundry = note.exists() and time.time() - note.stat().st_mtime < 48 * 3600
     if az("group", "exists", "--name", GROUP):
-        foundry = bool(az("cognitiveservices", "account", "list", "-g", GROUP, check=False))
+        if az("cognitiveservices", "account", "list", "-g", GROUP):
+            foundry = True
+            note.touch()
         print(f"deleting {GROUP} and everything in it (a few minutes)")
         az("group", "delete", "--name", GROUP, "--yes")
     # A deleted Foundry resource stays soft-deleted for 48 hours and keeps its name; purge it so the next lab can
@@ -115,8 +120,14 @@ def cleanup(_):
         if any(d["name"] == name for d in gone):
             az("cognitiveservices", "account", "purge", "-g", GROUP, "-n", name, "-l", LOCATION)
             print(f"purged {name}")
+            note.unlink(missing_ok=True)
             break
-        time.sleep(10)
+        if foundry:
+            time.sleep(10)
+    else:                                               # no purge happened
+        if foundry:
+            sys.exit(f"{name} isn't purged yet, because Azure doesn't list it as deleted. "
+                     "Run cleanup again in a few minutes.")
     left = az("resource", "list", "--tag", "program=AI-103", check=False) or []
     print("nothing left from the labs" if not left else f"still there: {[r['name'] for r in left]}")
 
