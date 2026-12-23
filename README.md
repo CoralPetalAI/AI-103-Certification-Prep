@@ -115,10 +115,11 @@ AI-103 - Developing AI Apps and Agents on Azure - Course Structure.pdf
 generate_data.py              builds the Nexa Air data into Datasets/ and adds the media pack
 validate_data.py              checks your data matches everyone else's
 requirements.txt              pinned packages
-Resources/                    the setup guide, the study plan template and the lab guides (Markdown and PDF)
+Resources/                    the setup guide, the study plan template, the lab guides and the project briefs (Markdown and PDF)
 labs/lab_env.py               checks your tools, creates your budget and lab, and cleans up (Lesson 1.4)
 notebooks/                    the lesson scripts, starting with the first look at the data (Lesson 1.5)
 azure.yaml, infra/            Nexa Air's Foundry platform as code: the Azure Developer CLI project and its Bicep template (Lesson 3.3)
+projects/                     the starters of the lab projects, one folder each: p1 is Project 1, the platform blueprint
 Nexa-Air-Data-Scripts/        the compiled data engine, the DuckDB helper, the reference fingerprints and the media file list
 .github/workflows/            checks the data on Windows, macOS and Linux; foundry-cicd.yml deploys the platform from your fork (Lesson 3.3)
 .gitignore                    keeps generated data out of GitHub

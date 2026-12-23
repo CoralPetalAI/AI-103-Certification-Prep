@@ -17,6 +17,7 @@ nexa_air_api_ops.jsonl
 
 # The compiled template that `az bicep build` writes (Lesson 3.3)
 infra/main.json
+projects/*/infra/main.json
 
 # Python
 .venv/
