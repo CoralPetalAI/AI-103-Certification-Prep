@@ -15,14 +15,14 @@ you there. Lesson P1.2 explains the approach. There are no results in here, beca
 | # | Section | Lesson |
 |---|---|---|
 | 1 | [The request](#1-the-request) | P1.1.1 |
-| 2 | [What you hand in](#2-what-you-hand-in) | P1.1.3, P1.1.4 |
+| 2 | [What you hand in](#2-what-you-hand-in) | P1.1.3, P1.1.4, P1.2.7 |
 | 3 | [Before you start](#3-before-you-start) | 1.4, 3.3 |
 | 4 | [Step 1: Services and layout](#4-step-1-services-and-layout) | P1.2.2 |
 | 5 | [Step 2: Measure the agent's call](#5-step-2-measure-the-agents-call) | P1.2.3 |
 | 6 | [Step 3: Demand and the bill](#6-step-3-demand-and-the-bill) | P1.2.4 |
 | 7 | [Step 4: Sizes and quota](#7-step-4-sizes-and-quota) | P1.2.5 |
 | 8 | [Step 5: The platform as code](#8-step-5-the-platform-as-code) | P1.2.6 |
-| 9 | [Your one page](#9-your-one-page) | P1.2.7 |
+| 9 | [Your one page](#9-your-one-page) | P1.2.7, P1.2.8 |
 | 10 | [Push and check the box](#10-push-and-check-the-box) | P1.2.8 |
 | 11 | [Clean up](#11-clean-up) | P1.2.8 |
 | 12 | [If something goes wrong](#12-if-something-goes-wrong) | Any time |
@@ -30,8 +30,9 @@ you there. Lesson P1.2 explains the approach. There are no results in here, beca
 > [!NOTE]
 > We ran our own solution of steps 1 to 4 on a Mac, and its probe on December 19, 2026. On December 23, 2026, we compiled our Bicep
 > file, previewed it and deployed it at lab sizes, with the Azure CLI and without the image model. We haven't run `azd provision` or
-> the pipeline for this project yet. What this brief says about them comes from Lab 3.3, where we ran both commands. In that lab, we
-> stopped the pipeline while it was still provisioning. So your screen may differ from the words here. If a step stops, look in section 12 first,
+> the pipeline for this project yet. What this brief says about them comes from Lab 3.3, where we ran both, but
+> stopped the pipeline while it was still provisioning. The starter's own call has only met a stand-in, not a real model. And we haven't
+> tried this project on a Windows or Linux computer. So your screen may differ from the words here. If a step stops, look in section 12 first,
 > then ask the Petal Agent or your instructor.
 
 ## 1. The request
@@ -122,7 +123,7 @@ It prints your service map from Lab 2.1, one line for each of the twelve request
 1. Read the map again. If you'd choose differently today, change it, and be ready to say why.
 2. Let the script count the requests per service.
 3. List the models that the platform has to deploy. A model that two requests share is one deployment.
-4. Take your diagram from Lab 3.1, and check it against the eight requirements, one by one. Which one can't your lab show, and what
+4. Take your diagram from Lab 3.1, and check it against the eight requirements, one by one. Which ones can't your lab show, and what
    would production do?
 
 **Check yourself:** do your counts add up to twelve? Can you point to the place in your layout that answers each requirement?
@@ -168,7 +169,7 @@ Write `demand()` first. It runs on your data and costs nothing:
 1. Count the 2026 conversations of US web chat and app messaging, month by month, from `contact_volume_hourly`. Use `offered`, not
    `handled`: the agent will also meet the travelers who gave up waiting. Find the average month and the busiest one.
 2. Find the disruption days, from `flights`: the days when more than 8% of departures were canceled at either hub. What share of the
-   year's chat and app contacts lands on them?
+   year's chat and app contacts lands on them? Count all three centers for this one, and days in UTC.
 
 ```bash
 python projects/p1/blueprint.py demand
@@ -212,9 +213,10 @@ calls of a conversation carry more tokens?
 ### 8.1 Write the sizes and copy your files
 
 Write `code()`. It saves your sizes to `projects/p1/infra/deployments.json`, one list per zone, so that the Bicep file can read them
-and nobody types a capacity by hand.
+and nobody types a capacity by hand. Both lists need the agent's model, with its size from step 4. You can add a model from an earlier
+lab, with that lab's type and units. The others can wait for their lessons.
 
-Start from your files of Lab 3.3:
+Start from your files of Lab 3.3. Copy them only once, because a second copy would undo your changes:
 
 ```bash
 cp -r infra projects/p1/infra
@@ -230,7 +232,7 @@ Then change the copies. Leave the originals as they are:
 | 1 | `infra/main.bicep` | Read `deployments.json` with `loadJsonContent()` instead of the list in the file. Add a parameter `zone` that picks the list, and a parameter `capacityCap` that no deployment may go over. Make one project per agent, not one project. Make the deployments wait for all of them |
 | 2 | `infra/main.parameters.json` | Fill in the two new parameters from the azd environment: `${NEXA_ZONE}` and `${NEXA_CAPACITY_CAP}` |
 | 3 | `azure.yaml` | A name of its own, `nexa-air-platform`, and a comment that lists the environments you'd use: one per zone and stage |
-| 4 | `p1-platform.yml` | Keep the job `platform` and delete the other two. Change `name:`, the `paths:` line and the concurrency group. Let the job work in `./projects/p1`. Set your two new values where the job creates its azd environment |
+| 4 | `p1-platform.yml` | Keep the job `platform` and delete the other two. Change `name:`, the `paths:` line and the concurrency group. Let the job work in `./projects/p1`. The job `agent` shows how, with its `working-directory`. Set your two new values where the job creates its azd environment |
 
 Two operations at once on the same Foundry resource fail with `RequestConflict`. So create the projects one at a time, with
 `@batchSize(1)`, as Lesson 3.3's file does for the deployments.
@@ -249,13 +251,13 @@ Without two free units, take it out of `deployments.json` for your lab. Now prev
 az deployment group what-if -g rg-ai103-lab --template-file infra/main.bicep --parameters zone=us foundryName=<name> capacityCap=10
 ```
 
-You should find a `+` line for each project. Your Foundry resource shows up as `~` Modify. Most of that is noise, and the changed tags
-are real, as in Lab 3.3. No deployment should have more than 10 units.
+You should find a `+` line for each project. The lab's own project gets a `*`: it stays as it is. Your Foundry resource shows up as `~`
+Modify. Most of that is noise, and the changed tags are real, as in Lab 3.3. No deployment should have more than 10 units.
 
 ### 8.3 Provision at lab sizes
 
-You're still in `projects/p1`. Create one azd environment, for the US zone and your lab. The first command prints the ID that the
-second one needs:
+You're still in `projects/p1`. (Your script runs only from the root of your fork. From here, it stops with `can't open file`.) Create one
+azd environment, for the US zone and your lab. The first command prints the ID that the second one needs:
 
 ```bash
 az account show --query id --output tsv
@@ -277,8 +279,8 @@ azd provision -e dev-us
 ```
 
 > [!WARNING]
-> Don't create the production environments in your lab. azd makes the newest environment the default, so the next `azd provision`
-> would use it, without your cap. Your comment in `azure.yaml` is enough.
+> Don't create the production environments in your lab. azd suggests the newest environment as the default. If you accept, the next
+> `azd provision` uses it, without your cap. Your comment in `azure.yaml` is enough.
 
 ### 8.4 Let the pipeline do it
 
@@ -331,14 +333,14 @@ When the pipeline is done, clean up your lab, in the root of your fork. This del
 python labs/lab_env.py cleanup
 ```
 
-Wait for the last line, `nothing left from the labs`. Your code stays in your fork: the platform can come back from it.
+Wait for the last line, `nothing left from the labs`.
 
 > [!WARNING]
 > Don't clean up with `azd down`. It deletes the whole group too, not only what this project made, and it doesn't purge the
 > Foundry resource unless you say so. Then the name isn't free for your next lab.
 
-The pipeline's identity stays, in its own group. While your lab is gone, don't push a change to `projects/p1/infra`: the pipeline would
-start and fail. To remove the identity, follow Lab 3.3, section 8. If you want to switch on the evaluation gate in Lab 4.5, keep it: that lab
+The pipeline's identity stays, in its own group. While your lab is gone, don't push a change to a file that your `paths:` line names: the
+pipeline would start and fail. To remove the identity, follow Lab 3.3, section 8. If you want to switch on the evaluation gate in Lab 4.5, keep it: that lab
 uses the same pipeline.
 
 ## 12. If something goes wrong
