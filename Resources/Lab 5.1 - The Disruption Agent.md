@@ -47,7 +47,8 @@ Open a terminal in the root of your fork, and switch your environment on:
 source .venv/bin/activate
 ```
 
-Set up your lab in Azure. If an earlier lab and its mini are still there, go to the endpoint variable:
+Set up your lab in Azure. If an earlier lab and its mini are still there, go to the endpoint variable. Setup can take 15 minutes or more
+when Azure is slow:
 
 ```bash
 az login

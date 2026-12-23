@@ -46,7 +46,8 @@ Open a terminal in the root of your fork, and switch your environment on:
 source .venv/bin/activate
 ```
 
-Set up your lab in Azure. If an earlier lab and its mini are still there, go to the endpoint variable:
+Set up your lab in Azure. If an earlier lab and its mini are still there, go to the endpoint variable. Setup can take 15 minutes or more
+when Azure is slow:
 
 ```bash
 az login
@@ -225,14 +226,14 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named`, `can't open file`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, a sign-in error, or `Connection error` | See rows 1 to 5 of section 8 in Lab 4.1 |
+| 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `ConnectionError` with `port=8050` in it | The booking API isn't running. Start it, as in section 1 |
 | 3 | `StopIteration` as soon as the script starts | A file it loads is missing from `notebooks/`: `lesson_5_1_disruption_agent.py` or `lesson_4_3_rag_app.py`. Sync your fork |
-| 4 | `FileNotFoundError` with `store.json` | Build the store first (section 2), from the root of your fork |
+| 4 | `FileNotFoundError` with `store.json` | Build the store first, as in section 2 |
 | 5 | `NotFoundError` with code 404 that names a vector store | The store in `store.json` is deleted. Build it again, as in section 2 |
 | 6 | `NotFoundError` with code 404 that names a deployment | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |
 | 7 | An error with code 401 or 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
-| 8 | A long pause in the middle of a run | The script waits when your mini is at its limit, and tries again by itself |
+| 8 | A long pause in the middle of a run | Your mini is at its limit. The script tries again by itself |
 | 9 | You built the store twice | `store.json` only knows the second one. Cleanup deletes both, with the whole lab |
 | 10 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 11 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |

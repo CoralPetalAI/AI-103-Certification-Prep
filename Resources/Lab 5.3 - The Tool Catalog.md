@@ -27,8 +27,9 @@ extras let Foundry run the tools itself: the API and its MCP server in Azure, an
 
 > [!NOTE]
 > We ran sections 3 to 6 on December 19, 2026, on a Mac, and the agents of sections 7 and 8 on December 21 and 23, in a project of our own.
-> Two things we haven't run. In section 7, `azd up` and `azd down`: we deployed an earlier version of the same template with the Azure CLI. In section 8,
-> the sign-in without a key: it follows Microsoft Learn, and our run used a key.
+> `azd up`, the checks of 7.2 and the start of `azd down` ran on December 23, from a clean copy of these files. Three things we haven't run. The commands of
+> 7.3 and 7.4 as they stand here: our agents called an app that we had deployed with the Azure CLI. The sign-in without a key in section
+> 8: it follows Microsoft Learn, and our run used a key. And anything on Windows or Linux.
 
 ## 1. What it costs
 
@@ -60,7 +61,8 @@ Open a terminal in the root of your fork, and switch your environment on:
 source .venv/bin/activate
 ```
 
-Set up your lab in Azure. If an earlier lab and its mini are still there, go to the endpoint variable:
+Set up your lab in Azure. If an earlier lab and its mini are still there, go to the endpoint variable. Setup can take 15 minutes or more
+when Azure is slow:
 
 ```bash
 az login
@@ -271,8 +273,11 @@ azd keeps the key in `deploy/.azure`, which stays out of Git. Now deploy:
 azd up
 ```
 
-azd asks for a resource group. **Choose to create a new one**, and call it `rg-nexa-air-tools`. Then it creates a registry, an identity, and
-the app, builds the image in Azure, and starts it. Only the 16 files that the image needs are uploaded: the file `.dockerignore` in the
+azd says `Pick a resource group to use:`. **Choose the first line, `1. Create a new resource group`.** Then it asks for a name, and
+`rg-nexa-air-tools` is already filled in. Press Enter to keep it.
+
+Now it creates a registry, an identity, an environment and the app, builds the image in Azure, and starts it. Ours took three and a half
+minutes. Only the 16 files that the image needs are uploaded: the file `.dockerignore` in the
 root of your fork holds everything else back, a `.env` with your keys too.
 
 ### 7.2 Check the address
@@ -281,7 +286,8 @@ root of your fork holds everything else back, a `.env` with your keys too.
 azd env get-value NEXA_AIR_TOOLS_URL
 ```
 
-This is your app's address. Ask it if it's well. The first answer can take a minute, because the app sleeps while nobody calls it:
+This is your app's address. Ask it if it's well. Right after `azd up`, ours answered at once. Later the first answer can take a minute,
+because the app sleeps while nobody calls it:
 
 ```bash
 python -c "import requests; print(requests.get('<address>/health', timeout=120).text)"
@@ -389,7 +395,11 @@ If all is well, delete it:
 azd down
 ```
 
-Read the group's name once more before you say yes. When it's done, this must print `false`:
+azd prints the group's name and what's in it, and then `Total resources to delete: 5`. Those are your four, and the group itself. Read
+the name once more. The question at the end has No as its answer if you only press Enter, so type `y`.
+
+The app and the registry go quickly. The environment takes much longer, so leave the window open until azd is done. Then this must print
+`false`:
 
 ```bash
 az group exists -n rg-nexa-air-tools
@@ -476,7 +486,7 @@ or `crnexaair`, that's section 7: do 7.6 now.
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, a sign-in error, or `Connection error` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `ConnectionError` with `port=8050` in it | The booking API isn't running. Start it, as in section 2 |
 | 3 | An error with code 401 or 403, or `HTTPError` with one of them | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
-| 4 | `NotFoundError` with code 404 that names a vector store | The store in `store.json` is deleted. Build it again, as in section 6 |
+| 4 | `NotFoundError` with code 404 | Does it name a vector store? The one in `store.json` is deleted: build it again, as in section 6. If not, your mini may be only minutes old, even if it said `Succeeded`: wait five minutes, and try again |
 | 5 | `azd up` says that a namespace isn't registered | Register it with `az provider register -n <namespace> --wait`, for example `Microsoft.App`. Then run `azd up` again |
 | 6 | `azd up` stops at the build | Does it speak of Container Registry tasks? Then it's probably your free credits: go to 7.6. Does it miss a file in `Datasets`? Run `python generate_data.py` first |
 | 7 | The agent of 7.4 says that it can't look the flight up | Ask for `/health` again, then run the command again: the app may have been asleep. If it still fails, compare the address (7.5) and the key in both files (7.3) |
