@@ -109,7 +109,8 @@ vector store nexa-policy-library: 11 files, completed
 
 From now on, file search has its own charges, on top of the tokens. A thousand searches cost up to $2.75, so one costs less than a
 third of a cent. The storage costs $0.11 a day for each gigabyte, but the first gigabyte is free, and our store holds only 84 KB. We
-read these prices on December 23, 2026, on Azure's pricing page for Azure OpenAI.
+read these prices on December 23, 2026. Azure's pricing page for Azure OpenAI shows $2.50 for a thousand searches, and Azure's price
+list has $2.75 for a data zone deployment like yours.
 
 You wrote no code that cuts the pages, embeds them or searches them. In Lab 4.3 you did all three. What did you give up for that?
 
@@ -147,7 +148,7 @@ The model writes its own replies and its own search queries, so yours will diffe
   `arguments`. Where did the agent get them from?
 - **The new chat.** What does the agent still know there?
 
-The sentence, its first words: ________________________________________________________________________________________________________________________
+The sentence behind the answer, or its first words: ________________________________________________________________________________________________________________________
 
 ## 4. Ask something the policies don't cover
 
