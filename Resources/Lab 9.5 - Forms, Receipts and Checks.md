@@ -197,6 +197,8 @@ python -c "import json; F = json.load(open('forms_run.json', encoding='utf-8'));
 
 ## 5. Extract the receipts, with the checks
 
+Now all 300 receipts. This is the longest wait of the lab:
+
 ```bash
 python notebooks/lesson_9_5_extract.py receipts --save receipts_run.json
 ```
