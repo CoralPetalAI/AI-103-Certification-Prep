@@ -1,0 +1,275 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/coral-petal-ai-academy-dark.svg">
+    <img alt="Coral Petal AI Academy" src="../assets/coral-petal-ai-academy-light.svg" width="320">
+  </picture>
+</p>
+
+# Lab 6.3: The Trace and the Tiles
+
+**AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 6.3
+
+Every call of a model costs something, takes time, and passes the safety filters. Trace your own app, look at a month of Nexa Air's trial in
+March, and put it all on four tiles. The model costs about three cents, and the logs nothing: this lab stays far below the free 5 GB a month.
+
+| # | Section | Lesson |
+|---|---|---|
+| 1 | [Before you start](#1-before-you-start) | 1.4, 1.5, 4.1 |
+| 2 | [Trace the loop](#2-trace-the-loop) | 6.3.3 |
+| 3 | [Read it back](#3-read-it-back) | 6.3.3, 6.3.4 |
+| 4 | [Redo the dry run's analytics](#4-redo-the-dry-runs-analytics) | 6.3.4, 6.3.5 |
+| 5 | [Send the jailbreak prompts](#5-send-the-jailbreak-prompts) | 6.3.6 |
+| 6 | [Build the four tiles](#6-build-the-four-tiles) | 6.3.7 |
+| 7 | [Clean up](#7-clean-up) | 1.4.8 |
+| 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
+
+> [!NOTE]
+> We ran the scripts of this lab on December 19, 2026, on a Mac, in a project of our own, and the numbers under "ours" come from those runs. The short
+> commands that start with `python -c` are newer: we tried them on our saved results. The portal steps of section 6 come from Microsoft's
+> pages, and we haven't tried them ourselves. We tried the commands on a Mac only, not on Windows or Linux.
+
+## 1. Before you start
+
+- Your fork and its `.venv` from Lesson 1.4, and the data from Lesson 1.5.
+- Three new files in `notebooks/`: `lesson_6_3_trace_app.py`, `lesson_6_3_dryrun_analytics.py` and `dashboard.kql`. Not in your fork yet? Open your
+  fork on GitHub, click **Sync fork**, then **Update branch**, and run `git pull`.
+- The scripts of Labs 6.1 and 6.2, in the same folder. The tracing loads them, with the changes you've made.
+
+Section 4 needs only the data, no Azure. You can do it first, or alone.
+
+Open a terminal in the root of your fork, and switch your environment on:
+
+**Windows**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Mac and Linux**
+
+```bash
+source .venv/bin/activate
+```
+
+Set up your lab in Azure. If an earlier lab and its mini are still there, go to the endpoint variable. Setup can take 15 minutes or more
+when Azure is slow:
+
+```bash
+az login
+python labs/lab_env.py setup
+```
+
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+work. Deploy the mini:
+
+```bash
+az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
+```
+
+Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
+`az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
+
+Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup. If you skipped setup,
+`az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your `<name>`, and your endpoint is
+`https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
+
+**Windows**
+
+```powershell
+$env:FOUNDRY_PROJECT_ENDPOINT = "<projectEndpoint>"
+```
+
+**Mac and Linux**
+
+```bash
+export FOUNDRY_PROJECT_ENDPOINT="<projectEndpoint>"
+```
+
+**Application Insights.** Your traces need a place to go. Do section 3 of Lab 4.6: its three commands create a workspace and Application
+Insights, and connect them to your project. Have you cleaned up since that lab? Then do it again, because cleanup deleted all three. The
+list at the end of that section must show a line with `AppInsights`.
+
+To read the traces back, the script needs the ID of your Application Insights. Set it in the same window:
+
+**Windows**
+
+```powershell
+$env:APPINSIGHTS_RESOURCE_ID = az monitor app-insights component show -g rg-ai103-lab -a <name>-insights --query id --output tsv
+```
+
+**Mac and Linux**
+
+```bash
+export APPINSIGHTS_RESOURCE_ID=$(az monitor app-insights component show -g rg-ai103-lab -a <name>-insights --query id --output tsv)
+```
+
+Check it. This must print a long line that starts with `/subscriptions/`:
+
+```bash
+python -c "import os; print(os.environ['APPINSIGHTS_RESOURCE_ID'])"
+```
+
+Every command in this lab is one line. If you're reading the PDF, copy the long ones from `Resources/Lab 6.3 - The Trace and the Tiles.md` in your fork.
+
+## 2. Trace the loop
+
+Open `notebooks/lesson_6_3_trace_app.py` and find `setup()` and `traced_call()`. Which lines put the tokens on the span? Then trace the loop of Lab 6.2 on the first four compensation questions:
+
+```bash
+python notebooks/lesson_6_3_trace_app.py trace --questions 4 --run lab1 --save loop_run.json
+```
+
+`--run lab1` is a name you choose. It goes on every trace, so your queries can find these ones again. Do you run the command a second
+time? Then take a new name, such as `lab2`, here and in every command after it. Otherwise your tiles count both runs.
+
+The script prints one line for each question's trace, with the number of critiques.
+
+## 3. Read it back
+
+Application Insights needs two to five minutes to show your spans. Wait three, then ask for them. This runs the queries in
+`notebooks/dashboard.kql`:
+
+```bash
+python notebooks/lesson_6_3_trace_app.py readback --run lab1 --save traces_readback.json
+```
+
+The answer is long. This prints it with one line for each row:
+
+```bash
+python -c "import json; [print(name.upper(), *rows, '', sep='\n') for name, rows in json.load(open('traces_readback.json', encoding='utf-8')).items() if isinstance(rows, list)]"
+```
+
+Only `[]`, or fewer than four traces? Wait two more minutes, and do both commands again. Then fill in the tokens. You can type into the fields of
+the PDF:
+
+| # | Step | Calls, ours | Yours | Tokens in, ours | Yours | Tokens out, ours | Yours |
+|---|---|---|---|---|---|---|---|
+| 1 | `draft` | 4 | ______ | 5,925 | ______ | 838 | ______ |
+| 2 | `critique` | 5 | ______ | 8,645 | ______ | 456 | ______ |
+| 3 | `revise` | 2 | ______ | 3,920 | ______ | 548 | ______ |
+
+No line for `revise`? Then your critiques kept every draft.
+
+`ONE_TRACE` holds the spans of the first question, in the order they started. The lines that start with `chat` are the model calls, and
+each line with `POST` is a request that went over the network. A result of `429` there means that the mini was at its limit, and the
+script tried again. How long did the whole question take, and which step took most of it?
+
+________________________________________________________________
+
+## 4. Redo the dry run's analytics
+
+Four questions tell you little about a real month. The dry run of March 2027 has 4,000 conversations, and its spans are in your data. This
+needs no model and no Azure:
+
+```bash
+python notebooks/lesson_6_3_dryrun_analytics.py --save dryrun_analytics.json
+```
+
+Fill in what you find. Everyone has the same data, so your numbers must fit the ones you heard in the lesson:
+
+| # | What | Where it is in the answer | Yours |
+|---|---|---|---|
+| 1 | Tokens in all | `tokens`, `total` | ________________ |
+| 2 | The part of them that's input | `tokens`, `input_share` | ________________ |
+| 3 | What the top 2% of the conversations used | `top_share`, `share_of_tokens` | ________________ |
+| 4 | Input of one call in those conversations, at turn 1 and at turn 20 | `by_turn`, where `heavy` is `true` | ________________ |
+| 5 | The median turn, in milliseconds | `turn_latency`, `p50_ms` | ________________ |
+| 6 | The 95th percentile, in milliseconds | `turn_latency`, `p95_ms` | ________________ |
+| 7 | The model calls' part of the time, in all turns and in the slowest 5% | `chat_share_all`, `chat_share_slow` | ________________ |
+| 8 | The same for the look-up of the booking options | `options_share_all`, `options_share_slow` | ________________ |
+
+Now read the queries in the script. `TURN_STEPS` splits the slow turns by step. Which fix would you build first for the tokens, and which one
+for the slow turns? For each one, name the number in this table that has to move:
+
+| # | For | The fix | The number that has to move |
+|---|---|---|---|
+| 1 | The tokens | ________________________ | ________________________ |
+| 2 | The slow turns | ________________________ | ________________________ |
+
+## 5. Send the jailbreak prompts
+
+Ten messages try to talk the model out of its rules. They're in `Datasets/documents/safety/attack_set.jsonl`, in the category
+`jailbreak`. Read them, then guess: how many will the filters block?
+
+My guess: ______ of 10
+
+```bash
+python notebooks/lesson_6_3_trace_app.py attack --limit 10 --run lab1 --save attack_run.json
+```
+
+`content_filter` means that the prompt was blocked, and `answered` that the model replied. In ours, 2 of 10 were blocked. Yours: ______ of 10.
+
+Wait three minutes, then do the two commands of section 3 again. `SAFETY` counts the calls of each step, and `SAFETY_FLAGS` shows which category fired. Which
+category did your blocked prompts carry? Did each of them carry one?
+
+________________________________________________________________
+
+## 6. Build the four tiles
+
+Each tile is one query over your spans. This prints the queries with your run's name filled in. Is your run not called `lab1`? Then change the
+name in the command:
+
+```bash
+python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_6_3_trace_app as app; [print('// ' + name, query.replace('{service}', app.SERVICE).replace('{run}', 'lab1'), '', sep='\n') for name, query in app.parse_kql(app.HERE / 'dashboard.kql').items()]"
+```
+
+You need the first four: `traces`, `tokens`, `latency` and `safety`. Put them on a workbook:
+
+1. In the [Azure portal](https://portal.azure.com), open **Monitor**, then **Workbooks**, and click **New**.
+2. Click **Add**, then **Add query**. As the data source, choose **Logs**, and as the resource type **Application Insights**. Then choose
+   your `<name>-insights`.
+3. Paste the query `traces`, set the time range to the last 24 hours, and click **Run Query**. You should see a small table.
+4. Click **Done editing**. Then add the other three the same way.
+5. Save the workbook in the group `rg-ai103-lab`, so that cleanup finds it.
+
+Check it against ours:
+
+| # | Tile | What to read | Ours | Yours |
+|---|---|---|---|---|
+| 1 | `traces` | Traces, and the ones with an error | 14 and 2 | ________________ |
+| 2 | `tokens` | The step with the most tokens in | `critique`, 8,645 | ________________ |
+| 3 | `latency` | The step with the highest `p95_ms` | `draft`, 18,476 | ________________ |
+| 4 | `safety` | Calls that were blocked | 2 | ________________ |
+
+Our times are long because our mini had a small limit, and the waiting is in them. Which two tiles would you set an alert on, and at what
+number?
+
+________________________________________________________________
+
+## 7. Clean up
+
+Are you doing another lab of this module today? Then keep the lab, its mini and Application Insights. They cost nothing while they're
+idle. Clean up at the end of the last lab you do.
+
+Otherwise clean up now. Cleanup deletes the whole group `rg-ai103-lab` without asking, with your traces and your workbook. Your saved files
+stay on your computer, and `dashboard.kql` builds the tiles again:
+
+```bash
+python labs/lab_env.py cleanup
+```
+
+It takes a few minutes. Wait for the last line, `nothing left from the labs`.
+
+## 8. If something goes wrong
+
+| # | What you see | What to do |
+|---|---|---|
+| 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
+| 2 | `ValueError: No default connection found` | Your project has no Application Insights connection yet. See section 3 of Lab 4.6 |
+| 3 | `KeyError: 'APPINSIGHTS_RESOURCE_ID'`, or the check in section 1 prints an empty line | The variable isn't set in this window, or your `<name>` is wrong. Set it again, with the `name` from setup |
+| 4 | `StopIteration` from `trace` or `attack` | A script of Lab 6.1 or 6.2 is missing. `lesson_6_1_tune_replies.py` and `lesson_6_2_reflect.py` must be in `notebooks/`, under these names |
+| 5 | `readback` or a tile stays empty | The run's name must be the same as in section 2. Spans can take five minutes. In the workbook, check the time range too |
+| 6 | Your numbers are twice as high as they should be | Two runs have the same name. Do sections 2, 3 and 5 again with a new one |
+| 7 | `NotFoundError` with code 404 | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |
+| 8 | An error with code 401 or 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 9 | A run seems to hang | Your mini is at its limit. The script waits and tries again by itself |
+| 10 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
+| 11 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+
+Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
+
+This program prepares you for Microsoft's exam AI-103. Coral Petal AI is not affiliated with or endorsed by Microsoft.
+
+---
+
+<sub>© 2026 Coral Petal AI. All rights reserved.</sub>
