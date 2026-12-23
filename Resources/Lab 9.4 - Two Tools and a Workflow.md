@@ -25,9 +25,9 @@ for each hour that a Basic search service is running.
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran every step on December 21, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come from that run. The
-> connection files of this lab hold the same settings as ours, but we haven't sent them from these files yet. We tried the commands on a Mac
-> only, not on Windows or Linux.
+> We ran sections 2 to 6 on December 21, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come from that run. The
+> connection files of this lab hold the same settings as ours, but we haven't sent these files yet, and we haven't run the cleanup. We tried
+> the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -64,8 +64,8 @@ az resource list --resource-type Microsoft.Search/searchServices --query "[].{na
 | # | What's missing | What to do |
 |---|---|---|
 | 1 | Nothing: you see a Free and a Basic service | Go on |
-| 2 | The Basic service, or its index `nexa-mx-chunks` | Create both again with Lab 9.3: the service, the role of its identity, then `python notebooks/lesson_9_3_skillset.py create`. **From then on it costs money every hour.** So do the rest of this section first |
-| 3 | The Free service, or its index `nexa-ops` | Create both again with Lab 9.1: `upload`, `create`, `status`, then the `push` of your saved `media_run.json`. With that file, you don't pay for the photos, calls and clips twice |
+| 2 | The Basic service, or its index `nexa-mx-chunks` | Do the rest of this section first. Then create both again with Lab 9.3: section 3, `create` and `status` from section 5, and the tags of section 6. **The Basic service costs money every hour from then on** |
+| 3 | The Free service, or its index `nexa-ops` | Create both again with Lab 9.1: sections 2 to 4, then the `push` of your saved `media_run.json` from section 5. With that file, you don't pay for the photos, calls and clips twice |
 
 If both of your indexes are on one Basic service, that works too: use its name in place of both names, and keep it until section 7.
 
@@ -87,25 +87,25 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
 `az cognitiveservices account deployment show --deployment-name gpt-5.4-mini -g rg-ai103-lab -n <name> --query properties.provisioningState --output tsv`.
 
-Now the variables, all in this terminal window. Put in your own names. The two keys come straight from Azure, so you never have to type or
-save one:
+Now the variables, all in this terminal window. `<your-search-service>` is your Free one. The two keys come straight from Azure, so you never
+have to type or save one:
 
 **Windows**
 
 ```powershell
 $env:FOUNDRY_PROJECT_ENDPOINT = "<projectEndpoint>"
-$env:SEARCH_ENDPOINT = "https://<your-free-search>.search.windows.net"
-$env:SEARCH_ADMIN_KEY = az search admin-key show -g <its group> --service-name <your-free-search> --query primaryKey --output tsv
-$env:SEARCH_QUERY_KEY = az search query-key list -g <its group> --service-name <your-free-search> --query "[0].key" --output tsv
+$env:SEARCH_ENDPOINT = "https://<your-search-service>.search.windows.net"
+$env:SEARCH_ADMIN_KEY = az search admin-key show -g rg-ai103-lab --service-name <your-search-service> --query primaryKey --output tsv
+$env:SEARCH_QUERY_KEY = az search query-key list -g rg-ai103-lab --service-name <your-search-service> --query "[0].key" --output tsv
 ```
 
 **Mac and Linux**
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="<projectEndpoint>"
-export SEARCH_ENDPOINT="https://<your-free-search>.search.windows.net"
-export SEARCH_ADMIN_KEY="$(az search admin-key show -g <its group> --service-name <your-free-search> --query primaryKey --output tsv)"
-export SEARCH_QUERY_KEY="$(az search query-key list -g <its group> --service-name <your-free-search> --query "[0].key" --output tsv)"
+export SEARCH_ENDPOINT="https://<your-search-service>.search.windows.net"
+export SEARCH_ADMIN_KEY="$(az search admin-key show -g rg-ai103-lab --service-name <your-search-service> --query primaryKey --output tsv)"
+export SEARCH_QUERY_KEY="$(az search query-key list -g rg-ai103-lab --service-name <your-search-service> --query "[0].key" --output tsv)"
 ```
 
 The admin key can change and delete everything in the service. The query key can only search.
@@ -123,15 +123,15 @@ everything else from `nexa-ops`. Tell the script where the chunks are:
 **Windows**
 
 ```powershell
-$env:CHUNKS_ENDPOINT = "https://<your-basic-search>.search.windows.net"
-$env:CHUNKS_KEY = az search admin-key show -g <its group> --service-name <your-basic-search> --query primaryKey --output tsv
+$env:CHUNKS_ENDPOINT = "https://<your-basic-search-service>.search.windows.net"
+$env:CHUNKS_KEY = az search admin-key show -g rg-ai103-lab --service-name <your-basic-search-service> --query primaryKey --output tsv
 ```
 
 **Mac and Linux**
 
 ```bash
-export CHUNKS_ENDPOINT="https://<your-basic-search>.search.windows.net"
-export CHUNKS_KEY="$(az search admin-key show -g <its group> --service-name <your-basic-search> --query primaryKey --output tsv)"
+export CHUNKS_ENDPOINT="https://<your-basic-search-service>.search.windows.net"
+export CHUNKS_KEY="$(az search admin-key show -g rg-ai103-lab --service-name <your-basic-search-service> --query primaryKey --output tsv)"
 ```
 
 ```bash
@@ -148,7 +148,7 @@ l94-ops: 212 documents {'maintenance': 120, 'policy': 36, 'photo': 40, 'call': 1
 costs money until it's gone:
 
 ```bash
-az search service delete -g <its group> -n <your-basic-search> --yes
+az search service delete -g rg-ai103-lab -n <your-basic-search-service> --yes
 ```
 
 ## 3. Give an agent the search tool
@@ -164,11 +164,11 @@ cp deploy/ops_search_connection.json ../nexa-air-search
 cp deploy/ops_kb_connection.json ../nexa-air-search
 ```
 
-Open both copies in your editor. Put the name of your service in place of `<your-free-search>`, and your key in place of `<your admin key>`. In
+Open both copies in your editor. Put the name of your service in place of `<your-search-service>`, and your key in place of `<your admin key>`. In
 the second file, leave everything after `.search.windows.net` as it is. This prints the key:
 
 ```bash
-az search admin-key show -g <its group> --service-name <your-free-search> --query primaryKey --output tsv
+az search admin-key show -g rg-ai103-lab --service-name <your-search-service> --query primaryKey --output tsv
 ```
 
 Hand the first file to your project. Put the `name` from setup in place of `<name>`, and leave `{subscriptionId}` as it is:

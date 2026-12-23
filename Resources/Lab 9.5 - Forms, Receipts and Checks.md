@@ -25,8 +25,8 @@ Project 3 works with its results.
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran every step on December 21, 2026, on a Mac, in a project of our own, once each, except layout on the second and third receipt. The
-> numbers under "ours" come from that run. A second run of the same files can read a field differently, or give it another confidence. We tried
+> We ran sections 2 to 6 on December 21, 2026, on a Mac, in a project of our own, once each, except layout on the second and third receipt.
+> The numbers under "ours" come from that run. We haven't run the cleanup of the analyzers. A second run of the same files can read a field differently, or give it another confidence. We tried
 > the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start

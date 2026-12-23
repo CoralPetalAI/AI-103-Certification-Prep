@@ -1,7 +1,7 @@
 {
   "properties": {
     "category": "RemoteTool",
-    "target": "https://<your-free-search>.search.windows.net/knowledgebases/l94-ops-kb/mcp?api-version=2026-11-01-preview",
+    "target": "https://<your-search-service>.search.windows.net/knowledgebases/l94-ops-kb/mcp?api-version=2026-11-01-preview",
     "authType": "CustomKeys",
     "credentials": { "keys": { "api-key": "<your admin key>" } }
   }

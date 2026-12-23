@@ -27,7 +27,7 @@ the page. This lab costs less than half a dollar.
 
 > [!NOTE]
 > We ran the policy, the packs, the analyzer and the agent on December 21, 2026, on a Mac, in a project of our own, once each. The numbers under
-> "ours" come from that run. We haven't pushed the chunks into an index with this lab's script yet. We tried the commands on a Mac only, not on
+> "ours" come from that run. We haven't pushed the chunks into an index with this lab's script yet, or run the cleanup. We tried the commands on a Mac only, not on
 > Windows or Linux.
 
 ## 1. Before you start
@@ -82,16 +82,16 @@ Set the variables in this terminal window, with your own names. The first one is
 
 ```powershell
 $env:FOUNDRY_PROJECT_ENDPOINT = "<projectEndpoint>"
-$env:SEARCH_ENDPOINT = "https://<your-free-search>.search.windows.net"
-$env:SEARCH_ADMIN_KEY = az search admin-key show -g rg-ai103-lab --service-name <your-free-search> --query primaryKey --output tsv
+$env:SEARCH_ENDPOINT = "https://<your-search-service>.search.windows.net"
+$env:SEARCH_ADMIN_KEY = az search admin-key show -g rg-ai103-lab --service-name <your-search-service> --query primaryKey --output tsv
 ```
 
 **Mac and Linux**
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="<projectEndpoint>"
-export SEARCH_ENDPOINT="https://<your-free-search>.search.windows.net"
-export SEARCH_ADMIN_KEY="$(az search admin-key show -g rg-ai103-lab --service-name <your-free-search> --query primaryKey --output tsv)"
+export SEARCH_ENDPOINT="https://<your-search-service>.search.windows.net"
+export SEARCH_ADMIN_KEY="$(az search admin-key show -g rg-ai103-lab --service-name <your-search-service> --query primaryKey --output tsv)"
 ```
 
 **Only in a new lab:** map both models and create the two analyzers of Lab 9.5 again. That's free:
