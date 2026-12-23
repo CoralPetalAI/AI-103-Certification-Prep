@@ -121,7 +121,7 @@ Read each one. Sometimes the router is wrong, and sometimes the label is. You ca
 | # | What | Where it is | Ours | Yours |
 |---|---|---|---|---|
 | 1 | Messages where router and topic agree | `summary`, `agree` | 10 of 20 | ________________ |
-| 2 | Of the others: how many times is the router wrong, if you ask me? | | | ________________ |
+| 2 | Of the others, the ones where you'd say the router is wrong | | | ________________ |
 | 3 | Messages that need reasoning | `summary`, `needs_reasoning` | 3 | ________________ |
 | 4 | All twenty at effort medium | `cost`, `all_medium_usd` | $0.0298 | ________________ |
 | 5 | The replies, routed | `cost`, `routed_usd` | $0.0140 | ________________ |
@@ -224,7 +224,7 @@ python notebooks/lesson_6_4_orchestrate.py hybrid --save hybrid_run.json
 It makes more than fifty calls, so give it several minutes. This prints the claims where the two don't agree:
 
 ```bash
-python -c "import json; [print(r['message_id'], r['text'], 'RULES: ' + json.dumps(r['truth']) + ' cause: ' + str(r['rules_flow'].get('flight', {}).get('cause')), 'MODEL ALONE: ' + r['model_alone']['legal_compensation'] + ', ' + r['model_alone']['goodwill'], 'ITS REPLY: ' + r['model_alone']['reply'], '', sep='\n') for r in json.load(open('hybrid_run.json', encoding='utf-8'))['rows'] if any(r['truth'][k] != r['model_alone'][k] for k in r['truth'])]"
+python -c "import json; rows = json.load(open('hybrid_run.json', encoding='utf-8'))['rows']; [print(r['message_id'], r['text'], 'RULES: ' + str(r['truth']), 'CAUSE: ' + str(r['rules_flow'].get('flight', {}).get('cause')), 'MODEL ALONE: ' + r['model_alone']['legal_compensation'] + ', goodwill ' + r['model_alone']['goodwill'], 'ITS REPLY: ' + r['model_alone']['reply'], '', sep='\n') for r in rows if any(r['truth'][k] != r['model_alone'][k] for k in r['truth'])]"
 ```
 
 | # | What, in `summary` | Ours | Yours |
@@ -263,14 +263,14 @@ doesn't know when the traveler was told. Now you change that, in `notebooks/rule
 1. Give `Flight` one more field, at the end. The default keeps every other script working:
 
    ```python
-       notice_days: int | None = None  # days between the announcement and departure (None: not known)
+       notice_days: int | None = None  # days before departure; None: not known
    ```
 
 2. In `compensation()`, add the rule. It needs the same kind of answer as the other cases where nothing is due, with a reason that an
    advisor can read.
 3. Think about the case where nobody knows the notice. What should `check_notice` say then, and what when it's known?
 
-Before you run anything, write down what the engine should answer for a flight from Paris that was canceled because of a crew shortage:
+Before you run anything, write down what the engine should answer for a flight from Paris that was canceled because of a crew shortage. In the data, that cause is called `carrier`:
 
 | # | Notice, in days | Due or not, I expect | The engine says |
 |---|---|---|---|
@@ -278,12 +278,11 @@ Before you run anything, write down what the engine should answer for a flight f
 | 2 | 3 | ________________ | ________________ |
 | 3 | 13 | ________________ | ________________ |
 | 4 | 14 | ________________ | ________________ |
-| 5 | 21 | ________________ | ________________ |
 
 Then test it. No model, no Azure:
 
 ```bash
-python -c "import sys; sys.path.insert(0, 'notebooks'); from rules_engine import Flight, compensation; [print(days, compensation(Flight('EU', 'canceled', None, 'crew', notice_days=days))) for days in (None, 3, 13, 14, 21)]"
+python -c "import sys; sys.path.insert(0, 'notebooks'); from rules_engine import Flight, compensation; [print(days, compensation(Flight('EU', 'canceled', None, 'carrier', notice_days=days))) for days in (None, 3, 13, 14)]"
 ```
 
 Last, run the audit of section 5 again, with `--save audit_2.json`. Its numbers mustn't move. Why not?
@@ -311,14 +310,9 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `FileNotFoundError` that names `run_rules.json` or `run_effort_medium.json` | You aren't in the root of your fork, or that run isn't saved yet. See section 2 |
 | 3 | `StopIteration` | A script of Lab 4.3, 4.4, 6.1 or 6.2 is missing in `notebooks/`, or it has another name |
-| 4 | An error behind the policy door, and `SEARCH_ENDPOINT` is still set | Your search service is gone. Close this terminal window, open a new one, set the endpoint variable of section 1 again, and run `door` once more |
+| 4 | An error behind the policy door, and `SEARCH_ENDPOINT` is still set | Your search service is gone. Run `door` in a new terminal window, with the environment on and only the variable of section 1 set |
 | 5 | `TypeError` with `notice_days` | The new field isn't in `Flight` yet, or the file isn't saved |
-| 6 | `JSONDecodeError` or `BadRequestError` in the middle of a run | One answer came back cut off, or the service refused a message. Nothing was saved. Run the command once more |
-| 7 | `NotFoundError` with code 404 | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |
-| 8 | An error with code 401 or 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
-| 9 | A run seems to hang | Your mini is at its limit. The script waits and tries again by itself |
-| 10 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
-| 11 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 6 | `JSONDecodeError`, `BadRequestError`, an error with code 404, 401 or 403, a run that seems to hang, or trouble with the deployment, setup or cleanup | See rows 3 to 9 of section 8 in Lab 6.2 |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 
