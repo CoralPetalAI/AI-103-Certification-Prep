@@ -26,10 +26,11 @@ question, and that's a small fraction of a cent.
 | 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran sections 2 to 5 on December 23, 2026, on a Mac, in a new lab, and the steps in section 8 that remove the pipeline's identity.
-> In section 6, the pipeline signed in and previewed the change from 10 to 12 units, but we stopped it before it was done. The agent in
-> the pipeline (section 7, from step 6) hasn't run yet. So your screen may differ from the words there. If a step stops, look in
-> section 9 first, then ask the Petal Agent or your instructor.
+> We ran sections 2 to 5 on December 23, 2026, on a Mac, but without the image model, and with a new repository
+> instead of a fork. We also ran the steps in section 8 that remove the pipeline's identity. In section 6,
+> the pipeline signed in and previewed the change from 10 to 12 units, but we stopped it before it was done. The agent in the pipeline
+> (section 7, from step 6) hasn't run yet. So your screen may differ from the words here. If a step stops, look in section 9 first,
+> then ask the Petal Agent or your instructor.
 
 ## 1. Before you start
 
@@ -270,8 +271,9 @@ The second job, `agent`, says that it was skipped. It waits for section 7. The t
    az cognitiveservices account project show -g rg-ai103-lab -n <name> --project-name nexa-air-lab --query id --output tsv
    ```
 
-3. Create the agent's project file. Do it in the folder above your fork, because the agent gets an azd project of its own. In the root
-   of your fork, azd changes the platform's `azure.yaml` and then stops with an error, and in a folder inside it, azd stops at once:
+3. Create the agent's project file. The agent gets an azd project of its own, so don't do it in your fork. In the root of
+   your fork, azd changes the platform's `azure.yaml` and then stops with an error, and in a folder inside it, azd stops at once. Go to
+   the folder above your fork, and run it there:
 
    ```bash
    cd ..
@@ -391,7 +393,7 @@ identity stays. It costs nothing. Decide now:
 | 8 | You pushed, but **Foundry platform CI/CD** has no run | Actions is still off, or your push changed none of the files in section 6 |
 | 9 | All three jobs are skipped | `AZURE_CLIENT_ID` is missing from the tab **Variables**. See section 5.3 |
 | 10 | The sign-in step fails, for example with `AADSTS700213` | The identity's federated credentials don't match your fork. Check `azd version` (section 5.2), then run `azd pipeline config` again. It keeps the same identity |
-| 11 | `cannot initialize in a subdirectory` | You're inside your fork. Run the command in the folder above it (section 7, step 3) |
+| 11 | `cannot initialize in a subdirectory` | You're in a folder inside your fork. Run the command in the folder above your fork (section 7, step 3) |
 | 12 | `incompatible infrastructure provider "bicep"` | You're in the root of your fork, and azd has changed the platform's `azure.yaml`. Run `git restore azure.yaml`, then run the command in the folder above (section 7, step 3). In step 4, `mkdir` will say that `nexa-triage` exists: azd left that folder there, empty. Go on with the next line |
 | 13 | The second job can't find `nexa-triage` | The folder must be in the root of your fork, with `azure.yaml` in it, and pushed |
 | 14 | The second job stops with an error about permission or access | The role from section 7 isn't active yet. Wait at least five minutes, then click **Re-run failed jobs** |
