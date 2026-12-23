@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+# Lesson 5.3: the mock booking API and its MCP server on Azure Container Apps, with one `azd up` from this folder:
+#   azd env new nexa-air-tools
+#   azd env set NEXA_AIR_KEY "$(python -c 'import secrets; print(secrets.token_hex(24))')"
+#   azd env set NEXA_AIR_NOTICES on     # only for Lesson 11.1: adds the station service notices
+#   azd up            # asks for a resource group: create a NEW one, never your lab group
+#   azd down          # when you're done. It deletes the whole group, so check the name it shows first
+name: nexa-air-tools
+infra:
+  provider: bicep
+  path: infra
+  module: main
+services:
+  tools:
+    project: ..
+    language: docker
+    host: containerapp
+    docker:
+      path: deploy/Dockerfile
+      context: .
+      remoteBuild: true   # built in your Container Registry: no Docker on your laptop

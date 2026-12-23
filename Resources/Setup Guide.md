@@ -40,7 +40,7 @@ fork. Close and reopen your terminal after installing.
 **Windows**
 
 On [python.org/downloads](https://www.python.org/downloads/), pick the newest 3.13 release that has a Windows
-installer. Run it, and tick **Add python.exe to PATH** on the first screen.
+installer. Run it, and check **Add python.exe to PATH** on the first screen.
 
 **Mac**
 
@@ -220,7 +220,7 @@ This is the output for the resource we built for this program:
 }
 ```
 
-Your project's endpoint has this form: `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`. Setup prints
+Your endpoint has this form: `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`. Setup prints
 yours as `projectEndpoint`. Give your new role up to five minutes to take effect.
 
 ## 7. Clean up

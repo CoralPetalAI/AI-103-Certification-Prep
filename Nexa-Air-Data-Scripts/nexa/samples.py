@@ -1,7 +1,7 @@
-"""The sample form: one itemized claim sheet with a drawn table and tick boxes, the same file for everyone.
+"""The sample form: one itemized claim sheet with a drawn table and checkboxes, the same file for everyone.
 
 generate_data.py calls build_samples() before the media pack. The claim packs in documents/claims/ list their items as
-lines of text; this page prints them in a ruled table and has boxes to tick, for Lesson 9.5's layout run. It is a
+lines of text; this page prints them in a ruled table and has boxes to check, for Lesson 9.5's layout run. It is a
 sample, not a claim: it names no traveler, booking or claim, and no table of the data mentions it.
 
 Like every Nexa Air PDF it is written uncompressed in reportlab's invariant mode with the standard Helvetica font, so
@@ -15,8 +15,8 @@ from reportlab.pdfgen import canvas
 SHEET = "itemized-claim-sheet.pdf"
 ITEMS = (("Suitcase repair, wheel", 1, 65), ("Suitcase repair, handle", 1, 55), ("Garment bag", 1, 90),
          ("Shirt", 2, 35))                                    # item, quantity, price of one in US dollars
-KINDS = (("Damaged", True), ("Delayed", False), ("Pilfered", False), ("Lost", False))      # kind of claim, ticked?
-RECEIPTS = (("Yes", True), ("No", False))                                                  # receipts attached, ticked?
+KINDS = (("Damaged", True), ("Delayed", False), ("Pilfered", False), ("Lost", False))      # kind of claim, checked?
+RECEIPTS = (("Yes", True), ("No", False))                                                  # receipts attached, checked?
 
 GRAPHITE = (0x2E / 255, 0x34 / 255, 0x40 / 255)
 COPPER = (0xC8 / 255, 0x74 / 255, 0x3A / 255)
@@ -56,7 +56,7 @@ def _table(c, top, rows):
 
 
 def _boxes(c, y, choices):
-    """One row of tick boxes, each with its label; a ticked box holds a cross."""
+    """One row of checkboxes, each with its label; a checked box holds a cross."""
     for i, (label, ticked) in enumerate(choices):
         x = LEFT + 110 * i
         c.setLineWidth(1.2)
