@@ -77,7 +77,8 @@ Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`
 `az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
 
 The 50 in the deploy command means 50 requests and 50,000 tokens a minute, and all the labs of this module use it. If you still have a
-mini with 10 units from Lab 3.2, the same command raises it to 50.
+mini with 10 units from Lab 3.2, the same command should raise it to 50. We
+haven't tried that ourselves, so look for `"capacity": 50` in the answer.
 
 ## 3. Set the endpoint variable
 
