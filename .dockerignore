@@ -1,0 +1,16 @@
+# Lesson 5.3: `azd up` in deploy/ uploads only these files to build the image. Never .env, .git, .azure or the rest of Datasets.
+*
+!nexa_air_api
+!nexa_air_mcp.py
+!notebooks/rebooking_tools.py
+!Nexa-Air-Data-Scripts/nexa/__init__.py
+!Nexa-Air-Data-Scripts/nexa/db.py
+!Datasets/flights.csv
+!Datasets/bookings.csv
+!Datasets/travelers.csv
+!Datasets/booking_segments.csv
+!Datasets/seat_inventory.csv
+!Datasets/documents/api/service_notices.json
+!deploy/serve.py
+!deploy/Dockerfile
+**/__pycache__

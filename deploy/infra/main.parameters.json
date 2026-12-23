@@ -1,0 +1,10 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "toolsKey": { "value": "${NEXA_AIR_KEY}" },
+    "notices": { "value": "${NEXA_AIR_NOTICES=off}" },
+    "image": { "value": "${SERVICE_TOOLS_IMAGE_NAME=mcr.microsoft.com/k8se/quickstart:latest}" },
+    "tags": { "value": { "program": "AI-103", "lesson": "5.3", "azd-env-name": "${AZURE_ENV_NAME}" } }
+  }
+}
