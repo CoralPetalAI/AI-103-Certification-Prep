@@ -279,8 +279,8 @@ jobs run, just as when you click **Run workflow**. That's about $0.30 a run, so 
    git push
    ```
 
-5. **The result.** Open **Actions** on GitHub, click **Foundry platform CI/CD**, then your run, then the job `evaluate`. Its last step prints the
-   three rules of section 7. If that step is red, the gate has stopped your release. That's its job.
+5. **The result.** The three jobs run one after the other, and the first one alone can take more than ten minutes. Open **Actions** on GitHub,
+   click **Foundry platform CI/CD**, then your run, then the job `evaluate`. Its last step prints the three rules of section 7. If that step is red, the gate has stopped your release. That's its job.
 6. **Switch it off.** Delete the variable `SEARCH_ENDPOINT` first. Then delete the search service today, with section 8 of Lab 4.3. For the
    identity, section 8 of Lab 3.3 tells you when to keep it, and how to remove it.
 
