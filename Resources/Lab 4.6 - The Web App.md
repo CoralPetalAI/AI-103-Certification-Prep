@@ -154,6 +154,7 @@ uvicorn notebooks.lesson_4_6_web_app:app --port 8040
 ```
 
 Wait for `Application startup complete.` Now this window belongs to the app: it shows every request, and every error. `Ctrl+C` stops it.
+The app has no sign-in of its own, and that's fine here, because only your computer can reach it.
 
 While it runs, open the script and find `lifespan()`. How often does the app sign in? What does it do before `yield`, and what after?
 
