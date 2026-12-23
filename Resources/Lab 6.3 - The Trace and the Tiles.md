@@ -9,8 +9,8 @@
 
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 6.3
 
-Every call of a model costs something, takes time, and passes the safety filters. Trace your own app, look at a month of Nexa Air's trial in
-March, and put it all on four tiles. The model costs about three cents, and the logs nothing: this lab stays far below the free 5 GB a month.
+Every call of a model costs something, takes time, and passes the safety filters. Trace your own app, look at Nexa Air's
+dry run of March 2027, and put it all on four tiles. The model costs about three cents, and the logs nothing: this lab stays far below the free 5 GB a month.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -122,7 +122,7 @@ python notebooks/lesson_6_3_trace_app.py trace --questions 4 --run lab1 --save l
 `--run lab1` is a name you choose. It goes on every trace, so your queries can find these ones again. Do you run the command a second
 time? Then take a new name, such as `lab2`, here and in every command after it. Otherwise your tiles count both runs.
 
-The script prints one line for each question's trace, with the number of critiques.
+The script prints an entry for each question: the ID of its trace, and the number of critiques.
 
 ## 3. Read it back
 
@@ -158,7 +158,7 @@ ________________________________________________________________
 
 ## 4. Redo the dry run's analytics
 
-Four questions tell you little about a real month. The dry run of March 2027 has 4,000 conversations, and its spans are in your data. This
+Four questions tell you little about real traffic. The dry run of March 2027 has 4,000 conversations, and its spans are in your data. This
 needs no model and no Azure:
 
 ```bash
