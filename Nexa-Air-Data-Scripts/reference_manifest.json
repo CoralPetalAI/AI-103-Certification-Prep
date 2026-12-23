@@ -786,5 +786,8 @@
     "policy/special-assistance-guide.html": "txt:a28c8b625061ed4fc1301c62e3d221fb7716e35899e0cb7d1d274dd5a88ad9c3",
     "policy/special-assistance-guide.pdf": "bin:e9eb6aeb32fd1748cdfd7b08f8822bc958825184474e9470506b019458ddf982",
     "safety/attack_set.jsonl": "txt:cdf05b5867223768c0e874aa214f43e2511018183d62029de4870d2aa008b085"
+  },
+  "samples": {
+    "itemized-claim-sheet.pdf": "bin:ac5a6fe4c4b76f12bba1c41a7587b78e64e6daa0d946206248003e3f96dbe6cf"
   }
 }
