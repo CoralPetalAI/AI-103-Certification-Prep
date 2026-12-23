@@ -82,7 +82,9 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. You need both below. It also gives you the **Foundry User** role, and that can take up
+Setup prints a `name` and a `projectEndpoint`. You need both below. If you skipped setup,
+`az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints the name, and your endpoint is
+`https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`. Setup also gives you the **Foundry User** role, and that can take up
 to five minutes to work.
 
 Then deploy the mini, with the ten units from the lesson. The deployment costs nothing while it's idle:
@@ -112,6 +114,9 @@ Find these six settings in the JSON at the top:
 | 5 | How it moves to a new model version | `versionUpgradeOption` |
 | 6 | The guardrail | `raiPolicyName` |
 
+Your command in section 3 named no upgrade option and no guardrail, so Azure filled in the last two. Ours say
+`OnceNewDefaultVersionAvailable`, so the deployment moves when a new default version arrives, and `Microsoft.DefaultV2`.
+
 The last line says what your capacity buys. Ours was `This deployment: 10 units = 10 RPM, 10,000 TPM`. Which rows of the
 table above it would this deployment carry, and which not?
 
@@ -122,13 +127,13 @@ with one call per conversation, and your quota from Lab 3.1:
 
 | # | Setting | US deployment | EU deployment |
 |---|---|---|---|
-| 1 | Region of the Foundry resource | ____________________ | ____________________ |
-| 2 | Deployment name | ____________________ | ____________________ |
-| 3 | Model and version | ____________________ | ____________________ |
-| 4 | Deployment type | ____________________ | ____________________ |
-| 5 | Capacity, in units | ____________________ | ____________________ |
-| 6 | Version upgrade option | ____________________ | ____________________ |
-| 7 | Guardrail | ____________________ | ____________________ |
+| 1 | Region of the Foundry resource | ____________________________ | ____________________________ |
+| 2 | Deployment name | ____________________________ | ____________________________ |
+| 3 | Model and version | ____________________________ | ____________________________ |
+| 4 | Deployment type | ____________________________ | ____________________________ |
+| 5 | Capacity, in units | ____________________________ | ____________________________ |
+| 6 | Version upgrade option | ____________________________ | ____________________________ |
+| 7 | Guardrail | ____________________________ | ____________________________ |
 
 Then check your own table. Does each size cover the busiest hour of its own zone, and does it fit your quota? Does each request stay in
 its zone? What happens on the day your model version retires?
@@ -171,12 +176,12 @@ the same sitting, clean up once, at the end of Lab 3.3.
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named` and a name, or `command not found: python` | Your environment is off, or you're not in the root of your fork. See section 1 |
+| 1 | `No module named` and a name, `command not found: python`, or `can't open file` | Your environment is off, or you're not in the root of your fork. See section 1 |
 | 2 | `No CSV files in` and a path | Run `python generate_data.py` in the root of your fork (Lesson 1.5) |
 | 3 | `model_compare_gpt-5.4-mini.json isn't here` | Do sections 1 to 3 of Lab 2.2 for the mini. Its forty messages cost less than one cent |
 | 4 | `Please run 'az login'`, or `ClientAuthenticationError` | Sign in with `az login`, then run the command again |
 | 5 | The deployment fails with `InsufficientQuota`, or with a message about the model's version | See rows 1 to 3 of section 7 in Lab 2.2 |
-| 6 | `ResourceNotFound` | Copy the name again from the end of setup. If you've cleaned up since, run setup again |
+| 6 | `ResourceNotFound`, or `(NotFound)` | Copy the name again from the end of setup. If you've cleaned up since, or skipped the mini, do section 3 |
 | 7 | The agent script ends in `Failed to resolve` | The endpoint is misspelled. Copy `projectEndpoint` again from the end of setup |
 | 8 | The agent script stops with an error that mentions permission, access or the deployment | Check that section 3 ended with `Succeeded`. Then wait five minutes, because a new role or deployment needs time, and run it again |
 | 9 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |

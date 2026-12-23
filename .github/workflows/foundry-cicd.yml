@@ -7,8 +7,9 @@
 #                AZURE_FOUNDRY_NAME
 #   the agent    AZURE_AI_PROJECT_ID, FOUNDRY_PROJECT_ENDPOINT
 # Without AZURE_CLIENT_ID both jobs are skipped; without AZURE_AI_PROJECT_ID only the agent's job is. The identity
-# behind AZURE_CLIENT_ID needs a federated credential for this repository's main branch, and roles on the resource
-# group and the project. `azd pipeline config` creates the identity, its federated credential and variables.
+# behind AZURE_CLIENT_ID needs a federated credential for this repository's main branch, the Contributor role, and
+# Foundry User on the Foundry resource (Lab 3.3, sections 5 and 7). `azd pipeline config` creates the identity, its
+# federated credential, the Contributor role and the first six variables.
 name: Foundry platform CI/CD
 
 on:
