@@ -12,6 +12,7 @@ Datasets/
 
 # Files the lesson scripts write while they run
 .cu_cache/
+embeddings_cache.json
 nexa_air_api_audit.jsonl
 nexa_air_api_ops.jsonl
 
