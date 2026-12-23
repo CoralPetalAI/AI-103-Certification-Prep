@@ -34,6 +34,10 @@ def document_fingerprint(path):
     return "bin:" + hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def document_fingerprints(out_dir):
-    root = Path(out_dir) / "documents"
+def document_fingerprints(out_dir, folder="documents"):
+    root = Path(out_dir) / folder
     return {p.relative_to(root).as_posix(): document_fingerprint(p) for p in sorted(root.rglob("*")) if p.is_file()}
+
+
+def sample_fingerprints(out_dir):
+    return document_fingerprints(out_dir, "samples")

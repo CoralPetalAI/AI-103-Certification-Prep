@@ -5,7 +5,8 @@ Usage:
     python validate_data.py --data-dir path/to/folder
 
 Compares row counts and SHA-256 checksums of every data file, and the checksum of every document
-(images by their pixels), against reference_manifest.json (published for the default seed and scale).
+(images by their pixels), against reference_manifest.json (published for the default seed and scale), and the same
+for the sample form. The media pack, once it is downloaded, is checked against media/media_public_manifest.json.
 Then checks that the travel and the messages agree in time: a round trip's return flies 2 to 9 days after
 the outbound, and a message that names a flight and a date was sent after that flight landed (or, for a
 question about a flight still to come, before it left). Last, that what a message states about its booking
@@ -26,7 +27,8 @@ SCRIPTS_DIR = Path(__file__).resolve().parent / "Nexa-Air-Data-Scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 from nexa.db import DEFAULT_CSV_DIR  # noqa: E402
-from nexa.fingerprint import document_fingerprints, file_fingerprint  # noqa: E402
+from nexa.fingerprint import document_fingerprints, file_fingerprint, sample_fingerprints  # noqa: E402
+from nexa.media import load_manifest, media_status  # noqa: E402
 from nexa.output import table_file  # noqa: E402
 
 
@@ -79,15 +81,49 @@ def main():
         for k in (missing + differ)[:10]:
             print(f"    {k}")
         failures += len(missing) + len(differ)
+    sample_failures = samples_check(args.data_dir, ref.get("samples", {}))
+    media_failures = media_check(args.data_dir)
 
     if failures:
         sys.exit(f"\n{failures} file(s) differ. Re-install requirements.txt and re-run generate_data.py "
                  f"with the default seed and scale.")
+    if sample_failures:
+        sys.exit("\nThe sample form differs. Re-install requirements.txt, then run:  python generate_data.py --extras-only")
+    if media_failures:
+        sys.exit(f"\n{media_failures} media file(s) are missing or differ. Run:  python generate_data.py --extras-only")
     if timing_checks(args.data_dir):
         sys.exit("\nThe travel and message times disagree (see above). Re-run generate_data.py.")
     if record_checks(args.data_dir):
         sys.exit("\nSome messages disagree with their booking's records (see above). Re-run generate_data.py.")
     print("\nAll files match. Your data is identical to everyone else's.")
+
+
+def samples_check(data_dir, expected):
+    """The sample form, by its fingerprint. A form that was never drawn is a note, not a failure."""
+    got = sample_fingerprints(data_dir)
+    found = [k for k in expected if k in got]
+    if not found:
+        print(f"{'samples/':<28}{'-':>12}  not created yet, run:  python generate_data.py --extras-only")
+        return 0
+    differ = [k for k in found if got[k] != expected[k]]
+    print(f"{'samples/':<28}{len(found):>12,}  {f'{len(differ)} differ' if differ else 'OK'}")
+    for k in differ:
+        print(f"    {k}")
+    return len(differ)
+
+
+def media_check(data_dir):
+    """The media pack, by file checksum. A pack that was never downloaded is a note, not a failure."""
+    total = len(load_manifest()["files"])
+    missing, differ = media_status(data_dir)
+    if len(missing) == total:
+        print(f"{'media/':<28}{'-':>12}  not downloaded yet, run:  python generate_data.py --extras-only")
+        return 0
+    status = "OK" if not missing and not differ else f"{len(missing)} missing, {len(differ)} differ"
+    print(f"{'media/':<28}{total - len(missing):>12,}  {status}")
+    for k in (missing + differ)[:10]:
+        print(f"    {k}")
+    return len(missing) + len(differ)
 
 
 MONTHS = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}

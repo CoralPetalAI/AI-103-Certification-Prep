@@ -10,6 +10,11 @@ Datasets/
 *.pkl
 *.zip
 
+# Files the lesson scripts write while they run
+.cu_cache/
+nexa_air_api_audit.jsonl
+nexa_air_api_ops.jsonl
+
 # Python
 .venv/
 venv/

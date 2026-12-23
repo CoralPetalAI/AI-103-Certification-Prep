@@ -38,7 +38,7 @@ Lesson 1.5 walks you through these steps. You need Python 3.12 or 3.13.
 
 ## The data
 
-`generate_data.py` builds Nexa Air's data into a `Datasets/` folder (about half a minute on a laptop, about 160 MB):
+`generate_data.py` builds Nexa Air's data into a `Datasets/` folder (about half a minute on a laptop, about 165 MB):
 
 | # | What | Files |
 |---|---|---|
@@ -50,6 +50,11 @@ Lesson 1.5 walks you through these steps. You need Python 3.12 or 3.13.
 | 6 | The 2026 policy search tool and three test sets | `policy_search_pilot`, `eval_policy_qa`, `eval_disruption_cases`, `search_relevance_labels` |
 | 7 | Phase 1 records, March and May 2027 | `dryrun_traces.jsonl`, `pilot_calls`, `pilot_eval_scores`, `indexer_runs`, `approvals` |
 | 8 | Documents | `documents/`: the policy library (help pages and PDFs), maintenance and ground-equipment documents, claim packs, engagement documents, a safety test set, service notices and the Azure estate export |
+| 9 | A sample form | `samples/itemized-claim-sheet.pdf`: an itemized claim sheet with a table and tick boxes, for Lesson 9.5 (a sample, not a claim) |
+
+As its last step the script adds the media pack for Modules 7 to 9: 199 photos, 6 masks for editing photos, 6 clips and
+40 customer calls in `Datasets/media/`, one download of 87 MB from this repository's Releases page. If the pack can't be
+downloaded yet, your tables and documents are still complete: run `python generate_data.py --extras-only` later.
 
 Tables are CSV files (UTF-8, a header row) and one JSON Lines file of trace spans. Times ending in `Z` are UTC.
 Money is in US dollars unless a column or document says otherwise.
@@ -75,6 +80,9 @@ of it. Commit your notebooks and code, never the data.
 ```
 python generate_data.py --scale 0.2          # a smaller, faster sample for quick experiments
 python generate_data.py --out-dir somewhere  # another output folder
+python generate_data.py --no-media           # without the media pack
+python generate_data.py --extras-only        # only the sample form and the media pack, your tables and documents stay as they are
+python generate_data.py --media-zip PATH     # the media pack from a zip you already downloaded
 ```
 
 Lessons and quizzes always use the default size and seed.
@@ -83,7 +91,8 @@ Lessons and quizzes always use the default size and seed.
 
 The generator is a fixed program with a fixed seed and pinned package versions, so it builds the same tables and
 documents on Windows, macOS and Linux. `validate_data.py` compares a fingerprint of every file (images by their
-pixels) with `Nexa-Air-Data-Scripts/reference_manifest.json`. The generator ships compiled: the patterns in the
+pixels) with `Nexa-Air-Data-Scripts/reference_manifest.json`, and every media file with the list in
+`Nexa-Air-Data-Scripts/media/`. The generator ships compiled: the patterns in the
 data are for you to discover in the lessons.
 
 ## Repository layout
@@ -92,10 +101,10 @@ data are for you to discover in the lessons.
 README.md                     this file
 AI-103 - Developing AI Apps and Agents on Azure - Course Structure.pdf
                               every course, module and lesson, with the quizzes, projects and final exam
-generate_data.py              builds the Nexa Air data into Datasets/
+generate_data.py              builds the Nexa Air data into Datasets/ and adds the media pack
 validate_data.py              checks your data matches everyone else's
 requirements.txt              pinned packages
-Nexa-Air-Data-Scripts/        the compiled data engine, the DuckDB helper and the reference fingerprints
+Nexa-Air-Data-Scripts/        the compiled data engine, the DuckDB helper, the reference fingerprints and the media file list
 .github/workflows/            checks the data on Windows, macOS and Linux
 .gitignore                    keeps generated data out of GitHub
 assets/                       logos for this README
