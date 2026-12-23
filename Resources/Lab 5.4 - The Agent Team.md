@@ -108,10 +108,10 @@ Which of the two specialists could never offer a new flight by mistake, and why?
 ## 3. Run the handoff on five storm messages
 
 First choose your five. This prints twenty messages that travelers wrote during the storm and in the days after it, each with its ID, its
-language and its topic. Run it again for twenty others:
+language and its topic. Run it again for another twenty:
 
 ```bash
-python -c "import sys; sys.path.insert(0, 'Nexa-Air-Data-Scripts'); from nexa.db import connect; [print(*r, sep=' | ') for r in connect().execute('''SELECT message_id, m.language, topic, text FROM messages m JOIN contacts USING (contact_id) WHERE started_at BETWEEN '2026-12-22' AND '2026-12-28' AND m.language IN ('en', 'es', 'fr', 'de') AND topic IN ('rebooking and changes', 'refunds and credits') AND regexp_matches(text, 'cancel|annul|gestrich', 'i') ORDER BY random() LIMIT 20''').fetchall()]"
+python -c "import sys; sys.path.insert(0, 'Nexa-Air-Data-Scripts'); from nexa.db import connect; [print(*r, sep=' | ') for r in connect().execute('''SELECT message_id, m.language, topic, text FROM messages m JOIN contacts USING (contact_id) WHERE pnr IS NOT NULL AND started_at BETWEEN '2026-12-22' AND '2026-12-28' AND m.language IN ('en', 'es', 'fr', 'de') AND topic IN ('rebooking and changes', 'refunds and credits') AND regexp_matches(text, 'cancel|annul|gestrich', 'i') ORDER BY random() LIMIT 20''').fetchall()]"
 ```
 
 Take messages that ask for a new flight or for the money back: at least two of each, and at least one that isn't in English. A tip for the
@@ -122,7 +122,7 @@ Then put your five in `MESSAGES`, near the top of `lesson_5_4_multi_agent.py`. N
 `refund`. The script uses it to answer for the traveler, and the agents never see it. The line of ours becomes, for example:
 
 ```python
-MESSAGES = {"MSG023203": "rebook", "MSG023490": "rebook", "MSG022922": "refund",
+MESSAGES = {"MSG023203": "rebook", "MSG023490": "rebook", "MSG023168": "refund",
             "MSG023338": "refund", "MSG023136": "refund"}
 ```
 
@@ -162,7 +162,8 @@ What I found: ________________________________________________________________
 ## 4. Add a fourth agent for flight status
 
 Some travelers only want to know what's happening with their flight. Today the triage agent has nobody to send them to. Give it a status
-agent, with `get_flight_status` as its only tool. That takes four changes in `lesson_5_4_multi_agent.py`, all in your own copy.
+agent, with `get_flight_status` as its only tool. That takes four changes in `lesson_5_4_multi_agent.py`, all in your own copy. Copy them
+from the Markdown file of this lab: the PDF breaks the long lines, and in Python every space at the start of a line counts.
 
 **Change 1, the tool.** In `booking_tools`, add the operation's name to the list at the top:
 
@@ -234,7 +235,7 @@ python notebooks/lesson_5_4_multi_agent.py show-agents
 Now find a message for it. This prints what travelers asked about their flights on December 22:
 
 ```bash
-python -c "import sys; sys.path.insert(0, 'Nexa-Air-Data-Scripts'); from nexa.db import connect; [print(*r, sep=' | ') for r in connect().execute('''SELECT message_id, m.language, topic, text FROM messages m JOIN contacts USING (contact_id) WHERE started_at BETWEEN '2026-12-22' AND '2026-12-23' AND m.language IN ('en', 'es', 'fr', 'de') AND topic LIKE 'flight status%' ORDER BY 1''').fetchall()]"
+python -c "import sys; sys.path.insert(0, 'Nexa-Air-Data-Scripts'); from nexa.db import connect; [print(*r, sep=' | ') for r in connect().execute('''SELECT message_id, m.language, topic, text FROM messages m JOIN contacts USING (contact_id) WHERE pnr IS NOT NULL AND started_at BETWEEN '2026-12-22' AND '2026-12-23' AND m.language IN ('en', 'es', 'fr', 'de') AND topic LIKE 'flight status%' ORDER BY 1''').fetchall()]"
 ```
 
 Put one of them in `MESSAGES`, with `status` next to it, and leave one of your refunds there to check that the old route still works:
@@ -247,7 +248,7 @@ MESSAGES = {"MSG023084": "status", "MSG023136": "refund"}
 python notebooks/lesson_5_4_multi_agent.py handoff --save handoff_run_2.json
 ```
 
-Then ask the API yourself, with your message's flight number in the place of 359, and compare:
+Then ask the API yourself, with your message's flight number and date in the place of ours, and compare:
 
 ```bash
 python -c "import requests; print(requests.get('http://127.0.0.1:8050/flights/359', params={'date': '2026-12-22'}).json())"
@@ -262,8 +263,8 @@ python -c "import requests; print(requests.get('http://127.0.0.1:8050/flights/35
 The mock API gives each flight the day's final status, so a flight that leaves later today can already say `operated` or `canceled`. A
 real system would say `scheduled`.
 
-What can the status agent do if a traveler asks it for a refund? Look at the tools that Agent Framework adds for you: one for each agent it
-may hand off to. ________________________________________________
+Agent Framework gives each agent one more tool for every colleague it may hand off to. So what can your status agent do if a traveler then
+asks it for a refund? ________________________________________________
 
 ## 5. Run the sequential check
 
@@ -342,13 +343,13 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named`, `can't open file`, `No CSV files in`, a sign-in error, or `Connection error` | See rows 1 to 5 of section 8 in Lab 4.1 |
+| 1 | `No module named`, `can't open file`, `No CSV files in`, or a sign-in error | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `ConnectionError` with `port=8050` in it | The booking API isn't running. Start it, as in section 1 |
-| 3 | `ConnectError`, or `Failed to resolve 'unused'` | `FOUNDRY_PROJECT_ENDPOINT` isn't set in this window. See section 1 |
-| 4 | `KeyError` with a message ID | The ID in `MESSAGES` isn't in your data, or it's a phone call. Copy it from the list |
+| 3 | `ChatClientException` with `Connection error` in it, after a long list of lines | `FOUNDRY_PROJECT_ENDPOINT` isn't set in this window. See section 1 |
+| 4 | `KeyError` with a message ID | The message in `MESSAGES` isn't in your data, or it has no booking. Copy an ID from the lists of sections 3 and 4 |
 | 5 | `KeyError: 'status'` | The two `replies` lines of change 4 are missing in `handoff` |
 | 6 | `too many values to unpack` | One of the three places of change 4 still takes three agents |
-| 7 | `StopIteration` from `agent_tools.py` | The operation's name isn't in the list of change 1, or it isn't exactly `get_flight_status` |
+| 7 | `Function get_flight_status failed`, and an empty list of functions in the status agent's line | The operation's name is missing at the top of change 1, or it isn't exactly `get_flight_status` |
 | 8 | `reached max_rounds=2; forcing completion` | That's no error. The round limit stopped the group chat |
 | 9 | A long pause in the middle of a run | The script waits before each call, and again when your mini is at its limit |
 | 10 | An error with code 401, 403 or 404 | See rows 7 and 8 of section 8 in Lab 5.1 |
