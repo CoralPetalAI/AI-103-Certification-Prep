@@ -1,0 +1,6 @@
+{
+  "type": "AzureBlob",
+  "target": "https://<your-storage>.blob.core.windows.net/",
+  "credentials": { "type": "aad" },
+  "metadata": { "AccountName": "<your-storage>", "ContainerName": "answers" }
+}

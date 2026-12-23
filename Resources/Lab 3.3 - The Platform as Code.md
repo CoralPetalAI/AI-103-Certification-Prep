@@ -233,9 +233,9 @@ there. So never put a key in a variable.
 
 ## 6. Push a change
 
-**When does the workflow run?** Not on every push. Its `paths:` line names the platform's and the agent's files. A push to `main` starts it
-only if it changes `azure.yaml`, the workflow file itself, or something in `infra` or `nexa-triage`. Push a notebook, and only
-**Validate data** runs. To start it without a change, open **Actions**, then **Foundry platform CI/CD**, and click **Run workflow**.
+**When does the workflow run?** Not on every push. A push to `main` starts it only if it changes a file that its `paths:` line names:
+`azure.yaml`, the workflow file itself, something in `infra` or `nexa-triage`, or the policy app of Lesson 4.3,
+`notebooks/lesson_4_3_rag_app.py`. Push any other notebook, and only **Validate data** runs. To start it without a change, open **Actions**, then **Foundry platform CI/CD**, and click **Run workflow**.
 
 1. In `infra/main.bicep`, change the mini's `capacity: 10` to `capacity: 12`, and save the file.
 2. Commit the change and push it:
@@ -251,7 +251,8 @@ only if it changes `azure.yaml`, the workflow file itself, or something in `infr
    deployment: its capacity goes from 10 to 12. The rest is what you saw in section 3, noise and tags. The next step makes the changes.
 4. When the job is done, run the last command of section 4 again. The mini has 12 units now, and nobody touched the portal.
 
-The second job, `agent`, says that it was skipped. It waits for section 7.
+The second job, `agent`, says that it was skipped. It waits for section 7. The third, `evaluate`, is skipped too. It belongs to Lesson
+4.5, and it stays off, and costs nothing, until you switch it on in Lab 4.5.
 
 ## 7. Add the agent
 
@@ -340,7 +341,9 @@ The pipeline's identity is in its own group, `rg-nexa-air-foundry-msi`. The lab 
 identity stays. It costs nothing. Decide now:
 
 - **You're going on to the first project:** keep the identity and the variables, because its pipeline signs in the same way. Don't
-  push changes in `infra` while your lab is cleaned up. The **Foundry User** role went with the Foundry resource: after your next
+  push anything that starts the workflow (section 6) while your lab is cleaned up. **Sync fork** may start it too, when it brings a new
+  version of one of those files. If your lab is cleaned up, or you don't want a run, delete the variable `AZURE_CLIENT_ID` before you
+  sync, and add it again when you need the pipeline (section 5.3). The **Foundry User** role went with the Foundry resource: after your next
   setup, give it to the identity again, as in section 7. After that project, come back and remove the identity.
 - **You're done with pipelines for now:** remove the identity in three steps.
 
@@ -370,7 +373,7 @@ identity stays. It costs nothing. Decide now:
      az group delete --name rg-nexa-air-foundry-msi
      ```
 
-  3. On GitHub, delete the variable `AZURE_CLIENT_ID`. Without it, the workflow skips both jobs.
+  3. On GitHub, delete the variable `AZURE_CLIENT_ID`. Without it, the workflow skips all its jobs.
 
 ## 9. If something goes wrong
 
@@ -384,7 +387,7 @@ identity stays. It costs nothing. Decide now:
 | 6 | `azd` isn't found | Follow section 2.4 of the Setup Guide, then open a new terminal |
 | 7 | `requires interactive input` from `azd pipeline config` | Run it in a normal terminal window, not from a script or an AI assistant |
 | 8 | You pushed, but **Foundry platform CI/CD** has no run | Actions is still off, or your push changed none of the files in section 6 |
-| 9 | Both jobs are skipped | `AZURE_CLIENT_ID` is missing from the tab **Variables**. See section 5.3 |
+| 9 | All three jobs are skipped | `AZURE_CLIENT_ID` is missing from the tab **Variables**. See section 5.3 |
 | 10 | The sign-in step fails, for example with `AADSTS700213` | The federated credential doesn't match your fork. Check `azd version` (section 5.2), then run `azd pipeline config` again. It keeps the same identity |
 | 11 | `cannot initialize in a subdirectory` | You're inside your fork. Run the command in the folder above it (section 7, step 3) |
 | 12 | The second job can't find `nexa-triage` | The folder must be in the root of your fork, with `azure.yaml` in it, and pushed |
