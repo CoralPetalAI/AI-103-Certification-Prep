@@ -15,6 +15,9 @@ Datasets/
 nexa_air_api_audit.jsonl
 nexa_air_api_ops.jsonl
 
+# The pictures and clips the scripts of Module 7 make
+notebooks/out/
+
 # The compiled template that `az bicep build` writes (Lesson 3.3)
 infra/main.json
 projects/*/infra/main.json
