@@ -25,10 +25,9 @@ miss. Plan about an hour, and do it in one sitting: the search service costs abo
 | 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran the build, the question and the sixty questions with this script's own functions on December 21, 2026, on a Mac. There,
-> the script signed in to the search service with a key. Yours is keyless, and we haven't run the commands of section 3 in this form
-> yet, or the build with those roles, or the command in section 8 that deletes the service. What you see there may differ from the words
-> here.
+> We ran the commands of sections 2 to 8 on December 23, 2026, on a Mac, in new labs: the search service without keys, both roles,
+> the build, the sixty questions and the two deletes. Only the cleanup at the end wasn't part of it. The numbers under "Ours" in
+> section 6 are from our run on December 21, the one in the lesson.
 
 ## 1. What it costs
 
@@ -72,7 +71,7 @@ python notebooks/lesson_4_3_rag_app.py chunks
 ```
 
 It should say 11 pages and 98 chunks. Now set up your lab in Azure. If it's still there from Lab 4.2, with the mini in it, go to
-section 3:
+section 3. Setup can take 15 minutes or more when Azure is slow:
 
 ```bash
 az login
@@ -154,10 +153,11 @@ want to see:
 python notebooks/lesson_4_3_rag_app.py ask "Is the first checked bag free on a Main fare to Paris?"
 ```
 
-The answer comes back as JSON. Check three things: `citations` names the sections it used, `retrieved` lists the five that came back, and
-`citations_checked` says `true` when every cited section is one of those five. A chunk ID is the page's name and the section's number:
-`baggage-policy-02` is the second section of `Datasets/documents/policy/baggage-policy.html`. Open that page. Does it say what the
-answer says?
+The answer comes back as JSON. Check three things: `citations` names the sections it used, `retrieved` lists the five that came
+back, and `citations_checked` says `true` when every cited section is one of those five. A chunk ID is the page's name and the
+section's number: `baggage-policy-02` is the second section of `Datasets/documents/policy/baggage-policy.html`. Open that page.
+Does it say what the answer says? Read the whole answer, not only its first word: of our 15 answers to this question, nine began
+with "No" and then said, rightly, that the bag is free.
 
 Now ask a question of your own, one you think the policies don't answer. Leave out `$` and double quotes, because the terminal
 changes them. What does the app say?
@@ -181,8 +181,9 @@ The last line is the scorecard. You can type into the fields of the PDF:
 | 4 | `answered_right_doc` | Answerable questions that cite a page the reference names | 45 | ________ |
 | 5 | `citations_checked` | Answers that pass the citation check, of 60 | 60 | ________ |
 
-The model can answer differently each time, so yours may be off by one or two. `citations_checked` is different: your code checks it, so
-anything under 60 is worth a look.
+The model can answer differently each time, so yours may be off by one or two. `citations_checked` is different: your code checks
+it, so anything under 60 is worth a look. In a second run we got 59 there, and 44 in row 4 of this table, both because of one
+answer: row 4 of section 7 shows the reason.
 
 > [!IMPORTANT]
 > Keep `rag_test_set.json` in the root of your fork. Lab 4.5 puts it through an evaluation gate.
@@ -203,17 +204,19 @@ reference answer is in `Datasets/eval_policy_qa.csv`. Then decide what you would
 | 1 | The library has the answer, and its section isn't in `retrieved` | Open the page the reference names, and find the section | Retrieval: the chunks, the fields or the query |
 | 2 | The section is in `retrieved`, and the app refused or cited another page | Read that section as the model did. Is it clear enough? | The instructions |
 | 3 | The library has no answer, and the app gave one | Read the sections it cites. What did it take for an answer? | The instructions. There was nothing to retrieve |
+| 4 | A cited ID stands in brackets, like `[baggage-policy-02]` | Is it in `retrieved` without them? Then only its form is wrong | The instructions, or one line of code |
 
 Don't touch retrieval for the third kind. Even the best search always brings back five sections, because it finds the closest ones and not
 the right ones. The app has to say no.
 
-| # | Question ID | Kind (1, 2 or 3) | What I would change |
+| # | Question ID | Kind (1 to 4) | What I would change |
 |---|---|---|---|
 | 1 | __________ | ________ | ________________________________ |
 | 2 | __________ | ________ | ________________________________ |
 | 3 | __________ | ________ | ________________________________ |
 | 4 | __________ | ________ | ________________________________ |
 | 5 | __________ | ________ | ________________________________ |
+| 6 | __________ | ________ | ________________________________ |
 
 Do you want to try one change? Edit one sentence of `INSTRUCTIONS` in the script, and save the new run under another name, for
 example `--save rag_test_set_2.json`. It costs another $0.08 or so. If you set up the pipeline in Lab 3.3, don't push this change yet:
@@ -260,13 +263,13 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 1 | `No module named`, `No CSV files in`, or a sign-in error | See rows 1, 2 and 4 of section 8 in Lab 4.1 |
 | 2 | `IndexError: list index out of range` from `chunks` | The policy pages aren't there. Run `python generate_data.py` in the root of your fork |
 | 3 | `KeyError: 'SEARCH_ENDPOINT'` or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | Set both variables again in this terminal window. See section 3 |
-| 4 | The search service can't be created in East US 2, for example `InsufficientResourcesAvailable` | The region is full: it was for us, too, on December 21, 2026. Use `-l eastus` instead. The rest stays the same |
+| 4 | The search service can't be created in East US 2, for example `InsufficientResourcesAvailable` | The region is full, as it was for us on December 21. Use `-l eastus`. The rest stays the same |
 | 5 | `Forbidden` from `build`, `ask` or `test-set` | A search role isn't active yet, or one is missing. Wait ten minutes, then try again. This command lists your roles, with the long ID from section 8: `az role assignment list --scope "<the long ID>" --output table` |
-| 6 | `NotFoundError` with code 404 | Check the two deployments. They must be called `gpt-5.4-mini` and `text-embedding-3-small` |
+| 6 | `NotFoundError` with code 404 | Is a deployment new? Wait five minutes, then try again. If not, check the names: `gpt-5.4-mini` and `text-embedding-3-small` |
 | 7 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your **Foundry User** role isn't active yet. Wait at least five minutes after setup has given it to you |
-| 8 | `RateLimitError` with code 429 in the test set | The run stops, and nothing is saved. Run the deploy command of section 2 again: it sets your mini to 50 units. Wait a minute, and start again |
+| 8 | `RateLimitError` with code 429 in the test set | Nothing is saved. Run the deploy command of section 2 again (50 units), wait a minute, and start again |
 | 9 | A deployment fails with `InsufficientQuota` | See rows 1 and 2 of section 7 in Lab 2.2. For the embedding model, 20 units are enough |
-| 10 | `ServiceRequestError` with `Failed to resolve`, or `APIConnectionError` | An address is wrong, or the connection broke. Check both variables in section 3, then run the command again |
+| 10 | `ServiceRequestError` with `Failed to resolve`, or `APIConnectionError` | An address is wrong, or the connection broke. Check both variables of section 3 |
 | 11 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.

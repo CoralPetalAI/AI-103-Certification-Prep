@@ -26,10 +26,9 @@ your own. Everything runs on your computer, except the model and the project.
 | 10 | [If something goes wrong](#10-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran the tour and the app with these scripts between December 19 and 23, 2026, on a Mac, in a project that already had its
-> connections. We've checked the commands of sections 3 and 8 piece by piece, but never run them in this order in a new lab. Also
-> untested: an old workspace that comes back, the portal steps of section 10.1, `/policy` with a search service, and section 7 with a real
-> model.
+> We ran the commands of sections 2 to 8 on December 23, 2026, on a Mac, in a new lab, with a search service for `/policy` and the
+> real model for `/sorting`. Still untested: an old workspace that comes back, and the portal steps of section 10.1. The cleanup
+> at the end wasn't part of this run.
 
 ## 1. What it costs
 
@@ -64,7 +63,8 @@ Open a terminal in the root of your fork, and switch your environment on:
 source .venv/bin/activate
 ```
 
-Then set up your lab in Azure. If it's still there from an earlier lab, with the mini in it, go to the endpoint variable:
+Then set up your lab in Azure. If it's still there from an earlier lab, with the mini in it, go to the endpoint variable. Setup
+can take 15 minutes or more when Azure is slow:
 
 ```bash
 az login
@@ -127,8 +127,8 @@ twice:
 az monitor app-insights component show -g rg-ai103-lab -a <name>-insights --query "{properties: {category: 'AppInsights', target: id, authType: 'ApiKey', credentials: {key: connectionString}, metadata: {ApiType: 'Azure', ResourceId: id}}}" --output json | az rest --method put --url "/subscriptions/{subscriptionId}/resourceGroups/rg-ai103-lab/providers/Microsoft.CognitiveServices/accounts/<name>/projects/nexa-air-lab/connections/app-insights?api-version=2025-10-01-preview" --body "@-" --output none
 ```
 
-Leave `{subscriptionId}` as it is: the CLI fills it in. The connection string goes straight from one half to the other. It never shows up on
-your screen, and it isn't in any file.
+Leave `{subscriptionId}` as it is: the CLI fills it in. The connection string goes straight from one half to the other. It never
+shows up on your screen, and it isn't in any file. When the command works, it prints nothing.
 
 Check it:
 
@@ -153,8 +153,9 @@ connection app-insights: AppInsights (default)
 Application Insights connection string received: True
 ```
 
-The script gets the string from the project, and tells you only that it got it. Above these lines are the operation groups of the project
-client. Pick one that you haven't used yet. I would use ____________________ to ________________________________.
+If the line of your deployment is missing, the deployment is only a minute old: run the command again. The script gets the string
+from the project, and tells you only that it got it. Above these lines are the operation groups of the project client. Pick one
+that you haven't used yet. I would use ____________________ to ________________________________.
 
 ## 5. Start the web app
 
@@ -181,7 +182,7 @@ python -c "import requests; r = requests.get('http://localhost:8040/health'); pr
 200 {"status":"ok","deployment":"gpt-5.4-mini","telemetry_connection_found":true,"policy_search":false}
 ```
 
-Then the traveler with the canceled flight. It takes a few seconds:
+Then the traveler with the canceled flight. It takes about 15 seconds:
 
 ```bash
 python -c "import requests; r = requests.post('http://localhost:8040/rebooking', json={'question': 'Booking X2CJLY, last name Hill. My flight today was canceled. What is the soonest you can get me to Columbus?'}); print(r.status_code, r.text)"
@@ -222,8 +223,8 @@ $env:SEARCH_ENDPOINT = "https://<name>-search.search.windows.net"
 export SEARCH_ENDPOINT="https://<name>-search.search.windows.net"
 ```
 
-Health should now say `"policy_search":true`. Ask the policy question again. The search service bills by the hour, so delete it today, with
-section 8 of Lab 4.3.
+Health should now say `"policy_search":true`. Ask the policy question again, and read the whole answer, not only its first word:
+section 5 of Lab 4.3 says why. The search service bills by the hour, so delete it today, with section 8 of Lab 4.3.
 
 ## 7. Add a route of your own
 
@@ -277,7 +278,8 @@ My route is ____________________, and it returns _______________________________
 In the lesson, the app keeps its answers in Blob storage, through a second connection. This one is keyless. Storage names can't have a
 hyphen, so take your `<name>` without it, for example `ai103lab1234abcd`. That's `<your-storage>` below.
 
-Create the storage account with its keys off, the container, and a role for you:
+Create the storage account with its keys off, the container, and a role for you. The first command may warn that TLS1_0 and TLS1_1
+are retired. Yours asks for TLS1_2, so that's fine:
 
 ```bash
 az storage account create -g rg-ai103-lab -n <your-storage> -l eastus2 --sku Standard_LRS --kind StorageV2 --min-tls-version TLS1_2 --allow-blob-public-access false --allow-shared-key-access false --tags program=AI-103 purpose=lab
@@ -344,9 +346,9 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 3 | The long command of section 3 fails, or the list shows no `AppInsights` | Check your `<name>` in both halves, and run it again. If the first half finds no resource, the second has nothing to send. Still no such line in the list? Use the portal: section 10.1 |
 | 4 | `name is already in use`, from the workspace command | For 14 days after a cleanup, the name comes back only in the region it had. Use `-l eastus2`, as printed. Or take a new name, such as `<name>-logs2`, in this command and the next one |
 | 5 | `StopIteration` when the app starts | The script of Lab 4.3 or Lab 4.4 isn't in `notebooks/`. Sync your fork |
-| 6 | `address already in use`, or error 10048 on Windows | Another program uses port 8040, perhaps an app you didn't stop. Stop it, or start this one with `--port 8041` and change the address in the calls |
+| 6 | `address already in use`, or error 10048 on Windows | Stop the other program on port 8040, perhaps an older app. Or use `--port 8041`, here and in the calls |
 | 7 | `ConnectionError` in the second window | The app isn't running. Look at its window |
-| 8 | `500 Internal Server Error` | The real error is in the app's window, in its last lines. A 404 there means the deployment is missing, and a 401 or 403 that a role isn't active yet |
+| 8 | `500 Internal Server Error` | The real error is in the app's window, in its last lines. 404: the deployment is missing or only minutes old. 401 or 403: a role isn't active yet |
 | 9 | `422` and `Field required` | The app expects JSON with a field called `question` |
 | 10 | `503` from `/policy`, though you have a search service | `SEARCH_ENDPOINT` must be set in the app's window, before the app starts |
 | 11 | `StorageAccountAlreadyTaken` | Somebody has that name. Add a digit, and use the new name in every command and in `connection.json` |
@@ -356,7 +358,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
 ### 10.1 Connect Application Insights in the portal
 
-You need this only for row 3. We haven't clicked through these steps ourselves yet, so a name on your screen may differ:
+You need this only for row 3. We haven't clicked through these steps yet, so names may differ:
 
 1. In the Foundry portal, open your project, then **Build**, **Agents**, **Traces**.
 2. Click **Connect**, choose `<name>-insights`, and click **Connect**. There's a second way: **Manage**, **Project details**, **Connected
