@@ -1,8 +1,10 @@
 """Verify that your Nexa Air CSV files are identical to everyone else's.
 
 Usage:
-    python validate_data.py                          # checks Datasets
-    python validate_data.py --data-dir path/to/folder
+    Check Datasets:
+        python validate_data.py
+    Check another folder:
+        python validate_data.py --data-dir path/to/folder
 
 Compares row counts and SHA-256 checksums of every data file, and the checksum of every document
 (images by their pixels), against reference_manifest.json (published for the default seed and scale), and the same

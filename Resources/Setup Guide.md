@@ -138,7 +138,8 @@ Type `git --version`. If you don't see a version number, get Git from [git-scm.c
    pip install -r requirements.txt
    ```
 
-Your prompt now starts with `(.venv)`. When VS Code asks for a kernel, choose **Python Environments**, then `.venv`.
+Your prompt now starts with `(.venv)`. In VS Code, choose **File**, then **Open Folder**, and open your fork's folder, so
+VS Code finds this environment. When it asks for a kernel, choose **Python Environments**, then `.venv`.
 Switch the environment on again in every new terminal, and run every command below from the root of your fork. Commit
 your code and notebooks, but never `Datasets/`.
 
