@@ -27,8 +27,8 @@ Nexa Air's rules engine on two years of its decisions, and teach it one more rul
 
 > [!NOTE]
 > We ran `route`, `door` and `hybrid` on December 19, 2026, on a Mac, in a project of our own, and the numbers under "ours" come from those runs.
-> The sections without a model ran again on December 23, with these commands. We haven't tried a changed router on a real model, so we can't tell you what your
-> line in section 3 will do. We tried the commands on a Mac only, not on Windows or Linux.
+> On December 24, we ran sections 2 to 7 again with these commands, and tried two changed lines in section 3: what they did is at the end of that
+> section. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -160,6 +160,17 @@ Do you keep the line? Twenty messages are few. What would you test it on before 
 
 My answer: ________________________________________________________________
 
+Now compare with ours, but only after your own try. On December 24, we routed twice without any change: 10 of 20 agreed, then 11, because one
+refund message went another way. Then we tried two changes, each from the printed router, and ran each one twice:
+
+| # | What we added to `ROUTER` | Agree, of 20 | What moved, both times |
+|---|---|---|---|
+| 1 | After "a question about one": ", never for a refund" | 13 and 14 | The three refund messages, from the rules to a policy answer |
+| 2 | After "seats": ", a family seated apart" | 16 and 16 | The five seat messages, from a person to a policy answer |
+
+So one line can mend one kind of miss. But one message that moves proves nothing: one moved without any change. And is the second line
+better? The number says so, but a parent seated apart from a child may well need a person.
+
 ## 4. Four messages through the front door
 
 Find `DOORS` and `front_door()` in the script: the router's pick is the key, and the table opens the door. Then send in four messages, one
@@ -183,7 +194,8 @@ python -c "import json; [print(r['route']['flow'].upper(), r['text'], json.dumps
 | 4 | A person | ________________ | ________________________________ |
 
 The policy door needs the search index of Lab 4.3. Without it you'll see `"called": false`, and that's fine: the run shows where the message
-went. To have it answered, build the index again with Lab 4.3, set `SEARCH_ENDPOINT`, and delete the service the same day.
+went. To have it answered, build the index again with Lab 4.3, set `SEARCH_ENDPOINT`, and delete the service the same day. We tried that on
+December 24: the policy door answered from the NexaMiles guide, with its sources.
 
 Which of the four results wait for a person before anything happens?
 
@@ -233,6 +245,9 @@ python -c "import json; rows = json.load(open('hybrid_run.json', encoding='utf-8
 | 2 | Handed to a person, `handed_off` | 0 | ________________ |
 | 3 | The model alone, right on compensation, `alone_compensation_right` | 17 | ________________ |
 | 4 | The model alone, right on goodwill, `alone_goodwill_right` | 11 | ________________ |
+
+Lines 1 to 3 came out the same in our second run, on December 24. Line 4 didn't: the model alone was right 3 times, and 12 times it said that it
+couldn't tell. The rules gave the same answers both times.
 
 Pick one claim where they don't agree. For which of the two answers can you show an advisor the reason?
 
