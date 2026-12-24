@@ -12,6 +12,7 @@ Datasets/
 
 # Files the lesson scripts write while they run
 .cu_cache/
+embeddings_cache.json
 nexa_air_api_audit.jsonl
 nexa_air_api_ops.jsonl
 
@@ -20,6 +21,9 @@ notebooks/out/
 /frame.png
 /my_crop.mp4
 /tail.jpg
+
+# What the project's steps save from Azure: it holds the travelers' names (Project 3)
+projects/p3/saved/
 
 # The compiled template that `az bicep build` writes (Lesson 3.3)
 infra/main.json

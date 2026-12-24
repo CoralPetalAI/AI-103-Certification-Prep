@@ -25,7 +25,7 @@ answers and the reasoning behind them, and decide which way you'd pay for. The w
 
 > [!NOTE]
 > We ran every command of this lab on December 19, 2026, on a Mac, in a project of our own, and the numbers under "ours" come from
-> those runs. The short commands that start with `python -c` are newer: we tried them on our saved runs. We tried the commands on a Mac only, not on
+> those runs. On December 24, we ran sections 2 to 5 again with these commands: section 4 says what changed. We tried the commands on a Mac only, not on
 > Windows or Linux.
 
 ## 1. Before you start
@@ -105,7 +105,7 @@ python notebooks/lesson_6_2_reflect.py run --save reflect_run.json
 ```
 
 The script prints a line for each question: which of the four answers the judge found correct, and the number of critiques. It makes
-around a hundred calls, one after the other, so give it several minutes. At the end comes the summary, and this puts its main numbers in a table:
+around a hundred calls, one after the other. On a deployment with 50 units, ours took about four minutes. At the end comes the summary, and this puts its main numbers in a table:
 
 ```bash
 python -c "import json; s = json.load(open('reflect_run.json', encoding='utf-8'))['summary']; [print(w.ljust(8), 'correct:', s['correct'][w], 'of', s['questions'], '  tokens:', s['tokens'][w], '  times the draft:', round(s['tokens'][w] / s['tokens']['draft'], 2)) for w in s['correct']]"
@@ -191,6 +191,9 @@ must a difference between two ways be, before you'd believe it?
 
 My answer: ________________________________________________________________
 
+In our second run, on December 24, 6 of 44 grades changed, and that turned the order around. The first grading found 6, 7, 8 and 9 answers
+correct, in the order of the table. The second grading of the same answers found 9, 9, 8 and 8.
+
 ## 5. Read one summary of the reasoning
 
 One question, at effort medium, and this time the model also gives a summary of how it got there:
@@ -204,7 +207,7 @@ which one do you have to take its word for?
 
 My answer: ________________________________________________________________
 
-An empty list, `[]`, isn't a mistake of yours. Microsoft says that a summary isn't guaranteed for every request. Run the command once more.
+An empty list, `[]`, isn't a mistake of yours. Microsoft says that a summary isn't guaranteed for every request. Run the command again, a few times if you have to: on December 24, only one of our four runs gave a summary. Still none? Then go on: nothing later in the lab needs it.
 
 ## 6. Decide
 
