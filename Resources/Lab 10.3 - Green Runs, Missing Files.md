@@ -25,7 +25,7 @@ lock two documents on purpose, and see which of your checks notices. Your search
 | 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran the scripts of sections 4 to 8 on December 21, 2026, on a Mac, with a search service and a storage account of our own, and the numbers under "ours"
+> We ran the scripts of sections 4 to 7 on December 21, 2026, on a Mac, with a search service and a storage account of our own, and the numbers under "ours"
 > come from those runs. The cleanup script, the `az` commands and the portal steps haven't run in exactly this form. We haven't tried anything here on
 > Windows or Linux.
 
