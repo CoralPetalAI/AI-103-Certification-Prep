@@ -25,8 +25,9 @@ Language, and let a script score both. Then have both summarize a whole day, and
 
 > [!NOTE]
 > We ran the model and Azure Language on December 19, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come
-> from those runs. Your messages are the same as ours, but a model's answers can differ from run to run. We tried the commands on a Mac
-> only, not on Windows or Linux.
+> from those runs. On December 24, we ran sections 2 to 6 again with these commands. Azure Language got the same scores, and the model's
+> were one or two higher or lower. Your messages are the same as ours, but a model's answers can differ from run to run. We tried the
+> commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -134,7 +135,7 @@ Now the model reads the 32 messages, one call each. It takes about a minute:
 python notebooks/lesson_8_1_extract_messages.py llm --save run_llm.json
 ```
 
-And Azure Language reads the same ones. This takes a few seconds, because it takes five messages in one request:
+And Azure Language reads the same ones. This is faster, because it takes five messages in one request:
 
 ```bash
 python notebooks/lesson_8_1_extract_messages.py language --save run_language.json
