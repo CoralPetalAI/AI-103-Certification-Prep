@@ -26,7 +26,7 @@ This lab costs less than a cent.
 
 > [!NOTE]
 > We sent the bursts of sections 3 and 4 on December 21, 2026, on a Mac, to a deployment of our own with 50 units, as in this lab. The numbers under
-> "ours" come from those runs. We created, read and deleted the $5 cost control of section 6 on December 23, 2026. The portal steps come from
+> "ours" come from those runs. On December 24, we ran the commands of sections 3, 4 and 6 again, as they stand here. The portal steps come from
 > Microsoft's pages, and we haven't tried anything here on Windows or Linux.
 
 ## 1. Before you start
@@ -76,7 +76,7 @@ Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`
 
 | # | What you pay for | US dollars | This lab |
 |---|---|---|---|
-| 1 | The mini, input and output | 0.825 and 4.95 for a million tokens | Less than a cent. All our bursts together used 2,920 tokens |
+| 1 | The mini, input and output | 0.825 and 4.95 for a million tokens | Less than a cent. All our bursts together used 4,000 tokens |
 | 2 | The cost control, in preview | We found no price for it, on that list or on Microsoft's pages | Nothing that we know of |
 
 Nothing in this lab costs money while it's idle. Every command is one line. If you're reading the PDF, copy the long ones from
@@ -111,7 +111,8 @@ that you'd need to be sure?
 
 My answer: ________________________________________________________________
 
-Now the tokens. How many model calls did your blueprint of Project 1 plan for each conversation, and how many did the pilot make?
+Now the tokens. How many model calls did your blueprint of Project 1 plan for each conversation, and how many did the pilot make? The blueprint's
+numbers in this lab are ours. Yours can differ, because its tokens came from your own probe:
 
 ```bash
 python notebooks/lesson_10_1_pilot_calls.py per_conversation
@@ -121,8 +122,8 @@ python notebooks/lesson_10_1_pilot_calls.py per_conversation
 |---|---|---|---|
 | 1 | Model calls | 3 | ________ |
 | 2 | Tokens, in and out together | 2,646 | ________ |
-| 3 | Tokens in | | ________ |
-| 4 | Tokens out | | ________ |
+| 3 | Tokens in | See your own | ________ |
+| 4 | Tokens out | See your own | ________ |
 
 Keep the last two rows. You need them in section 5.
 
@@ -168,16 +169,14 @@ My answer: ________________________________________________________________
 
 ## 4. Retry it, with backoff
 
-Wait a minute, so that your limit is free again. Then send sixty requests through a client with its default settings:
+Read `backoff` in the script. Where does it wait as long as the service asks, and what does it do if the service doesn't say?
+
+Now keep the pressure on. The first command uses up your minute's requests again. Then sixty requests go through a client with its default settings,
+and sixty more through `backoff`. Paste all three lines at once, so that your limit gets no rest in between. Together they take about two minutes:
 
 ```bash
+python notebooks/lesson_10_1_throttle_demo.py headers --save throttle_run.json
 python notebooks/lesson_10_1_throttle_demo.py client --burst 60 --save throttle_run.json
-```
-
-Read `backoff` in the script. Where does it wait as long as the service asks, and what does it do if the service doesn't say? Wait another minute,
-and send the same burst through it:
-
-```bash
 python notebooks/lesson_10_1_throttle_demo.py backoff --burst 60 --save throttle_run.json
 ```
 
@@ -188,7 +187,8 @@ python notebooks/lesson_10_1_throttle_demo.py backoff --burst 60 --save throttle
 | 3 | Backoff: answered, of 60 | 51 | ________________ |
 | 4 | Backoff: attempts in all | 171 | ________________ |
 
-In our backoff run, 7 requests gave up, and 2 more lost their connection. Which of the two clients would you use for a traveler who is waiting? And
+In our backoff run, 7 requests gave up, and 2 more lost their connection. On December 24, the default client got 35 answers after 79 retries, and backoff
+got 53 with 201 attempts. With a minute's rest before each burst, all sixty got through, both times. Which of the two clients would you use for a traveler who is waiting? And
 what do both of them still not give you?
 
 My answer: ________________________________________________________________
@@ -210,7 +210,7 @@ python notebooks/lesson_10_1_pilot_calls.py rollout
 | # | What to read | The blueprint | The pilot |
 |---|---|---|---|
 | 1 | A thousand conversations | $2.72 | ________________ |
-| 2 | The busiest month at full rollout, and its share of the $30,000 cap | | ________________ |
+| 2 | The busiest month at full rollout, and its share of the $30,000 cap | See your own | ________________ |
 
 The log names deployments, not models, so the script prices both as the mini. What if the chat deployment ran the large model, gpt-5.4? This changes
 nothing in the file:

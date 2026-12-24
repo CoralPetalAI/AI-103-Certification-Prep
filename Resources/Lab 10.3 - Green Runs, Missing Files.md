@@ -25,9 +25,10 @@ lock two documents on purpose, and see which of your checks notices. Your search
 | 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran the scripts of sections 4 to 7 on December 21, 2026, on a Mac, with a search service and a storage account of our own, and the numbers under "ours"
-> come from those runs. The cleanup script, the `az` commands and the portal steps haven't run in exactly this form. We haven't tried anything here on
-> Windows or Linux.
+> We ran the scripts of sections 4 to 7 on December 21, 2026, on a Mac, with a Free search service and a storage account of our own, and the numbers under
+> "ours" come from those runs. On December 24, we followed sections 3 to 8 as they stand here, after sections 2 and 3 of Lab 9.1, on a Basic service,
+> because our one Free service was taken. The portal steps and the cleanup of the whole lab haven't run, and we haven't tried anything here on Windows
+> or Linux.
 
 ## 1. Before you start
 
@@ -191,7 +192,7 @@ Read `INDEXER_DEF` in `notebooks/lesson_10_3_index_health.py`. How many failed d
 My answer: ________________________________________________________________
 
 `build` makes a data source, an index and an indexer. Their names start with `l10`, and your own index stays as it is. Then `status` asks the
-indexer how it's doing, and `stats` asks the index:
+indexer how it's doing, and `stats` asks the index. `build` waits for the first run, and prints nothing until it's done. That took us two minutes:
 
 ```bash
 python notebooks/lesson_10_3_index_health.py build
@@ -205,9 +206,10 @@ python notebooks/lesson_10_3_index_health.py stats
 | 2 | `status` of its last run | success | ________________ |
 | 3 | Items processed, and failed | 96 and 0 | ________________ |
 | 4 | Warnings: how many, and on what kind of file | 18 | ________________ |
-| 5 | `documentCount` and `vectorIndexSize` | Should be 96 and 0 | ________________ |
+| 5 | `documentCount` and `vectorIndexSize` | 96 and 0 | ________________ |
 
-The statistics are collected from time to time, so the count can lag behind. If it says 0, ask again after some minutes.
+The statistics are collected from time to time, so the count can lag behind. If it says 0, ask again after some
+minutes. Ours said 0 right after `build`, and 96 two minutes later.
 
 **The metrics.** Open your search service in the [Azure portal](https://portal.azure.com), and select the **Monitoring** tab on its **Overview** page. It
 charts search latency, queries per second and throttled queries. Keep the page open, because you haven't asked anything yet. The documents that
@@ -216,6 +218,8 @@ your indexer has processed are a metric, too. This adds them up for the last thr
 ```bash
 az monitor metrics list --resource $(az resource list --name <your-search-service> --resource-type Microsoft.Search/searchServices --query "[0].id" --output tsv) --metrics DocumentsProcessedCount --dimension Failed --aggregation Total --interval 1h --offset 3h --query "value[0].timeseries[].{failed: metadatavalues[0].value, documents: data[].total}"
 ```
+
+You get one number for each hour. We got 96 in the last one, under `"failed": "False"`, and no entry for `"True"`.
 
 ## 5. Score the fifty questions
 
@@ -230,7 +234,8 @@ python notebooks/lesson_10_3_relevance_check.py run --save relevance_before.json
 | 1 | `recall_at_5` | 0.4067 | ________________ |
 | 2 | `ndcg_at_5` | 0.5572 | ________________ |
 
-Now go back to the **Monitoring** tab. It can take some minutes until your fifty questions show up:
+Now go back to the **Monitoring** tab. It can take some minutes until your fifty questions show up, and with an index this small, both
+can be 0, as ours were:
 
 | # | The metric | Yours |
 |---|---|---|
@@ -265,7 +270,7 @@ python notebooks/lesson_10_3_index_health.py reproduce --strict
 |---|---|---|---|
 | 1 | `status` of the last run | ________________ | ________________ |
 | 2 | `itemsProcessed` and `itemsFailed` | ________________ | ________________ |
-| 3 | Does anything name the locked file, and where? | ________________ | ________________ |
+| 3 | Does anything name a locked file, and where? In the strict way, it can be either of the two | ________________ | ________________ |
 
 Which of the two would have woken somebody up on May 17? And what happens to the other new files on that day, in the strict way?
 
@@ -283,8 +288,8 @@ python notebooks/lesson_10_3_index_health.py freshness
 |---|---|---|---|
 | 1 | Files in the container, and documents in the index | 98 and 97 | ________________ |
 | 2 | Which file is missing from the index? | | ________________________________ |
-| 3 | Which PDF is in the index, but without any text? | | ________________________________ |
-| 4 | Pictures without text | 18 | ________________ |
+| 3 | What stands under `.pdf`, at the end? | | ________________________________ |
+| 4 | How many files stand under `.png`? | 18 | ________________ |
 
 Two fare policy files can't be read now. How far will the score of the fifty questions fall?
 
@@ -337,7 +342,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 4 | `KeyError: 'AZURE_STORAGE_CONNECTION_STRING'` | From `build`, it's `SEARCH_BLOB_CONNECTION` that isn't set. See the end of section 3 |
 | 5 | `AuthorizationPermissionMismatch`, or `You do not have the required permissions` | Your storage role from Lab 9.1 is missing or new. Its command is in section 2 of that lab, and it can take ten minutes to work |
 | 6 | `401` or `403` with `/indexes/` or `/datasources/` in the line | The admin key is missing, or it belongs to another service. Set both search variables again |
-| 7 | A word on a quota or a limit from `build` | There's no room for a fourth index, indexer or data source. Delete one that you don't need, in the Azure portal, on the page of your search service |
+| 7 | A word on a quota or a limit from `build` | There's no room for a fourth index, indexer or data source. Is the index `l94-ops` from Lab 9.4 still there? You don't need it anymore. Delete it, or another one that you don't need, in the Azure portal, on the page of your search service |
 | 8 | `Credentials provided in the connection string are invalid or have expired` | Make a new signature with section 3, and run `build` again |
 | 9 | `run: still throttled` | The service refused ten times. Wait five minutes, then run the same command again |
 | 10 | `/indexers/l10-ops-docs/status: 404` | The check copy isn't there. Run `build` first |

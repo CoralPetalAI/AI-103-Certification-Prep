@@ -22,8 +22,8 @@ which key opens it, and from where it can be reached. Then ask your own Foundry 
 | 6 | [If something goes wrong](#6-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran the script of section 4 on December 21, 2026, on a Mac, on a Foundry resource of our own, and the values under "ours" come from that run. We haven't
-> tried anything here on Windows or Linux.
+> We ran the script of section 4 on December 21, 2026, on a Mac, on a Foundry resource of our own, and the values under "ours" come from that run. On
+> December 24, we read a lab made by `lab_env.py setup` in the same way, and got the same values. We haven't tried anything here on Windows or Linux.
 
 ## 1. Before you start
 
@@ -174,7 +174,7 @@ python notebooks/lesson_10_4_own_resource.py read
 | 2 | `publicNetworkAccess` | Enabled | ________________ |
 | 3 | `privateEndpoints` | 0 | ________________ |
 | 4 | `identity` | SystemAssigned | ________________ |
-| 5 | Your own roles, and the level of each | Foundry User on the resource and the subscription, Owner on the subscription | ________________________________ |
+| 5 | Your own roles, and the level of each | Foundry User on the resource, from setup, and Owner on the subscription. Ours has Foundry User on the subscription, too | ________________________________ |
 
 Your project's identity may be in the list as well, if a lab has given it a role. Your lab has no Key Vault, so that line says `none`.
 

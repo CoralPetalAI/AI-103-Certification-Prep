@@ -234,10 +234,11 @@ python notebooks/lesson_10_2_alerts.py show
 | 5 | `action_group` | ag-lab-10-2 | ________________ |
 
 **Optional: make it ring.** Do you still have the mini from Lab 10.1? Then set `FOUNDRY_PROJECT_ENDPOINT` as in its section 3, and throttle it again, for
-a fraction of a cent. We haven't tried this ourselves:
+a fraction of a cent. Your alert needs more than five 429s within five minutes, and this burst has given us 12 to 15 each time. We haven't tried it
+together with the alert:
 
 ```bash
-python notebooks/lesson_10_1_throttle_demo.py client --burst 60
+python notebooks/lesson_10_1_throttle_demo.py headers
 ```
 
 Give it some minutes. This counts your requests of the last 24 hours by status code, and the alert should have sent you an email:
