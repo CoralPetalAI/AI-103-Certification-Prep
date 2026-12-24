@@ -28,12 +28,11 @@ you there. Lesson P1.2 explains the approach. There are no results in here, beca
 | 12 | [If something goes wrong](#12-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran our own solution of steps 1 to 4 on a Mac, and its probe on December 19, 2026. On December 23, 2026, we compiled our Bicep
-> file, previewed it and deployed it at lab sizes, with the Azure CLI and without the image model. We haven't run `azd provision` or
-> the pipeline for this project yet. What this brief says about them comes from Lab 3.3, where we ran both, but
-> stopped the pipeline while it was still provisioning. The starter's own call has only met a stand-in, not a real model. And we haven't
-> tried this project on a Windows or Linux computer. So your screen may differ from the words here. If a step stops, look in section 12 first,
-> then ask the Petal Agent or your instructor.
+> We ran steps 1 to 4 on a Mac, the starter's call on a real model included. On December 23, 2026, we deployed our Bicep file at lab sizes
+> with the Azure CLI, without the image model. On December 24, `azd provision` made the four projects, but Azure's fraud protection
+> stopped the mini (section 12, row 8). So this project's pipeline hasn't run yet. What we say about it comes from Lab 3.3, where it ran
+> to its end. We haven't tried Windows or Linux. So your screen may differ from the words here. If a step stops, look in section 12
+> first, then ask the Petal Agent or your instructor.
 
 ## 1. The request
 
@@ -252,7 +251,8 @@ az deployment group what-if -g rg-ai103-lab --template-file infra/main.bicep --p
 ```
 
 You should find a `+` line for each project. The lab's own project gets a `*`: it stays as it is. Your Foundry resource shows up as `~`
-Modify. Most of that is noise, and the changed tags are real, as in Lab 3.3. No deployment should have more than 10 units.
+Modify. Most of that is noise, and the changed tags are real, as in Lab 3.3. If your mini is
+there already, it's a `~` line too. No deployment should have more than 10 units.
 
 ### 8.3 Provision at lab sizes
 
@@ -279,7 +279,7 @@ azd provision -e dev-us
 ```
 
 > [!WARNING]
-> Don't create the production environments in your lab. azd suggests the newest environment as the default. If you accept, the next
+> Don't create production environments in your lab. azd suggests the newest one as the default. If you accept, the next
 > `azd provision` uses it, without your cap. Your comment in `azure.yaml` is enough.
 
 ### 8.4 Let the pipeline do it
@@ -305,7 +305,7 @@ How you got there goes behind it: the script is your proof.
 
 ## 10. Push and check the box
 
-In the root of your fork (`cd ../..` if you're still in `projects/p1`), check what goes up. `Datasets/` must not be in the list:
+In the root of your fork (`cd ../..` from `projects/p1`), check the list. `Datasets/` must not be in it:
 
 ```bash
 git add projects/p1 .github/workflows/p1-platform.yml
@@ -319,8 +319,9 @@ git commit -m "Project 1: Nexa Air's Foundry platform blueprint"
 git push
 ```
 
-Open **Actions** on GitHub, then your workflow, then the run. Read the preview step before the provision step. The job can take more
-than ten minutes. Leave your lab alone until it's done.
+Open **Actions** on GitHub, then your workflow, then the run. Read the preview step before the provision step. The job takes two
+minutes, or more than ten: leave your lab alone until then. If the provision step says `Skipped: Didn't find new changes.`, that's fine:
+azd deployed the same files in section 8.3.
 
 Last, go to Lesson P1.2 and check the box **I've pushed my notebook**. That opens the solution and the story for the Chief Technology
 Officer. Projects aren't graded. This one is yours, for your portfolio.
@@ -354,11 +355,12 @@ uses the same pipeline.
 | 5 | `InsufficientQuota` | The message names the model. Is your cap set? `azd env get-values` shows it. For the image model, see section 8.2 |
 | 6 | `RequestConflict` | Two operations at once. Check `@batchSize(1)` and `dependsOn` in your Bicep file, wait a minute, and provision again |
 | 7 | `RoleAssignmentExists` | Run `azd env set AZURE_DEVELOPER_PRINCIPAL_ID=` with nothing after the sign, then provision again |
-| 8 | `environment already exists` | Run `azd env select dev-us`, then the `azd env set` lines |
-| 9 | azd asks for `zone` or `capacityCap` | The value is missing in your environment or in `main.parameters.json`. Stop with Ctrl-C and add it |
-| 10 | You pushed, but there's no run | The `paths:` line doesn't name a file you changed, or Actions is off |
-| 11 | The job is skipped | The variable `AZURE_CLIENT_ID` is missing. See Lab 3.3, section 5.3 |
-| 12 | The pipeline changes the wrong platform | The job isn't working in `./projects/p1`, so azd took the project in the root of your fork |
+| 8 | `715-123420`, "unusual activity" | Azure's automatic fraud protection. See Lab 3.3, section 9, row 4 |
+| 9 | `environment already exists` | Run `azd env select dev-us`, then the `azd env set` lines |
+| 10 | azd asks for `zone` or `capacityCap` | The value is missing in your environment or in `main.parameters.json`. Stop with Ctrl-C and add it |
+| 11 | You pushed, but there's no run | The `paths:` line doesn't name a file you changed, or Actions is off |
+| 12 | The job is skipped | The variable `AZURE_CLIENT_ID` is missing. See Lab 3.3, section 5.3 |
+| 13 | The wrong platform changes | The job works in the root of your fork, not in `./projects/p1` |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

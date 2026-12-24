@@ -258,7 +258,7 @@ Open the file and find the job `evaluate`. What does `needs: agent` do? Which st
 also runs when something in `infra` or `nexa-triage` changes, or `azure.yaml`, or the workflow file itself, and each time all three
 jobs run, just as when you click **Run workflow**. That's about $0.30 a run, so start it on purpose.
 
-1. **The mini's units.** The first job sets your mini to the number in the template. The sixty questions need 50 units, so change the
+1. **The mini's units.** When the template changes, the first job sets your mini to its number. The sixty questions need 50 units, so change the
    mini's `capacity` to `50` in `infra/main.bicep`, and save the file.
 2. **Two roles for the pipeline's identity.** Its `AZURE_CLIENT_ID` is in your fork's variables. If you deleted it
    there, add it again: section 5.3 of Lab 3.3 has a command that prints it. This role lets the identity search your index:
