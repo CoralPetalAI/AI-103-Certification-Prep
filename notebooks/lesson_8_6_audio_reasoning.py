@@ -102,7 +102,10 @@ PROMISE_SCHEMA = {
 def run_transcribe():
     tools, calls = l81.Tools(), []
     for c in l85.manifest():
-        t = l85.fast_transcribe(tools, l85.MEDIA / c["file"], LOCALES)
+        for _ in range(3):                              # now and then the answer has no words in it: ask again
+            t = l85.fast_transcribe(tools, l85.MEDIA / c["file"], LOCALES)
+            if t["phrases"]:
+                break
         calls.append({"id": c["id"], "language": c["language"], "sha256": c["sha256"], **t})
         print(c["id"], t["phrases"][0]["locale"] if t["phrases"] else "-", flush=True)
     return {"kind": "transcripts", "api_version": l85.STT_API, "locales": LOCALES, "calls": calls}

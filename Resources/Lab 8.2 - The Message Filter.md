@@ -25,8 +25,9 @@ go. Test a detector for each, one after the other, and let a script tell you wha
 
 > [!NOTE]
 > We ran sections 3 and 4 on December 19, 2026, and section 5 on December 22, on a Mac, in a project of our own, once each. The numbers under
-> "ours" come from those runs. Your messages are the same as ours, but answers can differ from run to run, a model's above all. We
-> tried the commands on a Mac only, not on Windows or Linux.
+> "ours" come from those runs. On December 24, we ran sections 2 to 6 again with these commands, and every number in the tables came out the
+> same. Your messages are the same as ours, but answers can differ from run to run, a model's above all. We tried the commands on a Mac
+> only, not on Windows or Linux.
 
 > [!NOTE]
 > The test lines of section 5 insult and threaten people. They're there to test a filter, and they come from the lesson. All names, numbers and

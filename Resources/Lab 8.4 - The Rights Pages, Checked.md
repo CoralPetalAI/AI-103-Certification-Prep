@@ -25,7 +25,8 @@ and let the flights table fill what the travelers didn't write. This lab costs a
 
 > [!NOTE]
 > We ran every model call of this lab once, on December 19, 2026, on a Mac, in a project of our own. The numbers under "ours" come from
-> those runs. A model doesn't write the same text twice, so yours will differ. We tried the commands on a Mac only, not on Windows or Linux.
+> those runs. On December 24, we ran sections 2 to 5 again with these commands. Sections 2 and 3 say what was different then. A model doesn't
+> write the same text twice, so yours will differ. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -111,6 +112,9 @@ python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_8_4_domain
 | 2 | UK261 | 0 and 0, ________ | 5, ____ | 0, ____ | 593 and 245, __________ |
 | 3 | EU261 | 0 and 0, ________ | 11, ____ | 0, ____ | 662 and 386, __________ |
 
+Don't expect our counts. On December 24, the same command gave us 16, 22 and 15 rules, and domain summaries of 499, 542 and 421 words. Again,
+every number was on its page, and every heading too.
+
 **The word limit.** The prompt asks for at most 30 words a rule, and the schema can't enforce that. This prints every rule that's longer. We
 got four on the UK page and four on the EU page:
 
@@ -174,6 +178,9 @@ Now read each answer's reason next to its amount. In ours, the two didn't agree 
 ```bash
 python -c "import json; [print(' to '.join(c['route']), '|', c['answer']['compensation'], '|', c['answer']['reason']) for c in json.load(open('run_routes.json', encoding='utf-8'))['calls']]"
 ```
+
+On December 24, ours got two routes wrong: Manchester in the same way, and Paris, where the model added EU261 and €600. Its reason said that
+EU261 doesn't apply.
 
 All four right in your run? Then ask again, once or twice, for 1.6 cents each time. Would you let this model name the amount to a traveler
 after four right answers? After forty?
