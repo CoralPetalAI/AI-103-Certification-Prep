@@ -63,7 +63,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. You need both. It also gives you the **Foundry User** role, and that can take up to five
+Setup prints a `name` and a `projectEndpoint`. You need both. It also gives you the **Foundry User** role, and that can take up to ten
 minutes to work. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your
 `<name>`, and your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`.
 
@@ -184,7 +184,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 4 | `DefaultAzureCredential failed`, with `Please run 'az login'` in the list | Sign in with `az login`, then run the script again |
 | 5 | `APIConnectionError: Connection error` | The address is wrong. Copy `projectEndpoint` again from the end of setup. If you've cleaned up since, run setup again |
 | 6 | `NotFoundError` with code 404 from `--client` | Check that the deployment is called `gpt-5.4-mini`, and that the endpoint ends with `/api/projects/nexa-air-lab`. If the deployment is new, wait five minutes |
-| 7 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403, from `--client` | Your role isn't active yet. Wait at least five minutes after setup has given it to you, then run the script again |
+| 7 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403, from `--client` | Your role isn't active yet. Wait up to ten minutes after setup has given it to you, then run the script again |
 | 8 | `None` instead of a code, or 401 twice, from `--errors` | Something else stopped the calls: your sign-in, the address or your role. Run `--client sdk`, and look up its error in rows 4 to 7 |
 | 9 | The deployment fails with `InsufficientQuota`, or with a message about the model's version | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 10 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |

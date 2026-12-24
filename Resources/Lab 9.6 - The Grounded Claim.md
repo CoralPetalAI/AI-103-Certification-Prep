@@ -62,7 +62,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. A new lab needs the mini and the embedding model:
 
 ```bash
@@ -284,7 +284,7 @@ python labs/lab_env.py cleanup
 | # | What you see | What to do |
 |---|---|---|
 | 1 | `No module named`, `can't open file`, a sign-in error, or a `KeyError` with `FOUNDRY_PROJECT_ENDPOINT` | See rows 1 to 4 of section 8 in Lab 4.1 |
-| 2 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 2 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 3 | `400` in `claim_pack_run.json`, with a word on an analyzer or a model | The analyzers of Lab 9.5 or the two mappings are missing. Run the three commands for a new lab in section 1, then `create` |
 | 4 | `HTTPError: 404` from `claims` or `agent` | The claim-pack analyzer isn't there. Run `create` |
 | 5 | `KeyError: 'result'` | The service gave no result after six tries. Is the mini called `gpt-5.4-mini`? Then run the command again: finished files aren't sent twice |

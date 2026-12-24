@@ -71,7 +71,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini:
 
 ```bash
@@ -352,7 +352,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 9 | `422` and `Field required` | The app expects JSON with a field called `question` |
 | 10 | `503` from `/policy`, though you have a search service | `SEARCH_ENDPOINT` must be set in the app's window, before the app starts |
 | 11 | `StorageAccountAlreadyTaken` | Somebody has that name. Add a digit, and use the new name in every command and in `connection.json` |
-| 12 | `AuthorizationPermissionMismatch` | Your storage role isn't active yet. Wait ten minutes, and try again |
+| 12 | `AuthorizationPermissionMismatch` | Your storage role isn't active yet. Wait up to ten minutes, and try again |
 | 13 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 14 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 

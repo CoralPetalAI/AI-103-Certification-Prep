@@ -54,7 +54,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini:
 
 ```bash
@@ -290,7 +290,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, a sign-in error, or `Connection error` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `NotFoundError` with code 404 | The script can't find the deployment. Check that it's called `gpt-5.4-mini`. If it's new, wait five minutes |
-| 3 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 3 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 4 | `KeyError` with the name of your function | The model asked for it, and your code doesn't know it. See place 2 in section 5 |
 | 5 | `BadRequestError` with code 400, and `Invalid schema for function` | The description of your function doesn't fit `strict`. See place 3 in section 5: every property in `required`, and `additionalProperties` set to `False` |
 | 6 | `TypeError` with `is not JSON serializable` | Your function returns something JSON doesn't know, like a date. Turn it into text first, with `str()` |

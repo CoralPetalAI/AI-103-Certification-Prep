@@ -56,7 +56,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini:
 
 ```bash
@@ -356,7 +356,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 7 | `Function get_flight_status failed`, and an empty list of functions in the status agent's line | The operation's name is missing at the top of change 1, or it isn't exactly `get_flight_status` |
 | 8 | `reached max_rounds=2; forcing completion` | That's no error. The round limit stopped the group chat |
 | 9 | A long pause in the middle of a run | The script waits before each call, and again when your mini is at its limit |
-| 10 | An error with code 404, 401 or 403 | Your mini or your role is only minutes old. Wait five minutes, even if the deployment said `Succeeded`, and try again. Still 404? Then check that the deployment is called `gpt-5.4-mini` |
+| 10 | An error with code 404, 401 or 403 | Your mini or your role is only minutes old. Wait up to ten minutes, even if the deployment said `Succeeded`, and try again. Still 404? Then check that the deployment is called `gpt-5.4-mini` |
 | 11 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 12 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 

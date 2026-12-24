@@ -319,7 +319,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 2 | `KeyError` with `SEARCH_ENDPOINT`, `SEARCH_ADMIN_KEY`, `OPENAI_ENDPOINT` or `TARGET_ENDPOINT` | The variable isn't set in this terminal window. See sections 1 and 6 |
 | 3 | `GET /indexes/nexa-ops: 404` | The index isn't on this service. Check `SEARCH_ENDPOINT`. If you've cleaned up since Lab 9.1, see section 1 |
 | 4 | `401` or `403` with `/indexes/` in the line | The admin key is missing, or it belongs to another service. Set both search variables again |
-| 5 | `HTTPError: 401` or `403` with `openai` in the address | Your **Foundry User** role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 5 | `HTTPError: 401` or `403` with `openai` in the address | Your **Foundry User** role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 6 | `HTTPError: 404` with `openai` in the address | The deployment isn't there, or it's new. Check the names `text-embedding-3-small` and `gpt-5.4-mini`, and wait five minutes |
 | 7 | An error that names the semantic ranker | Microsoft's pages don't agree on whether a Free service has it. Ours did, on December 21. If yours refuses, do section 6 first. Then set the two `SEARCH_` variables to your Basic service, and score there |
 | 8 | `IndexError: list index out of range` from `lesson_9_2_evaluate.py` or `my_four_ways.py` | The index is empty, or you gave `my_four_ways.py` no question in quotes |
