@@ -49,7 +49,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name`, which you need below. It also gives you the **Foundry User** role, and that can take up to five
+Setup prints a `name`, which you need below. It also gives you the **Foundry User** role, and that can take up to ten
 minutes to work.
 
 ## 2. Deploy the two models
@@ -141,7 +141,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 2 | `InsufficientQuota` with Global Standard too | A free trial may have no quota for these models. Ask for more with Microsoft's quota request form: [aka.ms/oai/stuquotarequest](https://aka.ms/oai/stuquotarequest) |
 | 3 | A deployment fails, and the message mentions the model's version | Microsoft may have replaced it. The command under this table prints the current version: use that one |
 | 4 | `az cognitiveservices account show failed` | Copy the name again from the end of setup, and check that you're signed in: `az login` |
-| 5 | `HTTP 401` or `HTTP 403` | Your role isn't active yet. Wait at least five minutes after setup has given it to you, then run the script again |
+| 5 | `HTTP 401` or `HTTP 403` | Your role isn't active yet. Wait up to ten minutes after setup has given it to you, then run the script again |
 | 6 | `HTTP 404` | The script can't find the deployment. Check both deployment names. If the deployment is new, wait five minutes |
 | 7 | `HTTP 429` | Your quota was still used up after the script's own waits. Give it a minute, then run the script again for that one model |
 | 8 | `HTTP 500` or `HTTP 503`, or a long error that ends in `URLError`, `RemoteDisconnected` or `TimeoutError` | One call got lost on the way. Run the script again. For one model only, name just that one after `--deployments` |

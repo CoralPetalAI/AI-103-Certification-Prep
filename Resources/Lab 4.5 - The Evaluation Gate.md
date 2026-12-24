@@ -73,7 +73,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini, your judge in this lab:
 
 ```bash
@@ -267,7 +267,7 @@ jobs run, just as when you click **Run workflow**. That's about $0.30 a run, so 
    az role assignment create --assignee <AZURE_CLIENT_ID> --role "Search Index Data Reader" --scope $(az search service show -g rg-ai103-lab -n <name>-search --query id --output tsv)
    ```
 
-   The other one is **Foundry User**, from section 7 of Lab 3.3, step 6. If you've cleaned up since then, give it again. Both can take ten
+   The other one is **Foundry User**, from section 7 of Lab 3.3, step 6. If you've cleaned up since then, give it again. Both can take up to ten
    minutes to work.
 3. **The variable.** Add `SEARCH_ENDPOINT` in the same place as the others, with the value `https://<name>-search.search.windows.net`. It shows
    up in the run logs, and in a public fork others may read them. That's fine for an address: without a role, nobody gets in.
@@ -308,8 +308,8 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, a sign-in error, or `Connection error` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | Nothing happens for a long time after the line with the IDs | That's normal. The judge can only read as many tokens a minute as you gave it. Check that your mini has 50 units. This prints the number: `az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query sku.capacity` |
-| 3 | `evaluation run ended failed` | The rest of the line says why. Check that the deployment is called `gpt-5.4-mini`. If your role is new, wait five minutes, and start again |
-| 4 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 3 | `evaluation run ended failed` | The rest of the line says why. Check that the deployment is called `gpt-5.4-mini`. If your role is new, wait up to ten minutes, and start again |
+| 4 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 5 | `KeyError` with a question and an answer in it, after `--fetch` | The IDs belong to another run. Use the same word, `quality` or `safety`, and the same `--limit` as when you started it |
 | 6 | `gate: fail` | That's a result, not an error |
 | 7 | One answer has no verdict | The judge gave none for it. The gate counts it as not passed |
@@ -317,7 +317,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 9 | `SyntaxError` after section 6 | Check the comma and the last `]` in `criteria()` |
 | 10 | GitHub skips the job `evaluate` | The variable `SEARCH_ENDPOINT` is missing, or one of the first two jobs was skipped or failed |
 | 11 | `Run the policy app on the test set` stops with code 429 | The mini has fewer than 50 units. See step 1 in section 8 |
-| 12 | The same step stops with `Forbidden`, or with code 401 or 403 | A role from step 2 in section 8 isn't active yet. Wait ten minutes, then click **Re-run failed jobs** |
+| 12 | The same step stops with `Forbidden`, or with code 401 or 403 | A role from step 2 in section 8 isn't active yet. Wait up to ten minutes, then click **Re-run failed jobs** |
 | 13 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 14 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 

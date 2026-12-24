@@ -69,7 +69,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini:
 
 ```bash
@@ -315,7 +315,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 7 | `StopIteration` from `collect` | Your project has no version of the agent yet. Run both commands of section 5 |
 | 8 | `FileNotFoundError` with `agent_eval.json`, or `KeyError: 'evaluation'` | A step is missing. The order is `collect`, `evaluate`, `cp`, then `evidence` and `evaluate` |
 | 9 | Fewer than ten under `scored` | The judge hit the limit of your mini, and a verdict came back empty. Run `evaluate` again after a minute |
-| 10 | An error with code 404, 401 or 403 | Your mini or your role is only minutes old. Wait five minutes, even if the deployment said `Succeeded`, and try again. Still 404? Check that the deployment is called `gpt-5.4-mini` |
+| 10 | An error with code 404, 401 or 403 | Your mini or your role is only minutes old. Wait up to ten minutes, even if the deployment said `Succeeded`, and try again. Still 404? Check that the deployment is called `gpt-5.4-mini` |
 | 11 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 12 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 | 13 | `RuntimeError: evaluation run ended failed`, for example with `Timeout` | The service didn't finish the scoring. Your answers are saved: run `evaluate` again. Ours worked the second time |

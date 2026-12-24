@@ -413,7 +413,7 @@ Wait for the last line, `nothing left from the labs`. Your code, your run and yo
 | 3 | `... isn't there yet. An earlier step writes it` | Run the step that writes the file: `build-store`, `build` or `run` |
 | 4 | `FOUNDRY_PROJECT_ENDPOINT isn't set` | A new terminal window doesn't know it. Set it again, as in section 3 |
 | 5 | `Connection refused` on port 8050 | The booking API isn't running. Start it in its own window |
-| 6 | `PermissionDenied` or HTTP 401 | Run `az login` again. If setup is only minutes old, wait ten minutes for your role |
+| 6 | `PermissionDenied` or HTTP 401 | Run `az login` again. If setup is only minutes old, wait up to ten minutes for your role |
 | 7 | HTTP 404 with `DeploymentNotFound` | The mini isn't deployed, or it has another name than `DEPLOYMENT` in the starter. If it's new, wait five minutes, then try again |
 | 8 | HTTP 404 from the agent or its store | You cleaned up since you built them. Run `build-store` and `build` again |
 | 9 | The run stands still for a minute | It's waiting for the limit. That's normal. With fewer than 50 units, set `TOKENS_PER_MINUTE` |

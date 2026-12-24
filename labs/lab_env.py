@@ -104,7 +104,7 @@ def setup(_):
                       "projectEndpoint": f"https://{name}.services.ai.azure.com/api/projects/{PROJECT}",
                       "localAuthDisabled": show["properties"].get("disableLocalAuth"),
                       "state": show["properties"]["provisioningState"]}, indent=2))
-    print("Role assignments can take up to five minutes to reach the service.")
+    print("A new role can take up to ten minutes to work.")
 
 
 def cleanup(_):

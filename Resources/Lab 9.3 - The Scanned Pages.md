@@ -210,7 +210,7 @@ python -c "import json; r = json.load(open('ingest_noocr_run.json', encoding='ut
 ```
 
 You want `success`, and an empty list of errors. The warnings are the scanned pages again: there's no text to split. If there are errors, or 0
-chunks, the role probably isn't active yet. Wait a few minutes, and run `create --no-ocr` and `status` again.
+chunks, the role probably isn't active yet. Wait up to ten minutes, and run `create --no-ocr` and `status` again.
 
 Now the fifty questions, with keywords and with hybrid. This takes a few minutes:
 
@@ -340,7 +340,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 2 | `KeyError` with the name of a variable | It isn't set in this terminal window. See section 1, and section 3 for the Basic service |
 | 3 | `HTTPError: 404` from `lesson_9_3_find_empty.py` | The index `nexa-ops` isn't on this service. `SEARCH_ENDPOINT` must be your Free service in section 2 |
 | 4 | `FileNotFoundError` with `indexer_run.json` | You didn't save it in Lab 9.1. `python notebooks/lesson_9_1_ingest.py status --save indexer_run.json` gets the last run again. It has the warnings only if that run read all the files |
-| 5 | `You do not have the required permissions` when you make the signature | You need the role **Storage Blob Data Contributor** on the storage account, from section 2 of Lab 9.1. It can take ten minutes. The keys of the account are off, so `--auth-mode key` doesn't help |
+| 5 | `You do not have the required permissions` when you make the signature | You need the role **Storage Blob Data Contributor** on the storage account, from section 2 of Lab 9.1. It can take up to ten minutes to work. The keys of the account are off, so `--auth-mode key` doesn't help |
 | 6 | `Credentials provided in the connection string are invalid or have expired` | Make a new signature with section 1, then run `create` again. In section 4, that's `create --no-ocr` |
 | 7 | `401` or `403` with `/datasources/` or `/indexes/` in the line | The admin key belongs to another service. Set both search variables again: in section 2 to your Free service, from section 3 on to the Basic one |
 | 8 | Errors about the skill `embed` in `status`, or `400` from `eval` | The role of the service's identity isn't active yet, or `OPENAI_ENDPOINT` is wrong. Wait up to ten minutes, and run `create` again. In section 4, that's `create --no-ocr` |

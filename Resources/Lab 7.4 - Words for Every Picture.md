@@ -58,7 +58,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini:
 
 ```bash
@@ -274,7 +274,7 @@ python labs/lab_env.py cleanup
 | 1 | `No module named`, `can't open file`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `FileNotFoundError` with `Datasets/media` in the path | The pictures aren't there yet. Run `python generate_data.py --extras-only` |
 | 3 | `NotFoundError` with code 404 | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |
-| 4 | An error with code 401 or 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 4 | An error with code 401 or 403 | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 5 | `RateLimitError` with code 429 | Your mini is at its limit, and nothing was saved. Wait a minute, then run the same command again |
 | 6 | `BadRequestError` in the middle of a run | The service refused a request, and the run wasn't saved. The last line says why. If it names the content filter, run the command once more |
 | 7 | `KeyError: 'names_brand'` | The line of the first change is missing, or you haven't saved the script. See section 5 |

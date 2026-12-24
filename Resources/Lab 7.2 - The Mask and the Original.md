@@ -58,7 +58,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the image model that edits, and the mini that checks:
 
 ```bash
@@ -296,7 +296,8 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 5 | `BadRequestError` that names `input_fidelity` | You added a setting of the GPT-image-1 models. This model refuses it. Take it out: the prompt and the mask say what to keep |
 | 6 | `TypeError: coordinate list must contain` or `TypeError: cannot unpack` from `my_ramp_snow.py` | `KEEP` needs at least three corners, each one a pair in its own parentheses |
 | 7 | You fill in `KEEP`, and the preview stays the same | Write the corners as fractions from 0 to 1, not as pixels, and save the file |
-| 8 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 8 | You fill in `KEEP`, and the preview shows only a thin line without coral | Two corners make a line, not an area. Add at least one more |
+| 9 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

@@ -56,7 +56,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini:
 
 ```bash
@@ -309,7 +309,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 5 | `IndentationError` | The spaces in front of your lines in `person_decides` are wrong. Copy the block from the Markdown file |
 | 6 | `IndexError: list index out of range`, or `KeyError: 'refund_id'` | The tool never ran: you typed `n`, or the agent asked something instead of calling it. Read the chat that the run printed, and run it again. Was it your second `fallback`? Then the API had used up its faults, and the rebooking worked: start the API again with `--faults chaos` first |
 | 7 | An error with code 404 | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes, even if it said `Succeeded` |
-| 8 | An error with code 401 or 403 that stops the script | Your role isn't active yet. Wait at least five minutes after setup has given it to you. A 403 inside the chat is the booking API at work |
+| 8 | An error with code 401 or 403 that stops the script | Your role isn't active yet. Wait up to ten minutes after setup has given it to you. A 403 inside the chat is the booking API at work |
 | 9 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 10 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 

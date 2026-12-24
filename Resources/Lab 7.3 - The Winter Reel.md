@@ -385,7 +385,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 5 | `Unknown encoder 'libx264'` | Your ffmpeg is a small build. Install the one of section 1 |
 | 6 | The preview stays at `Registering` | It can take 30 minutes. If you get an authorization error instead, an owner or a contributor of the subscription has to do it |
 | 7 | The deployment fails | Check that the state is `Registered`, and run `az provider register` again. With `InsufficientQuota`, your subscription has no quota for this model: take the way without one |
-| 8 | `HTTP 401`, `HTTP 403` or `HTTP 404` | No job was made, and you pay nothing. Your role or your deployment is still new: wait five minutes. For 404, check the name `LTX-2.5-Fast` |
+| 8 | `HTTP 401`, `HTTP 403` or `HTTP 404` | No job was made, and you pay nothing. Your role or your deployment is still new: wait up to ten minutes. For 404, check the name `LTX-2.5-Fast` |
 | 9 | `HTTP 429` | One request a minute is your limit. Wait a minute, then run it again |
 | 10 | `HTTP 400` or `HTTP 422` for a picture | The model may not take a picture inside the request. Put it where the model can open it, such as a storage link that expires soon, and run `image` with that link after `--picture`, and with your `--prompt` |
 | 11 | You closed the window, or the script stopped while it waited | Don't send the job again: it goes on, and you pay for it. The command under this table picks it up |

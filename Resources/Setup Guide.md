@@ -221,7 +221,7 @@ This is the output for the resource we built for this program:
 ```
 
 Your endpoint has this form: `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`. Setup prints
-yours as `projectEndpoint`. Give your new role up to five minutes to take effect.
+yours as `projectEndpoint`. Your new role can take up to ten minutes to work.
 
 ## 7. Clean up
 
@@ -248,6 +248,7 @@ Without the purge, Azure would keep the deleted Foundry resource, and its name, 
 | 4 | Cleanup seems to hang | It waits until Azure lists the deleted resource, so that it can purge it. That can take a few minutes. Let it finish |
 | 5 | `still there:` and a list of names | These resources carry the program's tag. Look them up in the Azure portal, and delete the ones you don't need |
 | 6 | Setup fails and the message mentions a deleted resource, or cleanup says `isn't purged yet` | Azure still holds the old resource. Wait a few minutes, then run `python labs/lab_env.py cleanup` until it prints `purged` and the name. Then run setup again. If you purged it yourself in the Azure portal, skip cleanup and run setup |
+| 7 | `715-123420`, "unusual activity" | Azure's automatic fraud protection stopped setup, or a deployment in one of the labs. Nothing is wrong with your command. What you had before is still there. First, wait some hours, or a day: half an hour wasn't enough for us. Then run the same command again. Don't delete and create things again: that can make it look worse. If it stays, open a support request in the Azure portal |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

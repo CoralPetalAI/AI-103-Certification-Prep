@@ -122,7 +122,7 @@ python notebooks/lesson_9_1_ingest.py upload
 ```
 
 It creates the container `m9-search-content`, and ends with `uploaded 96 files to m9-search-content`. If you get
-`AuthorizationPermissionMismatch` instead, your role isn't active yet. Wait a few minutes, and run it again.
+`AuthorizationPermissionMismatch` instead, your role isn't active yet. Wait up to ten minutes, and run it again.
 
 ## 3. Create a Free search service
 
@@ -347,7 +347,7 @@ your three objects in it are gone.
 | 6 | The search service can't be created in East US 2, for example `InsufficientResourcesAvailable` | The region is full, as it was for us on December 21. Use `-l eastus`. The rest stays the same |
 | 7 | `401` or `403` with `/datasources/` or `/indexes/` in the line | The admin key is missing, or it belongs to another service. Set both search variables again |
 | 8 | `Credentials provided in the connection string are invalid or have expired` | Make a new signature with the end of section 3, run `cleanup`, and then `create`. That empties the index, so if you had already done the `push` of section 5, do it again |
-| 9 | `HTTPError: 401` or `403` from `analyze` | Your **Foundry User** role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 9 | `HTTPError: 401` or `403` from `analyze` | Your **Foundry User** role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 10 | `HTTPError: 400` or `404` from `analyze`, or `Failed` in the line of every file | Check that your deployment is called `gpt-5.4-mini`, and run `defaults` again |
 | 11 | `KeyError: 'contents'` from `push`, or fewer than 52 succeeded | A file didn't make it. Run `analyze` once more, for another 20 cents |
 | 12 | `UnboundLocalError` with the variable `s` from `analyze` | The service was busy six times in a row, and nothing was saved. Wait a few minutes, then run `analyze` again |

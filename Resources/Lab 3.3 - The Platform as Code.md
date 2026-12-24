@@ -400,7 +400,7 @@ identity stays. It costs nothing. Decide now:
 | 11 | `cannot initialize in a subdirectory` | You're in a folder inside your fork. Run the command in the folder above your fork (section 7, step 3) |
 | 12 | `incompatible infrastructure provider "bicep"` | You're in the root of your fork, and azd has changed the platform's `azure.yaml`. Run `git restore azure.yaml`, then run the command in the folder above (section 7, step 3). In step 4, `mkdir` will say that `nexa-triage` exists: azd left that folder there, empty. Go on with the next line |
 | 13 | The second job can't find `nexa-triage` | The folder must be in the root of your fork, with `azure.yaml` in it, and pushed |
-| 14 | The second job stops with an error about permission or access | The role from section 7 isn't active yet. Wait at least five minutes, then click **Re-run failed jobs** |
+| 14 | The second job stops with an error about permission or access | The role from section 7 isn't active yet. Wait up to ten minutes, then click **Re-run failed jobs** |
 | 15 | `Author identity unknown` when you commit | Run the two `git config` commands that Git prints, with your own name and email address, then commit again |
 | 16 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
