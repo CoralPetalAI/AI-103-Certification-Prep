@@ -29,6 +29,7 @@ import os
 import re
 import sys
 import time
+import warnings
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -99,7 +100,8 @@ class _Text(HTMLParser):
         self.parts = []
 
     def handle_data(self, data):
-        self.parts.append(data)
+        if self.lasttag != "style":   # the page's design isn't text
+            self.parts.append(data)
 
 
 def page_text(path):
@@ -176,6 +178,7 @@ def judge(project, items):
     """The groundedness evaluator on a list of {"item_id", "query", "response", "context"}. Gives each item's score and reason."""
     from azure.ai.projects.models import TestingCriterionAzureAIEvaluator
     from openai.types.eval_create_params import DataSourceConfigCustom
+    warnings.filterwarnings("ignore", message="The Evals API is deprecated", category=DeprecationWarning)
     fields = ("item_id", "query", "response", "context")
     client = project.get_openai_client()
     ev = client.evals.create(
@@ -206,7 +209,7 @@ def judge(project, items):
 def corpus():
     """Every policy page with its edition line, and whether your agent may answer from it."""
     for path in sorted(POLICY_PAGES.glob("*.html")):
-        print(f"{path.stem:<34} {page_text(path)[:110]}")
+        print(f"{path.stem:<34} {page_text(path)[:270]}")
     # TODO: take the edition out of each page's text ("Edition: ... ·"), and find any page that a newer one replaces
     # TODO: print each page with "in" or "OUT", and compare the pages that are in with the files in store.json
     todo("1, corpus")
@@ -225,7 +228,7 @@ def compare(openai):
 def seats():
     """The storm's travelers on canceled flights: how long until their first alternative left?"""
     # TODO: from flights and reprotections: the first offer of each booking (pnr) whose original flight was canceled on the days in
-    #       STORM. wait_hours is the time until the alternative left. An empty wait_hours means that there was no offer
+    #       STORM. wait_hours counts from the canceled flight's departure, so it can be below zero. Only an empty one means: no offer
     # TODO: count them: within 24 hours, 24 to 48 hours, later, no offer. What share had nothing within two days?
     todo("2, seats")
 

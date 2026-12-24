@@ -30,7 +30,8 @@ there. Lesson P2.2 explains the approach. There are no results in here, because 
 
 > [!NOTE]
 > We ran our own solution on December 20 and 21, 2026, on a Mac: the agent, all 80 conversations and the judge. We tested the starter
-> on December 23, 2026, with a stand-in that plays a saved run, not with a live model. So your screen may differ from the words here.
+> on December 24, 2026, with a stand-in that plays a saved run, not with a live model. We haven't tried this project on a Windows or
+> Linux computer. So your screen may differ from the words here.
 > If a step stops, look in section 13 first, then ask the Petal Agent or your instructor.
 
 ## 1. The request
@@ -104,14 +105,14 @@ source .venv/bin/activate
 ```
 
 Set up your lab in Azure. If your lab and its mini are still there from Lab 6.4, go to the endpoint variable. Setup can take 15 minutes
-or more when Azure is slow:
+or more when Azure is slow, and it prints nothing until it's done:
 
 ```bash
 az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini with 50 units, so 50,000 tokens a minute:
 
 ```bash
@@ -120,8 +121,8 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 
 Do you have less? Then set `TOKENS_PER_MINUTE` at the top of the starter to 1,000 for each unit. The run paces itself to that number.
 
-Set the endpoint variable in this terminal window. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query
-"[].name" --output tsv` prints your `<name>`, and your endpoint is
+Set the endpoint variable in this terminal window. If you skipped setup,
+`az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your `<name>`, and your endpoint is
 `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
 
 **Windows**
@@ -163,14 +164,16 @@ It prints the start of every policy page. Then it stops, because the rest is you
 1. Read each page's edition line, and find any page that a newer one replaces.
 2. Let the script mark each page as in or out.
 3. Don't just drop a page. Check what it would have told travelers. Write `compare()`: it takes the replaced page's answers one by one,
-   puts the closest sections of the current policy next to each, and asks the model whether they contradict.
+   puts the closest sections of the current policy next to each, and asks the model whether they contradict. To find those sections,
+   counting the words they share with the answer is enough. You need no embeddings here.
 4. Keep a contradiction only if your code finds both quotes in the documents, word for word. A model can make up a quote.
 
 ```bash
 python projects/p2/disruption_agent.py compare
 ```
 
-Your evidence goes to `projects/p2/page_check.json`. Then build the store, with your script of Lab 5.2:
+Your evidence goes to `projects/p2/page_check.json`. Then build the store, with your script of Lab 5.2. It can take more than a minute,
+and it prints nothing until it's done:
 
 ```bash
 python notebooks/lesson_5_2_policy_agent.py build-store --save projects/p2/store.json
@@ -184,8 +187,9 @@ Measure it before you write the rule. Take the storm's travelers on canceled fli
 until the first alternative left? And how many had a seat within two days?
 
 Two tables answer that. `flights` has each flight's `status` and `flight_date`. `reprotections` has the rebooking offers: `pnr` is the
-booking, `original_flight_id` the canceled flight, `offered_at` the time of the offer, and `wait_hours` how long it was until that
-alternative left. An empty `wait_hours` means that there was no offer. Write `seats()`, and count each booking once, by its first offer:
+booking, `original_flight_id` the canceled flight, `offered_at` the time of the offer, and `wait_hours` the hours from the canceled
+flight's departure to the alternative's. It's below zero when the alternative left earlier. Only an empty `wait_hours` means that there
+was no offer. Exactly 48 hours still counts as within two days. Write `seats()`, and count each booking once, by its first offer:
 
 ```bash
 python projects/p2/disruption_agent.py seats
@@ -281,8 +285,10 @@ file already. Then try two:
 python projects/p2/disruption_agent.py run --limit 2
 ```
 
-Open `projects/p2/eval_run.json` and read both, message by message. Are the replies there, and the calls with their results, the actions,
-the searches and the seconds? If something is missing, repair your script, delete `eval_run.json` and try the two again.
+Open `projects/p2/eval_run.json` and read both, message by message. These two ask about a policy, so look for the replies, the searches,
+the citations and the seconds. Then run the same command once more. It adds a rebooking case and a voucher case: now look for the calls
+with their results, and for every action that the agent asked for. If your script leaves something out, repair it, delete
+`eval_run.json` and start again.
 
 ### 8.3 All of them
 
@@ -290,13 +296,14 @@ the searches and the seconds? If something is missing, repair your script, delet
 python projects/p2/disruption_agent.py run
 ```
 
-It skips the two you have. Our run took about 26 minutes, and most of that was waiting for the limit. If it stops, run the same command
+It skips the ones you have. Our run took about 26 minutes, and most of that was waiting for the limit. If it stops, run the same command
 again: it picks up where it left off.
 
 > [!WARNING]
 > One saved run belongs to one version of your agent. If you change the instructions later and build again, give that version a run file
 > of its own, for example `--save projects/p2/eval_run_v2.json`, and start the API new. In the old file, every conversation is done
-> already, so nothing would run.
+> already, so nothing would run. Give `evidence`, `evaluate` and `report` the same `--save`, and `report` its own `--report` file, too.
+> Without it, `report` writes over your first `report.txt`.
 
 **Check yourself:** are there 80 conversations in the file, and does every reply have its seconds, without the waits?
 
@@ -405,8 +412,8 @@ Wait for the last line, `nothing left from the labs`. Your code, your saved run 
 | 3 | `... isn't there yet. An earlier step writes it` | Run the step that writes the file: `build-store`, `build` or `run` |
 | 4 | `FOUNDRY_PROJECT_ENDPOINT isn't set` | A new terminal window doesn't know it. Set it again, as in section 3 |
 | 5 | `Connection refused` on port 8050 | The booking API isn't running. Start it in its own window |
-| 6 | `PermissionDenied` or HTTP 401 | Run `az login` again. If setup is only minutes old, wait five minutes for your role |
-| 7 | HTTP 404 with `DeploymentNotFound` | The mini isn't deployed, or it has another name than `DEPLOYMENT` in the starter |
+| 6 | `PermissionDenied` or HTTP 401 | Run `az login` again. If setup is only minutes old, wait ten minutes for your role |
+| 7 | HTTP 404 with `DeploymentNotFound` | The mini isn't deployed, or it has another name than `DEPLOYMENT` in the starter. If it's only minutes old, wait five minutes, then run the command again |
 | 8 | HTTP 404 from the agent or its store | You cleaned up since you built them. Run `build-store` and `build` again |
 | 9 | The run stands still for a minute | It's waiting for the limit. That's normal. With fewer than 50 units, set `TOKENS_PER_MINUTE` |
 | 10 | HTTP 400 that names a schema or `approval_id` | The field is gone from `properties`, but still in `required`. Take it out of both |
