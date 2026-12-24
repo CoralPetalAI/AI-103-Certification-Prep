@@ -25,6 +25,10 @@ notebooks/out/
 infra/main.json
 projects/*/infra/main.json
 
+# The two recordings that Lab 8.5 makes
+notebooks/agent_reply.wav
+notebooks/voice_live_reply.wav
+
 # Python
 .venv/
 venv/
