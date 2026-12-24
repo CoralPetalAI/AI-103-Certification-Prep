@@ -122,7 +122,8 @@ nexa_air_api/, nexa_air_mcp.py  Nexa Air's mock booking API and its MCP server, 
 deploy/, .dockerignore        the same API and MCP server on your Azure Container Apps, in a resource group of their own (Lesson 5.3),
                              and the connection files of Labs 5.3 and 9.4
 azure.yaml, infra/            Nexa Air's Foundry platform as code: the Azure Developer CLI project and its Bicep template (Lesson 3.3)
-projects/                     the starters of the lab projects, one folder each: p1 is Project 1, the platform blueprint
+projects/                     the starters of the lab projects, one folder each: p1 is Project 1, the platform blueprint,
+                             p3 is Project 3, the baggage claim intake assistant
 Nexa-Air-Data-Scripts/        the compiled data engine, the DuckDB helper, the reference fingerprints and the media file list
 .github/workflows/            checks the data on Windows, macOS and Linux; foundry-cicd.yml deploys the platform from your fork (Lesson 3.3)
 .gitignore                    keeps generated data out of GitHub
