@@ -317,7 +317,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 9 | `SyntaxError` after section 6 | Check the comma and the last `]` in `criteria()` |
 | 10 | GitHub skips the job `evaluate` | The variable `SEARCH_ENDPOINT` is missing, or one of the first two jobs was skipped or failed |
 | 11 | `Run the policy app on the test set` stops with code 429 | The mini has fewer than 50 units. See step 1 in section 8 |
-| 12 | The same step stops with `Forbidden`, or with code 401 or 403 | A role from step 2 in section 8 isn't active yet. Wait up to ten minutes, then click **Re-run failed jobs** |
+| 12 | The same step stops with `Forbidden`, or with code 401 or 403 | A role from section 8 isn't active yet. Wait up to ten minutes, then click **Re-run failed jobs** |
 | 13 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 14 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
