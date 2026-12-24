@@ -350,7 +350,7 @@ uses the same pipeline.
 |---|---|---|
 | 1 | `Step ... isn't written yet` | That's the starter. Write the parts marked `TODO` for that step |
 | 2 | `HTTP 404` from the probe | `DEPLOYMENT` isn't the name of a deployment in your lab. If you've just made it, wait five minutes |
-| 3 | `HTTP 401` or `HTTP 403` from the probe | Run `az login` again. If setup is only minutes old, your role isn't active yet: wait five minutes |
+| 3 | `HTTP 401` or `HTTP 403` from the probe | Run `az login` again. If setup is only minutes old, your role isn't active yet: wait up to ten minutes |
 | 4 | `BCP` and a number from `az bicep build` | The message names the line. Red marks in VS Code show it too, if you have the Bicep extension |
 | 5 | `InsufficientQuota` | The message names the model. Is your cap set? `azd env get-values` shows it. For the image model, see section 8.2 |
 | 6 | `RequestConflict` | Two operations at once. Check `@batchSize(1)` and `dependsOn` in your Bicep file, wait a minute, and provision again |

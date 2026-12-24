@@ -283,7 +283,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 3 | `FileNotFoundError` with `Datasets/media/calls`, with `ffmpeg`, or `The system cannot find the file specified` | See rows 3 and 5 of section 8 in Lab 8.5 |
 | 4 | `retry` and a number after a call | The session dropped, and the script tries that call again, up to three times. You have nothing to do |
 | 5 | `Voice Live failed three times` | The run stops there, and nothing is saved. Read the reason in the `retry` lines above it. Code 401 or 403: see row 7 of section 8 in Lab 8.5. Otherwise, wait ten minutes and run it again: you pay for the calls again |
-| 6 | `RuntimeError` from `translate`, with `Authentication` or a code | Your role isn't active yet, or `<name>` in the endpoint is wrong. Wait ten minutes after setup, then run the command again |
+| 6 | `RuntimeError` from `translate`, with `Authentication` or a code | Your role isn't active yet, or `<name>` in the endpoint is wrong. Wait up to ten minutes after setup, then run the command again |
 | 7 | An error that names `Microsoft.CognitiveServices.Speech.core`, with `import azure.cognitiveservices.speech` above it | The Speech SDK can't start. Section 1 has Microsoft's pages for Windows and Linux |
 | 8 | `ValueError` or `FileNotFoundError` with `run_transcripts.json` | Run section 2 first, to its end |
 | 9 | The deployment fails with `InsufficientQuota`, or with a message about the model's version | See rows 1 to 3 of section 7 in Lab 2.2 |

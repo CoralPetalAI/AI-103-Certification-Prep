@@ -60,8 +60,8 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take ten minutes to work. The
-role covers Translator too, and Translator runs on the same resource. Only the mini needs a deployment:
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to work.
+The role covers Translator too, and Translator runs on the same resource. Only the mini needs a deployment:
 
 ```bash
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50

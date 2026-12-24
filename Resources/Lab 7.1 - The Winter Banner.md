@@ -58,7 +58,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work.
 
 You need two deployments: an image model that draws, and the mini that checks. The image model first:
@@ -300,7 +300,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 3 | The image model's deployment fails with `InsufficientQuota` | The command under this table shows your quota for it. With 1 left, use `--sku-capacity 1`, and in the script `time.sleep(61)` for `time.sleep(31)`. With none, ask for more: [aka.ms/oai/stuquotarequest](https://aka.ms/oai/stuquotarequest) |
 | 4 | A deployment fails, and the message mentions the model or its version | Microsoft may have replaced it. This model retires on November 4, 2027. Deploy the image model that your Foundry portal offers, and change `IMAGE_DEPLOYMENT` in the script. The prices in `PRICE` are then no longer right |
 | 5 | `NotFoundError` with code 404 | Check that your deployments are called `gpt-image-2.6-flare` and `gpt-5.4-mini`. If one is new, wait five minutes |
-| 6 | An error with code 401 or 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 6 | An error with code 401 or 403 | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 7 | `RateLimitError` with code 429 | Two pictures a minute is your limit, and refused calls count too. Wait a full minute, then run the command again |
 | 8 | `BadRequestError` that names the content filter | The prompt or a photo was flagged, and you got no picture. Change the prompt, or run it once more |
 | 9 | `BadRequestError` that names a parameter | The model doesn't take that setting. The last line says which one |

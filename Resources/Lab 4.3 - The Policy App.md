@@ -264,9 +264,9 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 2 | `IndexError: list index out of range` from `chunks` | The policy pages aren't there. Run `python generate_data.py` in the root of your fork |
 | 3 | `KeyError: 'SEARCH_ENDPOINT'` or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | Set both variables again in this terminal window. See section 3 |
 | 4 | The search service can't be created in East US 2, for example `InsufficientResourcesAvailable` | The region is full, as it was for us on December 21. Use `-l eastus`. The rest stays the same |
-| 5 | `Forbidden` from `build`, `ask` or `test-set` | A search role isn't active yet, or one is missing. Wait ten minutes, then try again. This command lists your roles, with the long ID from section 8: `az role assignment list --scope "<the long ID>" --output table` |
+| 5 | `Forbidden` from `build`, `ask` or `test-set` | A search role isn't active yet, or one is missing. Wait up to ten minutes, then try again. This command lists your roles, with the long ID from section 8: `az role assignment list --scope "<the long ID>" --output table` |
 | 6 | `NotFoundError` with code 404 | Is a deployment new? Wait five minutes, then try again. If not, check the names: `gpt-5.4-mini` and `text-embedding-3-small` |
-| 7 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your **Foundry User** role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 7 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your **Foundry User** role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 8 | `RateLimitError` with code 429 in the test set | Nothing is saved. Run the deploy command of section 2 again (50 units), wait a minute, and start again |
 | 9 | A deployment fails with `InsufficientQuota` | See rows 1 and 2 of section 7 in Lab 2.2. For the embedding model, 20 units are enough |
 | 10 | `ServiceRequestError` with `Failed to resolve`, or `APIConnectionError` | An address is wrong, or the connection broke. Check both variables of section 3 |

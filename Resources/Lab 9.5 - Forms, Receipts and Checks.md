@@ -61,7 +61,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini, because both analyzers run on it:
 
 ```bash
@@ -363,7 +363,7 @@ Git leaves it out of your commits.
 |---|---|---|
 | 1 | `No module named`, `can't open file`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 4 of section 8 in Lab 4.1 |
 | 2 | `FileNotFoundError` with `Datasets` in the path, `StopIteration`, or `Datasets/documents/claims isn't here` | You aren't in the root of your fork, or the claim packs aren't there yet. Run `python generate_data.py` in the root |
-| 3 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 3 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 4 | `HTTPError: 400` from `create` | The resource doesn't know both models yet. Run both `defaults` commands of section 3, then `create` |
 | 5 | `HTTPError: 404` from `forms`, `receipts` or `layers` | The analyzer isn't in this resource. Run `create`. In a new lab, run both `defaults` commands first |
 | 6 | A run seems to hang, or takes much longer than here | It prints nothing until it's done, and it waits when the service is busy. In a second window, with your environment on, the `fill` command of section 1 says how many files are left to send. If our results weren't in place yet, the run now uses them |

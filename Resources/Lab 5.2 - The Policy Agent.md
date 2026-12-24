@@ -54,7 +54,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini:
 
 ```bash
@@ -234,7 +234,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 4 | `FileNotFoundError` with `store.json` | Build the store first, as in section 2 |
 | 5 | `NotFoundError` with code 404 that names a vector store | The store in `store.json` is deleted. Build it again, as in section 2 |
 | 6 | `NotFoundError` with code 404 that names a deployment | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |
-| 7 | An error with code 401 or 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 7 | An error with code 401 or 403 | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 8 | A long pause in the middle of a run | Your mini is at its limit. The script tries again by itself |
 | 9 | You built the store twice | `store.json` only knows the second one. Cleanup deletes both, with the whole lab |
 | 10 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |

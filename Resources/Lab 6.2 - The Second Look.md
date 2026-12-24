@@ -56,7 +56,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini:
 
 ```bash
@@ -241,7 +241,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `FileNotFoundError` that names `reflect_run.json` or `reflect_run_2.json` | That file isn't saved yet, or you aren't in the root of your fork. Section 2 saves the first one, section 4 the second |
 | 3 | `NotFoundError` with code 404 | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |
-| 4 | An error with code 401 or 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 4 | An error with code 401 or 403 | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 5 | `JSONDecodeError` or `BadRequestError` in the middle of a run | One answer came back cut off, or the service refused a question. Nothing was saved. Run the command once more |
 | 6 | A run seems to hang | Your mini is at its limit. The script waits and tries again by itself |
 | 7 | `StopIteration` from `summary` | The question's ID isn't one of the eleven. The IDs are in the lines that `run` prints |
