@@ -32,7 +32,7 @@ def show(title, identity):
     if identity is None:
         print(f"  {title:<10} none: this agent has no identity of its own")
         return
-    print(f"  {title:<10} {identity.status or 'no status'}")
+    print(f"  {title:<10} {getattr(identity.status, 'value', identity.status) or 'no status'}")
     print(f"    principal_id {identity.principal_id}\n    client_id    {identity.client_id}")
 
 

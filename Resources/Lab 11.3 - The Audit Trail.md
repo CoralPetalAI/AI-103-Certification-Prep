@@ -326,8 +326,8 @@ My answer: ________________________________________________________________
 
 ## 7. Clean up
 
-Lab 11.4 needs no Azure for most of its steps, so clean up now. Cleanup deletes the whole group `rg-ai103-lab` without asking, with the workspace, your
-traces, the storage account and its roles. Your files stay on your computer:
+Are you doing Lab 11.4 today? Its last section uses the lab and the mini, so keep them, and clean up there. Otherwise clean up now. Cleanup deletes the
+whole group `rg-ai103-lab` without asking, with the workspace, your traces, the storage account and its roles. Your files stay on your computer:
 
 ```bash
 python labs/lab_env.py cleanup

@@ -25,7 +25,7 @@ roster with the disruption agent's token, another agent's, and none; three attem
 the fix, the disruption agent's new token on the crew roster. Local mode also asks for a token as a disabled identity.
 The mock's rules are ours, not Microsoft Entra's: it calls an agent's own grants "scopes" (in Microsoft Entra, an agent
 acting on its own gets app roles), and it re-checks the identity on every call, so its switch also stops a token already
-issued (Microsoft Entra's can work until it expires).
+issued.
 """
 import argparse
 import importlib.util
@@ -72,7 +72,7 @@ def _load(path):
 
 
 def lesson_script(name):
-    """This lesson's other script, next to this one: lesson_11_4_<name>.py in your fork, <name>.py in the backend."""
+    """This lesson's other script, next to this one: lesson_11_4_<name>.py."""
     here = Path(__file__)
     return _load(next(p for p in (here.with_name(f"lesson_11_4_{name}.py"), here.with_name(f"{name}.py")) if p.exists()))
 
@@ -116,7 +116,7 @@ def local():
 def _http(method, url, data=None, headers=None):
     req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
     try:
-        with urllib.request.urlopen(req, timeout=10) as r:
+        with urllib.request.urlopen(req, timeout=90) as r:  # the API reads its data at its first call
             return r.status, json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read() or b"{}")

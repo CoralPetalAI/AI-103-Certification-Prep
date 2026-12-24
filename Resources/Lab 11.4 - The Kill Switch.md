@@ -131,7 +131,7 @@ It prints nothing, and that's right. Leave the window open. Back in your first w
 python notebooks/lesson_11_4_scoped_calls.py modes --host notebooks/my_gated_host.py
 ```
 
-The first part shows three calls: what the check says, and what the API says when a call goes around the host. The second part calls the four tools in your
+The first call can take half a minute, because the API reads its data then. The first part shows three calls: what the check says, and what the API says when a call goes around the host. The second part calls the four tools in your
 copy, without a model:
 
 | # | What to look up | Yours |
@@ -141,7 +141,12 @@ copy, without a model:
 | 3 | "Never": what the host says, and what the API says | ________________ |
 | 4 | Which of your host's tools ran, and which did your check refuse? | ________________ |
 
-Run the last command again with `lesson_5_5_approvals_flow.py`, the host without your check. Who refuses the two actions now?
+Your check refuses a harmless look-up, too: `get_refund_quote`. That's no mistake of yours. Look for it in `TOOLS`, in the gate's script. Why is it
+refused, and what would you find out before you add it?
+
+My answer: ________________________________________________________________
+
+Run the last command again with `lesson_5_5_approvals_flow.py`, the host without your check. Who refuses the rebooking and the refund now?
 
 My answer: ________________________________________________________________
 
@@ -185,8 +190,8 @@ What's the difference between the answers 401 and 403?
 
 My answer: ________________________________________________________________
 
-Flight operations keep a log of their own, `nexa_air_api_ops.jsonl` in the root of your fork. Open it. Who tried, and what's missing in the line that your
-test in section 3 left there?
+Flight operations keep a log of their own, `nexa_air_api_ops.jsonl` in the root of your fork. Open it. Who tried, and what's missing in the lines that
+your tests in section 3 left there?
 
 My answer: ________________________________________________________________
 
