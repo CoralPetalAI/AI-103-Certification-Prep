@@ -115,7 +115,8 @@ AI-103 - Developing AI Apps and Agents on Azure - Course Structure.pdf
 generate_data.py              builds the Nexa Air data into Datasets/ and adds the media pack
 validate_data.py              checks your data matches everyone else's
 requirements.txt              pinned packages
-Resources/                    the setup guide, the study plan template, the lab guides and the project briefs (Markdown and PDF)
+Resources/                    the setup guide, the study plan template, the lab guides, the project briefs, and the pages for
+                             the exam (Module 12): pacing card, score tracker, lesson list, study plan, checklist (Markdown and PDF)
 labs/lab_env.py               checks your tools, creates your budget and lab, and cleans up (Lesson 1.4)
 notebooks/                    the lesson scripts, starting with the first look at the data (Lesson 1.5)
 nexa_air_api/, nexa_air_mcp.py  Nexa Air's mock booking API and its MCP server, the tools of Module 5's agents (Lessons 5.1 and 5.3)
@@ -123,7 +124,7 @@ deploy/, .dockerignore        the same API and MCP server on your Azure Containe
                              and the connection files of Labs 5.3 and 9.4
 azure.yaml, infra/            Nexa Air's Foundry platform as code: the Azure Developer CLI project and its Bicep template (Lesson 3.3)
 projects/                     the starters of the lab projects, one folder each: p1 is Project 1, the platform blueprint,
-                             p3 is Project 3, the baggage claim intake assistant
+                              p2 is Project 2, the flight disruption agent, and p3 is Project 3, the baggage claim intake assistant
 Nexa-Air-Data-Scripts/        the compiled data engine, the DuckDB helper, the reference fingerprints and the media file list
 .github/workflows/            checks the data on Windows, macOS and Linux; foundry-cicd.yml deploys the platform from your fork (Lesson 3.3)
 .gitignore                    keeps generated data out of GitHub
