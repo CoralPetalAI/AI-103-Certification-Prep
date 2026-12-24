@@ -258,8 +258,8 @@ Open the file and find the job `evaluate`. What does `needs: agent` do? Which st
 also runs when something in `infra` or `nexa-triage` changes, or `azure.yaml`, or the workflow file itself, and each time all three
 jobs run, just as when you click **Run workflow**. That's about $0.30 a run, so start it on purpose.
 
-1. **The mini's units.** The first job sets your mini to the number in the template. The sixty questions need 50 units, so change the
-   mini's `capacity` to `50` in `infra/main.bicep`, and save the file.
+1. **The mini's units.** When the template has changed, or your lab is new, the first job sets your mini to the number in the template. The
+   sixty questions need 50 units, so change the mini's `capacity` to `50` in `infra/main.bicep`, and save the file.
 2. **Two roles for the pipeline's identity.** Its `AZURE_CLIENT_ID` is in your fork's variables. If you deleted it
    there, add it again: section 5.3 of Lab 3.3 has a command that prints it. This role lets the identity search your index:
 
@@ -316,7 +316,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 8 | `FileNotFoundError` from the gate | It needs a file you saved: section 3 of this lab, or section 6 of Lab 4.3 |
 | 9 | `SyntaxError` after section 6 | Check the comma and the last `]` in `criteria()` |
 | 10 | GitHub skips the job `evaluate` | The variable `SEARCH_ENDPOINT` is missing, or one of the first two jobs was skipped or failed |
-| 11 | `Run the policy app on the test set` stops with code 429 | The mini is back at the template's units. See step 1 in section 8 |
+| 11 | `Run the policy app on the test set` stops with code 429 | The mini has fewer than 50 units. See step 1 in section 8 |
 | 12 | The same step stops with `Forbidden`, or with code 401 or 403 | A role from step 2 in section 8 isn't active yet. Wait ten minutes, then click **Re-run failed jobs** |
 | 13 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 14 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
