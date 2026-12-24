@@ -26,8 +26,8 @@ decide which setting is best. The whole lab costs about ten cents of tokens.
 
 > [!NOTE]
 > We ran every setting of this lab on December 19, 2026, on a Mac, in a project of our own, and two of the twenty messages again on
-> December 20. The numbers under "ours" come from those runs. We haven't run section 3's repaired examples on a real model, so we can't tell
-> you what they change. We tried the commands on a Mac only, not on Windows or Linux.
+> December 20. The numbers under "ours" come from those runs. On December 24, we ran sections 2 to 6 again with these commands. What section 3's
+> changes did then is at the end of that section. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -98,7 +98,7 @@ python notebooks/lesson_6_1_tune_replies.py run --prompt rules --save run_rules.
 python notebooks/lesson_6_1_tune_replies.py run --prompt fewshot --save run_fewshot.json
 ```
 
-Each run sends twenty messages and prints one line at the end. Ours took about two minutes each. This puts all your saved runs in one table,
+Each run sends twenty messages and prints one line at the end. On a deployment with 50 units, ours took less than a minute each. This puts all your saved runs in one table,
 and you'll use it after every section:
 
 ```bash
@@ -124,7 +124,7 @@ My answer: ________________________________________________________________
 
 ## 3. Fix the examples' language slip
 
-In our run, one English traveler got a reply in Spanish. This prints every reply that failed a check or was cut off, with the traveler's
+In our run, one English traveler got a reply in Spanish. In a second run, five days later, three did. This prints every reply that failed a check or was cut off, with the traveler's
 language and the checks it failed:
 
 ```bash
@@ -169,6 +169,19 @@ The language checks are in the line that each run prints, under `by_check`. And 
 see before you trust the change?
 
 My answer: ________________________________________________________________
+
+Now compare with ours, but only after your own runs. On December 24, we tried each of the three changes three times, always from the first
+examples:
+
+| # | Change | Language checks passed, of 20 | Tokens in |
+|---|---|---|---|
+| 1 | None | 17, in one run | 6,767 |
+| 2 | The sentence above | 19, 17 and 18 | 7,207 |
+| 3 | The English example last | 18, 17 and 18 | 6,767 |
+| 4 | An example in French and one in German | 20, 20 and 20 | 10,667 |
+
+After its first run, the sentence looked like a repair. Its next two runs were no better than the first examples alone: these passed 17 here,
+and 18 on December 19. Only the examples in all four languages held, and they cost about 60% more input tokens. The rules without any examples got every language right too, for 2,947 tokens.
 
 ## 4. Probe temperature
 
