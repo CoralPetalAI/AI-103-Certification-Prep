@@ -68,7 +68,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini:
 
 ```bash
@@ -492,14 +492,14 @@ or `crnexaair`, that's section 7: do 7.6 now.
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, a sign-in error, or `Connection error` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `ConnectionError` with `port=8050` in it, or `JSONDecodeError` from `mcp-local` | The booking API isn't running. Start it, as in section 2 |
-| 3 | An error with code 401 or 403, or `HTTPError` with one of them | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 3 | An error with code 401 or 403, or `HTTPError` with one of them | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 4 | `NotFoundError` with code 404 | Does it name a vector store? The one in `store.json` is deleted: build it again, as in section 6. If not, your mini may be only minutes old, even if it said `Succeeded`: wait five minutes, and try again |
 | 5 | `azd up` says that a namespace isn't registered | Register it with `az provider register -n <namespace> --wait`, for example `Microsoft.App`. Then run `azd up` again |
 | 6 | `azd up` stops at the build | Does it speak of Container Registry tasks? Then it's probably your free credits: go to 7.6. Does it miss a file in `Datasets`? Run `python generate_data.py` first |
 | 7 | The agent of 7.4 says that it can't look the flight up | Ask for `/health` again, then run the command again: the app may have been asleep. If it still fails, compare the address (7.5) and the key in both files (7.3) |
 | 8 | `ResourceNotFoundError` from one of the agents in 7.4 or section 8 | The name after `--connection` isn't in your project. List the connections, as in 7.3 |
 | 9 | The app is in `rg-ai103-lab` after all | Don't run `azd down`. Clean up with section 9: it deletes the whole lab, the app too |
-| 10 | `search-agent` stops with "A user error occurred while executing a tool call", or finds nothing | Foundry probably can't get into your search service. The roles of step 1 may need ten minutes. Did you run both? Then check the address in `search_connection.json` |
+| 10 | `search-agent` stops with "A user error occurred while executing a tool call", or finds nothing | Foundry probably can't get into your search service. The roles of step 1 can take up to ten minutes to work. Did you run both? Then check the address in `search_connection.json` |
 | 11 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 12 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 | 13 | `All connection attempts failed`, or `MCPError`, from `mcp-local` | The MCP server wasn't ready in time. Try again. Still the same? Then stop the program that uses port 8051 |

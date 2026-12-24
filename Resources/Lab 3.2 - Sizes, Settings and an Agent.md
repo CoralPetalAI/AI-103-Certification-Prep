@@ -85,7 +85,7 @@ python labs/lab_env.py setup
 Setup prints a `name` and a `projectEndpoint`. You need both below. If you skipped setup,
 `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints the name, and your endpoint is
 `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`. Setup also gives you the **Foundry User** role, and that can take up
-to five minutes to work.
+to ten minutes to work.
 
 Then deploy the mini, with the ten units from the lesson. The deployment costs nothing while it's idle:
 
@@ -184,7 +184,7 @@ the same sitting, clean up once, at the end of Lab 3.3.
 | 5 | The deployment fails with `InsufficientQuota`, or with a message about the model's version | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 6 | `ResourceNotFound`, or `(NotFound)` | Copy the name again from the end of setup. If you've cleaned up since, or skipped the mini, do section 3 |
 | 7 | The agent script ends in `Failed to resolve` | The endpoint is misspelled. Copy `projectEndpoint` again from the end of setup |
-| 8 | The agent script stops with an error that mentions permission, access or the deployment | Check that section 3 ended with `Succeeded`. Then wait five minutes, because a new role or deployment needs time, and run it again |
+| 8 | The agent script stops with an error that mentions permission, access or the deployment | Check that section 3 ended with `Succeeded`. Then wait up to ten minutes, because a new role or deployment needs time, and run it again |
 | 9 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.

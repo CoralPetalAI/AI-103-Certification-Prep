@@ -129,7 +129,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to work.
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to work.
 Then deploy the mini. Step 4 needs it, and 10 units are enough:
 
 ```bash
@@ -435,7 +435,7 @@ Wait for the last line, `nothing left from the labs`. Your code, your saved resu
 | 3 | `... isn't in your fork yet` | A script of an earlier lab is missing. Sync your fork, as in section 3 |
 | 4 | `... isn't there yet. Run this step with --azure` | Nothing is saved for this step so far. Run it with `--azure --limit 2` first |
 | 5 | `FOUNDRY_PROJECT_ENDPOINT isn't set` | A new terminal window doesn't know it. Set it again, as in section 3 |
-| 6 | `Azure answered 401` or `403`, or in step 4 an error with code 401 or 403 | Run `az login` again. If setup is only minutes old, wait five minutes for your role |
+| 6 | `Azure answered 401` or `403`, or in step 4 an error with code 401 or 403 | Run `az login` again. If setup is only minutes old, wait up to ten minutes for your role |
 | 7 | `NotFoundError` with code 404, in step 4 | If your mini is new, wait five minutes and try again. If it isn't, check that it's there, and that it's called `gpt-5.4-mini`, like `DEPLOYMENT` in the starter |
 | 8 | `BadRequestError` with code 400, and `schema` in the text | In a strict schema, every field is in `required`, and `additionalProperties` is `False` (Lab 4.2) |
 | 9 | You changed `screen()`, `personal()` or the call's schema or instructions, and some answers stay the same | The starter asks Azure only for what isn't saved yet, so the ones from `--limit 2` stay old. Delete that step's file in `projects/p3/saved`, then run it with `--azure` again. That costs the same once more |

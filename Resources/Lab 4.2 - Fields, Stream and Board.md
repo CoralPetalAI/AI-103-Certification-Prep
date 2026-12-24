@@ -58,7 +58,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini:
 
 ```bash
@@ -220,7 +220,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 |---|---|---|
 | 1 | `No module named`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, or a sign-in error | See rows 1 to 4 of section 8 in Lab 4.1 |
 | 2 | `NotFoundError` with code 404 | The script can't find the deployment. Check that it's called `gpt-5.4-mini` or `gpt-5.4-nano`. If it's new, wait five minutes |
-| 3 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 3 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 4 | `RateLimitError` with code 429 | Your quota for this minute is used up. Wait a minute, then run the same command again. It starts from the first message. If the error comes back, your mini may have only 10 units: the deploy command of section 1 sets it to 50 |
 | 5 | A deployment fails with `InsufficientQuota`, or with a message about the model's version | See rows 1 to 3 of section 7 in Lab 2.2. With a smaller capacity you'll see row 4 of this table more often |
 | 6 | `APIConnectionError` or `APITimeoutError` | One call got lost on the way. Run the same command again |

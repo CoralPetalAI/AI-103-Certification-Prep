@@ -55,7 +55,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini:
 
 ```bash
@@ -268,7 +268,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 5 | Section 5's list still has five names, and no error | The name in `API_OPERATIONS` isn't exactly `find_flights`. A name the API doesn't know is left out without a word |
 | 6 | `SyntaxError` | A comma or a quote is missing. Compare your lines with the lab's. The Markdown file in your fork is easier to copy from than the PDF |
 | 7 | `NotFoundError` with code 404, or an error that names the deployment | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |
-| 8 | An error with code 401 or 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 8 | An error with code 401 or 403 | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 9 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 10 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 

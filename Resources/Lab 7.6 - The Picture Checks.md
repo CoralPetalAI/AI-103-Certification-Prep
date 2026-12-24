@@ -58,7 +58,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Content Safety and Content Understanding come with your Foundry resource. The mini is the only model you deploy:
 
 ```bash
@@ -281,7 +281,7 @@ python labs/lab_env.py cleanup
 | 2 | `ConnectionError` or `APIConnectionError` | The address is wrong, or you've cleaned up since. Copy `projectEndpoint` again from the end of setup |
 | 3 | `0 of 0 images`, or `FileNotFoundError` with `Datasets` in the path | The pictures aren't there yet. Run `python generate_data.py --extras-only`. The brand guide comes with `python generate_data.py` |
 | 4 | `FileNotFoundError` with `read.json`, `shields.json`, `my_labels.json` or `tail.jpg` | An earlier step is missing. The order is: your labels, `read`, `shields`, `assistant`. The command that makes `tail.jpg` is in section 5 |
-| 5 | `HTTPError` or an error with code 401 or 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 5 | `HTTPError` or an error with code 401 or 403 | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 6 | `HTTPError: 429`, or `RateLimitError` | The service or your mini is at its limit, and nothing was saved. Wait a minute, then run the same command again |
 | 7 | `KeyError: 'result'` from `read` | One picture couldn't be read, and nothing was saved. Run the command again |
 | 8 | `NotFoundError` with code 404 | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |

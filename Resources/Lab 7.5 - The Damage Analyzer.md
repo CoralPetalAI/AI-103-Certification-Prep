@@ -62,7 +62,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini, because your analyzers run on it:
 
 ```bash
@@ -315,7 +315,7 @@ python labs/lab_env.py cleanup
 | 1 | `No module named`, `can't open file`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 4 of section 8 in Lab 4.1 |
 | 2 | `ConnectionError` with `Failed to resolve` or `Max retries exceeded` | The address is wrong, or you've cleaned up since. Copy `projectEndpoint` again from the end of setup |
 | 3 | `FileNotFoundError` with `Datasets` in the path | The photos and clips aren't there yet. Run `python generate_data.py --extras-only` |
-| 4 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 4 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 5 | `HTTPError: 400` from `create`, or `HTTPError: 404` from `photos` or `clips` | Check that your deployment is called `gpt-5.4-mini`. Then run `defaults` and `create`, in this order |
 | 6 | A run seems to hang | Your mini or the service is at its limit. The script waits, and tries the photo again, up to eight times |
 | 7 | `FAILED` in the line of a photo or a clip | It didn't work after eight tries, and the run went on without it. Project 3 needs all 120 in `photos.json`, so run the command of section 4 again, and do it before section 5 changes the description |

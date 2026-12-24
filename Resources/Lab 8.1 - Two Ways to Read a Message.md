@@ -59,8 +59,8 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take ten minutes to work. The
-role covers Azure Language too, and Azure Language runs on the same resource: there's nothing more to create. Only the mini needs a
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to work.
+The role covers Azure Language too, and Azure Language runs on the same resource: there's nothing more to create. Only the mini needs a
 deployment:
 
 ```bash

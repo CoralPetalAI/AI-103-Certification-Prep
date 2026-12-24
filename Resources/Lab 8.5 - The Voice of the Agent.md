@@ -246,8 +246,8 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 3 | `FileNotFoundError` with `Datasets/media/calls` in the path | The calls are missing. Run `python generate_data.py --extras-only` in the root of your fork |
 | 4 | `FileNotFoundError` with `run_transcribe.json` or `run_transcribe_phrases.json` | Run both commands of section 2 first. If `notebooks` is in the path, your command needs `--transcripts` and `--phrase-run`, as printed |
 | 5 | `FileNotFoundError` with `ffmpeg`, or `The system cannot find the file specified` | ffmpeg isn't installed, or this terminal was open before you installed it. Open a new one |
-| 6 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait ten minutes after setup, then run the command again |
-| 7 | Only `voice` stops with code 401 or 403 | **Foundry User** was enough for us on December 24. If it still isn't for you ten minutes after setup: Microsoft's page on Voice Live names a second role, **Cognitive Services User**. The command under this table gives it to you. Then wait ten minutes again |
+| 6 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait up to ten minutes after setup, then run the command again |
+| 7 | Only `voice` stops with code 401 or 403 | **Foundry User** was enough for us on December 24. If it still isn't for you ten minutes after setup: Microsoft's page on Voice Live names a second role, **Cognitive Services User**. The command under this table gives it to you. Then wait up to ten minutes again |
 | 8 | `CERTIFICATE_VERIFY_FAILED` | The script brings its own certificates, unless `SSL_CERT_FILE` is already set in your terminal. Open a new terminal without it |
 | 9 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 

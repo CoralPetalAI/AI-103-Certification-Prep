@@ -59,7 +59,7 @@ az login
 python labs/lab_env.py setup
 ```
 
-Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to five minutes to
+Setup prints a `name` and a `projectEndpoint`. It also gives you the **Foundry User** role, and that can take up to ten minutes to
 work. Deploy the mini:
 
 ```bash
@@ -268,7 +268,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 5 | `readback` or a tile stays empty, or an earlier step is missing | The run's name must be the same as in section 2. Spans can take five minutes, and the first ones of a new Application Insights can get lost: see section 3. `readback` looks at the last four hours: for a whole day, add `--minutes 1440`. In the workbook, check the time range too |
 | 6 | Your numbers are twice as high as they should be | Two runs have the same name. Do sections 2, 3 and 5 again with a new one |
 | 7 | `NotFoundError` with code 404 | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |
-| 8 | An error with code 401 or 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
+| 8 | An error with code 401 or 403 | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 9 | A run seems to hang | Your mini is at its limit. The script waits and tries again by itself |
 | 10 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 11 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
