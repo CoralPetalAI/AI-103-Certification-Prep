@@ -261,7 +261,7 @@ python notebooks/lesson_9_6_cu_rag.py cleanup
 python notebooks/lesson_9_5_extract.py cleanup
 ```
 
-A `status` of `204` means deleted. Run both again, and every status should be `404`: nothing is there anymore.
+A `status` of `204` means that it's gone. An analyzer that was never there gives `204`, too.
 
 **Step 2, your index.** You can leave the chunks where they are. If you'd rather have the index of Lab 9.1 back, without them:
 

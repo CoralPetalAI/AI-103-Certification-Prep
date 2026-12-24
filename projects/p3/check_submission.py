@@ -16,6 +16,7 @@ from pathlib import Path
 FOLDER = Path("projects/p3")
 FILES = ("intake_assistant.py", "claims.jsonl", "report.txt", "memo.md")
 DATA_SUFFIXES = {".csv", ".parquet", ".duckdb", ".db", ".zip", ".mp3", ".wav", ".mp4", ".jpg", ".jpeg"}
+OURS = re.compile(r"Resources/Score Tracker - \w+\.csv")      # your score tracker of Lesson 12.2: it came with your fork
 BIG = 5_000_000                                   # bytes: anything larger is almost certainly data
 KEY_PATTERNS = [re.compile(p, re.I) for p in (
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
@@ -56,11 +57,13 @@ def main():
     if memo.is_file() and len(memo.read_text(encoding="utf-8").split()) > ONE_PAGE_WORDS:
         notes.append(f"{memo}: more than {ONE_PAGE_WORDS} words; the Director reads one page")
     for f in going_up():
+        if OURS.fullmatch(f.as_posix()):
+            continue
         parts = {p.lower() for p in f.parts}
         if "datasets" in parts or f.suffix.lower() in DATA_SUFFIXES or f.stat().st_size > BIG:
             errors.append(f"data or media file would go up: {f}")
             continue
-        if f.name == ".env" or f.name.endswith(".env"):
+        if f.name.startswith(".env") or f.name.endswith(".env"):
             errors.append(f"environment file would go up: {f}")
             continue
         if FOLDER / "saved" in f.parents:

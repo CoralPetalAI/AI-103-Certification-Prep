@@ -297,7 +297,7 @@ Your three analyzers stay in your resource until you delete them:
 python notebooks/lesson_7_5_cu_analyze.py delete
 ```
 
-It prints a line for each one: `204` means deleted, and `404` means that it wasn't there.
+It prints a line for each one: `204` means that it's gone. One that was never there gives `204`, too.
 
 Are you doing Lab 7.6 today? Then keep the lab and its mini, which costs nothing while it's idle. Clean up at the end of the last lab you do.
 

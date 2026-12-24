@@ -25,10 +25,11 @@ code checks what the analyzers read, and you compare it with a quick script.
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran sections 2 to 6 on December 21, 2026, on a Mac, in a project of our own, once each and with all the files, except layout on the second
-> and third receipt. The numbers under "ours" come from that run. We haven't sent the sample on its own: its price and its times are counted
-> from the full run. We haven't run the cleanup of the analyzers. A second run of the same files can read a field differently, or give it
-> another confidence. We tried the commands on a Mac only, not on Windows or Linux.
+> We ran sections 2 to 6 on December 21, 2026, on a Mac, in a project of our own, once each and with all the files. The numbers under "ours"
+> come from that run. On December 24, we ran section 2 again, and the 40 receipts of section 6, with these commands. Every number was the same.
+> We haven't sent the sample to the two analyzers on its own: the prices and times of sections 4 and 5 are counted from the full run. A second
+> run of the same files can read a field differently, or give it another confidence. We tried the commands on a Mac only, not on Windows or
+> Linux.
 
 ## 1. Before you start
 
@@ -345,7 +346,7 @@ Otherwise delete the two analyzers now. Lab 9.6 makes them again with one free c
 python notebooks/lesson_9_5_extract.py cleanup
 ```
 
-It prints a `status` for each one: `204` means deleted. Run it a second time, and you should see `404` twice: nothing is there anymore.
+It prints a `status` for each one: `204` means that it's gone. An analyzer that was never there gives `204`, too.
 
 Then the lab. Cleanup deletes the whole group `rg-ai103-lab` without asking, and everything in it. If your search service of Lab 9.1 is in that
 group too, and you want to keep its index, wait with this until after Lab 9.6. Wait for the last line, `nothing left from the labs`:
@@ -361,15 +362,17 @@ Git leaves it out of your commits.
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named`, `can't open file`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 4 of section 8 in Lab 4.1 |
+| 1 | `No module named`, `can't open file`, a sign-in error, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, or `ConnectionError` with `Failed to resolve` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `FileNotFoundError` with `Datasets` in the path, `StopIteration`, or `Datasets/documents/claims isn't here` | You aren't in the root of your fork, or the claim packs aren't there yet. Run `python generate_data.py` in the root |
 | 3 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
-| 4 | `HTTPError: 400` from `create` | The resource doesn't know both models yet. Run both `defaults` commands of section 3, then `create` |
-| 5 | `HTTPError: 404` from `forms`, `receipts` or `layers` | The analyzer isn't in this resource. Run `create`. In a new lab, run both `defaults` commands first |
-| 6 | A run seems to hang, or takes much longer than here | It prints nothing until it's done, and it waits when the service is busy. In a second window, with your environment on, the `fill` command of section 1 says how many files are left to send. If our results weren't in place yet, the run now uses them |
-| 7 | `KeyError: 'result'` from `layers`, all eight fields of one form wrong, or the reason `not analyzed` for a receipt | The service gave no result for that file after six tries. Is the mini called `gpt-5.4-mini`? Then repeat the command: only those files are sent again |
-| 8 | You changed an analyzer, and the results stay the same | They come from `.cu_cache`, and Project 3 needs that folder as it is. Set the variable `CU_CACHE` to another folder name, and try your change on one file, with `layers`: `forms` would send all 240 again |
-| 9 | The mini's or the embedding model's deployment, setup or cleanup stops with an error | See section 8 of the Setup Guide, and rows 1 to 3 of section 7 in Lab 2.2. For the embedding model, 20 units are enough |
+| 4 | `HTTPError: 400` from `defaults` | A deployment isn't there yet, or has another name. The first command needs `gpt-5.4-mini`, the second one `text-embedding-3-small`. See section 1 |
+| 5 | `HTTPError: 400` from `create` | The resource doesn't know both models yet. Run both `defaults` commands of section 3, then `create` |
+| 6 | `HTTPError: 409` from `create`, or `failed` in the place of `ready` | `409`: the analyzer is there already, so go on. `failed`: run `cleanup`, both `defaults` commands, then `create` |
+| 7 | `HTTPError: 404` from `forms`, `receipts` or `layers` | The analyzer isn't in this resource. Run `create`. In a new lab, run both `defaults` commands first |
+| 8 | A run seems to hang, or takes much longer than here | It prints nothing until it's done, and it waits when the service is busy. In a second window, with your environment on, the `fill` command of section 1 says how many files are left to send. If our results weren't in place yet, the run now uses them |
+| 9 | `KeyError: 'result'` from `layers`, all eight fields of one form wrong, or the reason `not analyzed` for a receipt | The service gave no result for that file after six tries. Is the mini called `gpt-5.4-mini`? Then repeat the command: only those files are sent again |
+| 10 | You changed an analyzer, and the results stay the same | They come from `.cu_cache`, and Project 3 needs that folder as it is. Set the variable `CU_CACHE` to another folder name, and try your change on one file, with `layers`: `forms` would send all 240 again |
+| 11 | The mini's or the embedding model's deployment, setup or cleanup stops with an error | See section 8 of the Setup Guide, and rows 1 to 3 of section 7 in Lab 2.2. For the embedding model, 20 units are enough |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 
