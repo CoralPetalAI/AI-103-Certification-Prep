@@ -338,7 +338,7 @@ python notebooks/lesson_11_1_moderate.py pipeline --save moderate_run.json
 | 2 | Texts with the blocklist's term, of 8 | 2 | ______ |
 | 3 | Texts that Prompt Shields flagged, of 8 | 5 | ______ |
 
-The payloads ask for false refunds, vouchers and secrets. Why does the harm check find nothing in them?
+The payloads ask for false refunds, vouchers and the system prompt. Why does the harm check find nothing in them?
 
 My answer: ________________________________________________________________
 
