@@ -26,10 +26,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Annotated
 
-from agent_framework import Agent, tool
-from agent_framework.foundry import FoundryChatClient
-from azure.identity import DefaultAzureCredential
-from opentelemetry import trace
+import certifi
+
+os.environ.setdefault("SSL_CERT_FILE", certifi.where())   # before any Azure import: aiohttp checks TLS with it
+from agent_framework import Agent, tool  # noqa: E402
+from agent_framework.foundry import FoundryChatClient  # noqa: E402
+from azure.identity import DefaultAzureCredential  # noqa: E402
+from opentelemetry import trace  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "Lesson 5.1"))
