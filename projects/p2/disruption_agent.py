@@ -220,7 +220,7 @@ def compare(openai):
     # TODO: cut the replaced page into its answers, and find the closest sections of the current policy for each one.
     #       load("rag_app").load_library() gives you those sections
     # TODO: ask_json() for each answer: does it contradict the policy? If so, both sentences, word for word
-    # TODO: keep a contradiction only if your code finds both quotes in the two documents. Return the list
+    # TODO: keep a contradiction only if your code finds both quotes in the two documents, plain text on both sides. Return the list
     todo("1, compare")
 
 

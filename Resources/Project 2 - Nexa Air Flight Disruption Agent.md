@@ -29,9 +29,9 @@ there. Lesson P2.2 explains the approach. There are no results in here, because 
 | 13 | [If something goes wrong](#13-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran our own solution on December 20 and 21, 2026, on a Mac: the agent, all 80 conversations and the judge. We tested the starter
-> on December 24, 2026, with a stand-in that plays a saved run, not with a live model. We haven't tried this project on a Windows or
-> Linux computer. So your screen may differ from the words here.
+> We ran our own solution on December 20 and 21, 2026, on a Mac: the agent, all 80 conversations and the judge. On December 24, 2026, we
+> filled in the starter and ran it on Azure, too, with the first six conversations. For all 80, a stand-in played a saved run, not a live
+> model. We haven't tried this project on a Windows or Linux computer. So your screen may differ from the words here.
 > If a step stops, look in section 13 first, then ask the Petal Agent or your instructor.
 
 ## 1. The request
@@ -166,7 +166,8 @@ It prints the start of every policy page. Then it stops, because the rest is you
 3. Don't just drop a page. Check what it would have told travelers. Write `compare()`: it takes the replaced page's answers one by one,
    puts the closest sections of the current policy next to each, and asks the model whether they contradict. To find those sections,
    counting the words they share with the answer is enough. You need no embeddings here.
-4. Keep a contradiction only if your code finds both quotes in the documents, word for word. A model can make up a quote.
+4. Keep a contradiction only if your code finds both quotes in the documents, word for word. A model can make up a quote. Compare plain
+   text: the pages' HTML writes an apostrophe as `&#x27;`, and a model may put quotation marks around its quote.
 
 ```bash
 python projects/p2/disruption_agent.py compare
@@ -394,14 +395,14 @@ Don't clean up yet. Lesson P2.4 ends with one more lab step on this agent, and i
 wait, they cost nothing.
 
 When that step is done, delete the store, stop the API with `Ctrl+C` in its window, and clean up your lab. The second command deletes the
-whole group `rg-ai103-lab` without asking, your agent and its conversations included:
+whole group `rg-ai103-lab` without asking, with your agent and its conversations:
 
 ```bash
 python notebooks/lesson_5_2_policy_agent.py delete-store --store projects/p2/store.json
 python labs/lab_env.py cleanup
 ```
 
-Wait for the last line, `nothing left from the labs`. Your code, your saved run and your page stay in your fork.
+Wait for the last line, `nothing left from the labs`. Your code, your run and your page stay in your fork.
 
 ## 13. If something goes wrong
 
@@ -413,7 +414,7 @@ Wait for the last line, `nothing left from the labs`. Your code, your saved run 
 | 4 | `FOUNDRY_PROJECT_ENDPOINT isn't set` | A new terminal window doesn't know it. Set it again, as in section 3 |
 | 5 | `Connection refused` on port 8050 | The booking API isn't running. Start it in its own window |
 | 6 | `PermissionDenied` or HTTP 401 | Run `az login` again. If setup is only minutes old, wait ten minutes for your role |
-| 7 | HTTP 404 with `DeploymentNotFound` | The mini isn't deployed, or it has another name than `DEPLOYMENT` in the starter. If it's only minutes old, wait five minutes, then run the command again |
+| 7 | HTTP 404 with `DeploymentNotFound` | The mini isn't deployed, or it has another name than `DEPLOYMENT` in the starter. If it's new, wait five minutes, then try again |
 | 8 | HTTP 404 from the agent or its store | You cleaned up since you built them. Run `build-store` and `build` again |
 | 9 | The run stands still for a minute | It's waiting for the limit. That's normal. With fewer than 50 units, set `TOKENS_PER_MINUTE` |
 | 10 | HTTP 400 that names a schema or `approval_id` | The field is gone from `properties`, but still in `required`. Take it out of both |
