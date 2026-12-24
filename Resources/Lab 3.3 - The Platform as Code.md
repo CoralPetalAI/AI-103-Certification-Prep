@@ -27,9 +27,9 @@ question, and that's a small fraction of a cent.
 
 > [!NOTE]
 > We ran this lab on December 23 and 24, 2026, on a Mac: sections 2 to 7 with both jobs of the pipeline to their end, and the
-> cleanup of section 8. We left out the image model, because we had no quota for it, and used a new repository instead of a fork. So we
-> haven't seen **Sync fork**, or the button that turns on Actions. We haven't run anything on Windows or Linux either. Your screen may
-> differ from the words there. If a step stops, look in section 9 first, then ask the Petal Agent or your instructor.
+> cleanup of section 8. We left out the image model, because we had no quota for it. We used a new repository instead of a fork, and
+> worked from the command line. So we haven't seen **Sync fork**, or any of GitHub's pages. We haven't tried Windows or Linux either.
+> Your screen may differ from the words here. If a step stops, look in section 9 first, then ask the Petal Agent or your instructor.
 
 ## 1. Before you start
 
@@ -250,8 +250,8 @@ there. So never put a key in a variable.
 3. Open **Actions** on GitHub, click **Foundry platform CI/CD** on the left, then the run with your commit's message, then the job
    `platform`. Read the step **Preview the changes** first. It lists each resource with its planned change. Look for the mini's
    deployment: its capacity goes from 10 to 12. The rest is what you saw in section 3, noise and tags. The next step makes the changes.
-4. The job can be done in two minutes, or take more than ten. When it's done, run the last command of section 4 again. The mini has 12 units now, and
-   nobody touched the portal.
+4. The job can be done in two minutes, or take more than ten. When it's done, run the last command of section 4 again. The mini has
+   12 units now, and nobody touched the portal.
 
 The second job, `agent`, says that it was skipped. It waits for section 7. The third, `evaluate`, is skipped too. It belongs to Lesson
 4.5, and it stays off, and costs nothing, until you switch it on in Lab 4.5.
@@ -326,9 +326,10 @@ The second job, `agent`, says that it was skipped. It waits for section 7. The t
 The first job runs again, and then the second. Its last step, **Check it answers**, passes when the agent gives an answer. Then change
 one sentence of the instructions and push again: the pipeline deploys a new version.
 
-In both runs, look at the provision step of the first job too. It says `Skipped: Didn't find new changes.` azd compares your template and
-its values with its own last deployment, and you haven't touched `infra`. It doesn't compare them with what's in Azure now. So when
-someone changes the mini's units by hand, the preview shows the difference, but azd leaves it there until the template changes.
+In both runs, look at the provision step of the first job too. It says `Skipped: Didn't find new changes.` That's not an error. azd
+compares your template with its own last deployment, not with what's in Azure now, and you haven't touched `infra`. So a change by hand,
+like the busy day's fix in the lesson, stays for now: the preview shows it, but azd doesn't undo it. The next change to the template
+puts back the code's value.
 
 ## 8. Clean up
 
@@ -389,7 +390,7 @@ identity stays. It costs nothing. Decide now:
 | 1 | `InsufficientQuota` | The message names the model. For the image model, see section 3. For the mini, use a smaller `capacity` |
 | 2 | `RoleAssignmentExists` | Run `azd env set AZURE_DEVELOPER_PRINCIPAL_ID=` with nothing after the sign, then provision again. Just trying again doesn't help |
 | 3 | `RequestConflict`, "Another operation is in progress" | Wait a minute, then provision again |
-| 4 | `715-123420`, "unusual activity" | Azure's automatic fraud protection stopped the deployment, on your computer or in the pipeline. What you had before stays as it was. Don't delete and create things again: that makes it look worse. Wait some hours, or a day: half an hour wasn't enough for us. In the pipeline, click **Re-run failed jobs** then. If it stays, open a support request in the Azure portal |
+| 4 | `715-123420`, "unusual activity" | Azure's automatic fraud protection stopped the deployment, on your computer or in the pipeline. Your files aren't the reason, even if azd says that the template contains errors. What you had before is still there. First, wait some hours, or a day: half an hour wasn't enough for us. Then run `azd provision` again, or click **Re-run failed jobs**. Don't delete and create things again: that can make it look worse. If it stays, open a support request in the Azure portal |
 | 5 | `environment already exists` | You've done this lab before. Run `azd env select ai103-lab`, then the `azd env set` lines |
 | 6 | `azd` isn't found | Follow section 2.4 of the Setup Guide, then open a new terminal |
 | 7 | `requires interactive input` from `azd pipeline config` | Run it in a normal terminal window, not from a script or an AI assistant |
