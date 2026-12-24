@@ -9,9 +9,9 @@
 
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 9.5
 
-Read one claim pack in layers, then build two analyzers and send every claim form and every receipt of Nexa Air through them. At the end, code
-checks what they read, and you compare it with a quick script. **This is the most expensive lab of the module: about five to seven dollars.**
-Project 3 works with its results.
+Read one claim pack in layers, then build two analyzers for Nexa Air's claim forms and receipts. You send a sample to Azure, 30 forms and 40
+receipts, for less than a dollar. Our saved results fill in the rest, because Project 3 works with all 240 forms and 300 receipts. At the end,
+code checks what the analyzers read, and you compare it with a quick script.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -25,17 +25,19 @@ Project 3 works with its results.
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran sections 2 to 6 on December 21, 2026, on a Mac, in a project of our own, once each, except layout on the second and third receipt.
-> The numbers under "ours" come from that run. We haven't run the cleanup of the analyzers. A second run of the same files can read a field differently, or give it another confidence. We tried
-> the commands on a Mac only, not on Windows or Linux.
+> We ran sections 2 to 6 on December 21, 2026, on a Mac, in a project of our own, once each and with all the files, except layout on the second
+> and third receipt. The numbers under "ours" come from that run. We haven't sent the sample on its own: its price and its times are counted
+> from the full run. We haven't run the cleanup of the analyzers. A second run of the same files can read a field differently, or give it
+> another confidence. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
 - Your fork and its `.venv` from Lesson 1.4.
 - The claim packs in `Datasets/documents/claims/`, from `python generate_data.py` in Lesson 1.5. There are 240 folders, `PK-001` to `PK-240`.
-- The scripts `notebooks/lesson_9_5_extract.py` and `notebooks/lesson_9_5_naive_extract.py`, and `notebooks/lesson_7_5_cu_analyze.py` from Lab
-  7.5. Not in your fork yet? Open your fork on GitHub, click **Sync fork**, then **Update branch**, and run `git pull`.
-- About an hour and a half, setup not counted. More than an hour of that is waiting: the receipts took us 45 minutes, and the forms 24.
+- In `notebooks/`: `lesson_9_5_extract.py`, `lesson_9_5_naive_extract.py`, `lesson_9_5_saved_results.py` with our results in
+  `lesson_9_5_saved_results.json.gz`, and `lesson_7_5_cu_analyze.py` from Lab 7.5. Not in your fork yet? Open your fork on GitHub, click
+  **Sync fork**, then **Update branch**, and run `git pull`.
+- About 45 minutes, setup not counted. About 10 of them are waiting.
 
 Open a terminal in the root of your fork, and switch your environment on:
 
@@ -91,24 +93,56 @@ $env:FOUNDRY_PROJECT_ENDPOINT = "<projectEndpoint>"
 export FOUNDRY_PROJECT_ENDPOINT="<projectEndpoint>"
 ```
 
-**What it costs, before your first paid call.** You pay Content Understanding for each page, and the mini for its tokens:
+### Your files, and ours
 
-| # | Step | Files | Ours, at list price |
+Project 3 needs all 240 forms and all 300 receipts. Sending them all costs five to seven dollars, and about an hour of waiting. So you send a
+sample, and our results from the same two analyzers fill in the rest:
+
+| # | What | You send | Ours |
+|---|---|---|---|
+| 1 | Forms | 30: packs `PK-001` to `PK-026`, and `PK-039`, `PK-053`, `PK-136`, `PK-239` | 210 |
+| 2 | Receipts | 40: all of packs `PK-001` to `PK-018`, and of the same last four | 260 |
+| 3 | OCR text | Of the same 40 receipts | 260 |
+
+The last four packs add pounds, more totals written by hand, and sums that don't add up. **Put our results in place now,
+before your first paid call.** This is free, and takes a second:
+
+```bash
+python notebooks/lesson_9_5_saved_results.py fill
+```
+
+You should see this, on one line:
+
+```text
+730 of our results put in place. Forms: 210 ours, 0 yours, 30 to send. Receipts: 260 ours, 0 yours, 40 to send. OCR text: 260 ours, 0 yours, 40 to send.
+```
+
+They're now in the folder `.cu_cache`, where the lesson's script keeps every result. It never sends a file that has a result there, so your runs
+send your sample, and join it with ours. So a count over all the files is mostly our run. Your own analyzers read your sample, and you'll count
+that on its own in sections 4 and 5.
+
+**Do you want to send every file yourself?** Then leave this command out. The lab then costs about five to seven dollars, with about an hour of
+waiting. If you've run it already, `python notebooks/lesson_9_5_saved_results.py remove` takes our results out again, and leaves yours in.
+
+### What it costs
+
+You pay Content Understanding for each page, and the mini for its tokens:
+
+| # | Step | You send | Price |
 |---|---|---|---|
 | 1 | Section 2: read and layout on one pack | 5 calls | 2 cents |
-| 2 | Section 4: the claim-form analyzer on every form | 240 | $2.10 to $2.90 |
-| 3 | Section 5: the receipt analyzer on every receipt | 300 | $2.60 to $3.50 |
-| 4 | Section 6: read on every receipt | 300 | $0.30 |
+| 2 | Section 4: the claim-form analyzer | 30 forms | 27 to 36 cents |
+| 3 | Section 5: the receipt analyzer | 40 receipts | 35 to 47 cents |
+| 4 | Section 6: read | 40 receipts | 4 cents |
 
-The lower number counts repeated input at the mini's price for cached input, a tenth. The upper one counts none. The prices are those for East
-US 2 in Azure's public price list
+That's about 70 to 90 cents in all. The lower number counts repeated input at the mini's price for cached input, a tenth. The upper one counts
+none. The prices are list prices, for East US 2 in Azure's public price list
 ([Azure Retail Prices](https://learn.microsoft.com/rest/api/cost-management/retail-prices/azure-retail-prices)), read on December 23, 2026: $1
 for 1,000 pages with read, $5 for 1,000 pages with layout or fields, $1 for a million tokens of contextualization, and for the mini $0.825 for a
 million tokens in and $4.95 for a million out.
 
-**Why all of them?** Project 3 needs all 240 forms and all 300 receipts. Its starter looks for `forms_run.json`, `receipts_run.json` and the
-folder `.cu_cache` in the root of your fork. Nothing is paid twice: every finished file is kept in `.cu_cache`. So if a run stops, or you close
-the window, set the endpoint variable again and start the same command. It goes on where it stopped.
+Nothing is paid twice, because every finished file is kept in `.cu_cache`. So if a run stops, or you close the window, set the endpoint variable
+again and start the same command. It goes on where it stopped.
 
 ## 2. Run read and layout on one pack
 
@@ -175,7 +209,8 @@ python notebooks/lesson_9_5_extract.py layers PK-001 --only fields --save fields
 python -c "import json; [print(k, f['value'], f['confidence']) for k, f in json.load(open('fields_run.json', encoding='utf-8'))['fields']['fields'].items()]"
 ```
 
-If they look right, send all 240. It prints nothing until it's done:
+If they look right, send your sample. The command goes through all 240 forms, sends the 29 that have no result yet, and takes the others from
+`.cu_cache`. It prints nothing until it's done, in about three minutes:
 
 ```bash
 python notebooks/lesson_9_5_extract.py forms --save forms_run.json
@@ -195,9 +230,20 @@ python -c "import json; F = json.load(open('forms_run.json', encoding='utf-8'));
 | 3 | Wrong fields | 2, both on scanned forms | ________ |
 | 4 | Wrong fields that aren't on the list | 0 | ________ |
 
+210 of these forms are from our run. This counts your own 30:
+
+```bash
+python notebooks/lesson_9_5_saved_results.py sample
+```
+
+| # | Count, for your 30 forms | Ours, the same 30 | Yours |
+|---|---|---|---|
+| 1 | Fields for a person, of 240 | 10 | ________ |
+| 2 | Wrong fields | 2 | ________ |
+
 ## 5. Extract the receipts, with the checks
 
-Now all 300 receipts. This is the longest wait of the lab:
+Now the receipts: 40 go to Azure, and 260 come from our run. This is the longest wait of the lab, about four minutes:
 
 ```bash
 python notebooks/lesson_9_5_extract.py receipts --save receipts_run.json
@@ -219,13 +265,24 @@ python -c "import json, collections; R = json.load(open('receipts_run.json', enc
 | 4 | Reason: no currency | 62 | ________ |
 | 5 | Reason: the lines don't add up | 14 | ________ |
 
+And your own 40:
+
+```bash
+python notebooks/lesson_9_5_saved_results.py sample
+```
+
+| # | Count, for your 40 receipts | Ours, the same 40 | Yours |
+|---|---|---|---|
+| 1 | Pass every check | 8 | ________ |
+| 2 | For a person | 32 | ________ |
+
 That's a careful pipeline, and it leaves people a lot of work. What would you look at, before you change a bar?
 
 My answer: ________________________________________________________________
 
 ## 6. Run the baseline, and compare
 
-The quick script needs the OCR text of every receipt. Reading them is the last paid step:
+The quick script needs the OCR text of every receipt. Reading your 40 is the last paid step:
 
 ```bash
 python notebooks/lesson_9_5_extract.py read --save read_run.json
@@ -250,7 +307,7 @@ Now open `naive_total` in `notebooks/lesson_9_5_naive_extract.py`. Why does it m
 My answer: ________________________________________________________________
 
 The other mistakes are harder to see, because the quick script reports a number and stays silent. This prints the first five receipts where the
-pipeline read another currency, with both results:
+pipeline read another currency, with both results. Those up to `PK-018` are your own:
 
 ```bash
 python -c "import json; n = {r['id']: r for r in json.load(open('naive_run.json', encoding='utf-8'))['receipts']}; P = json.load(open('receipts_run.json', encoding='utf-8'))['receipts']; [print(p['id'], '| quick script:', n[p['id']]['total_usd'], 'USD | pipeline:', p['total'], p['currency']) for p in [r for r in P if r['currency'] in ('EUR', 'GBP')][:5]]"
@@ -262,14 +319,14 @@ python -c "import json; n = {r['id']: r for r in json.load(open('naive_run.json'
 | 2 | Of these, right and in US dollars | 234 | 57 | ________ |
 | 3 | Sent to a person | 0 | 243 | ________ |
 
-We counted row 2 against the true value of every receipt, which isn't in your data. Check yours by hand. This prints the receipts that your
+We counted row 2 against the true value of every receipt, which isn't in your data. Check yours by hand. This prints the receipts that the
 pipeline paid:
 
 ```bash
 python -c "import json; [print(r['id'], r['total'], r['currency'], r['total_usd']) for r in json.load(open('receipts_run.json', encoding='utf-8'))['receipts'] if not r['to_person']]"
 ```
 
-Take three of them, and compare each one with its page:
+Take three from your own packs, `PK-001` to `PK-018`, and compare each one with its page:
 
 | # | Receipt | On the page | Paid, in US dollars |
 |---|---|---|---|
@@ -297,21 +354,21 @@ group too, and you want to keep its index, wait with this until after Lab 9.6. W
 python labs/lab_env.py cleanup
 ```
 
-**Keep these on your computer:** `forms_run.json`, `receipts_run.json` and the folder `.cu_cache`. Project 3 needs them, and Lab 9.6 uses
-`.cu_cache`, too. Git leaves `.cu_cache` out of your commits.
+**Keep these on your computer:** `forms_run.json`, `receipts_run.json` and the folder `.cu_cache`, for Project 3. Lab 9.6 uses `.cu_cache`, too.
+Git leaves it out of your commits.
 
 ## 8. If something goes wrong
 
 | # | What you see | What to do |
 |---|---|---|
 | 1 | `No module named`, `can't open file`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 4 of section 8 in Lab 4.1 |
-| 2 | `FileNotFoundError` with `Datasets` in the path, or `StopIteration` | The claim packs aren't there yet. Run `python generate_data.py` in the root of your fork |
+| 2 | `FileNotFoundError` with `Datasets` in the path, `StopIteration`, or `Datasets/documents/claims isn't here` | You aren't in the root of your fork, or the claim packs aren't there yet. Run `python generate_data.py` in the root |
 | 3 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
-| 4 | `HTTPError: 400` from `create` | The resource doesn't know both models yet. Run both `defaults` commands of section 3 again, then `create` |
-| 5 | `HTTPError: 404` from `forms`, `receipts` or `layers` | The analyzer isn't in this resource. Run `create`. After a cleanup of your lab, run both `defaults` commands first |
-| 6 | A run seems to hang | It prints nothing until it's done, and it waits when the service is busy. This counts the finished receipts: `python -c "import pathlib; print(len(list(pathlib.Path('.cu_cache/l95_receipt').iterdir())))"`. For the forms, take `l95_claim_form` |
+| 4 | `HTTPError: 400` from `create` | The resource doesn't know both models yet. Run both `defaults` commands of section 3, then `create` |
+| 5 | `HTTPError: 404` from `forms`, `receipts` or `layers` | The analyzer isn't in this resource. Run `create`. In a new lab, run both `defaults` commands first |
+| 6 | A run seems to hang, or takes much longer than here | It prints nothing until it's done, and it waits when the service is busy. In a second window, with your environment on, the `fill` command of section 1 says how many files are left to send. If our results weren't in place yet, the run now uses them |
 | 7 | `KeyError: 'result'` from `layers`, or a `status` that isn't `Succeeded` in a saved run | The service gave no result after six tries. Is the mini called `gpt-5.4-mini`? Then repeat the command: only those files are sent again |
-| 8 | You changed an analyzer, and the results stay the same | They come from `.cu_cache`. Set the variable `CU_CACHE` to another folder name while you try things, and leave `.cu_cache` as it is, for Project 3. New results cost money again |
+| 8 | You changed an analyzer, and the results stay the same | They come from `.cu_cache`, and Project 3 needs that folder as it is. Set the variable `CU_CACHE` to another folder name, and try your change on one file, with `layers`: `forms` would send all 240 again |
 | 9 | The mini's or the embedding model's deployment, setup or cleanup stops with an error | See section 8 of the Setup Guide, and rows 1 to 3 of section 7 in Lab 2.2. For the embedding model, 20 units are enough |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.

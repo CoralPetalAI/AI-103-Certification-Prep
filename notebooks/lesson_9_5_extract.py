@@ -2,7 +2,8 @@
 analyzer with its own field schema, and check every extracted field in code before anyone pays.
 
 Run it from the root of your fork, after Lesson 7.5's `defaults` (they map the analyzers' completion model to your
-gpt-5.4-mini deployment). Lab 9.5 in Resources/ goes through it step by step:
+gpt-5.4-mini deployment). Lab 9.5 in Resources/ goes through it step by step. It starts with lesson_9_5_saved_results.py, which
+puts our results in place for every file outside your sample of 30 forms and 40 receipts:
 
     python notebooks/lesson_9_5_extract.py layers PK-001 --only "read,layout" --save extract_run.json   # read, layout
     python notebooks/lesson_9_5_extract.py layers PK-001 --file receipt-1.pdf --only layout --save layout_receipt_run.json
@@ -27,9 +28,10 @@ bag_reports, flights), typed PDFs and scanned forms apart. Fields under REVIEW_B
 read: the OCR text of every receipt, the input of lesson_9_5_naive_extract.py. receipts: the receipt analyzer on every
 receipt, then the checks in code (check_receipt) and the conversion to US dollars (to_usd).
 
-You sign in with `az login`, no key in the code. All steps together cost about five to seven dollars at list prices. Every
-result is kept in .cu_cache/, so a second run doesn't pay for a file again. Keep that folder, forms_run.json and
-receipts_run.json: Project 3 reads them, and its starter loads check_receipt, to_usd and PLANNING_RATES_USD from this file.
+You sign in with `az login`, no key in the code. With our results in place, all steps together cost less than a dollar at list
+prices. Without them, every file goes to Azure, for five to seven dollars. Every result is kept in .cu_cache/, so a second run
+doesn't pay for a file again. Keep that folder, forms_run.json and receipts_run.json: Project 3 reads them, and its starter
+loads check_receipt, to_usd and PLANNING_RATES_USD from this file.
 """
 import argparse
 import base64
