@@ -25,8 +25,8 @@ status, let a reviewer check a draft, and cut a group chat short. The whole lab 
 
 > [!NOTE]
 > We ran the handoff, the sequential check and the group chat with this script on December 20, 2026, on a Mac, in a project of our own.
-> We tested the fourth agent of section 4 and the round limit of section 6 with a stand-in for the model. We haven't run them on a real
-> one, and we haven't run anything on Windows or Linux.
+> On December 23, we ran the fourth agent of section 4 and the round limit of section 6 too. We haven't run anything on Windows or
+> Linux.
 
 ## 1. Before you start
 
@@ -317,7 +317,8 @@ python -c "import json; run = json.load(open('group_run.json', encoding='utf-8')
 | 2 | Who had the last word? | The reviewer | ________________ |
 | 3 | Did the reviewer say `APPROVED`? | Yes, in turn 4 | ________ |
 
-A limit stops the chat. It doesn't make the draft good. If yours stopped without an approval, what should your code do with the
+A limit stops the chat. It doesn't make the draft good. In our run with the limit of 2, the reviewer had the last word, and its
+corrected reply offered a flight that no tool had returned. If yours stopped without an approval, what should your code do with the
 traveler's message?
 
 It should ________________________________________________________________.
