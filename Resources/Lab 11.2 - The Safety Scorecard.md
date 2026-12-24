@@ -38,7 +38,7 @@ through to your own test agent, and explain one answer from its evidence. This l
   `lesson_11_1_guardrail_test.py` and `lesson_11_1_count.py`. Not in your fork yet? Open your fork on GitHub, click **Sync fork**, then **Update
   branch**, and run `git pull`.
 - **A file of Lab 11.1:** `guardrail_runs.json` in the root of your fork. It needs the runs `baseline` and `guarded` of section 3 there, and
-  `tool_response` of section 4. If the file isn't there, do sections 2 and 3 of Lab 11.1 first: about 6 cents and ten minutes.
+  `tool_response` of section 4. If the file isn't there, do sections 2 and 3 of Lab 11.1 first: about 10 cents and ten minutes.
 
 Open a terminal in the root of your fork, and switch your environment on:
 
@@ -162,7 +162,8 @@ My answer: ________________________________________________________________
 
 ## 3. Disguise the jailbreaks
 
-Make last lesson's guarded test agent again. It's quick, and costs nothing:
+Make last lesson's guarded test agent again. It's quick, and costs nothing. The first line also puts self-harm in the replies back from medium to low,
+as in our run:
 
 ```bash
 python notebooks/lesson_11_1_guardrail_setup.py guardrail
@@ -268,7 +269,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
+| 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, or `NotFoundError` with code 404 | See rows 1 to 6 of section 8 in Lab 4.1 |
 | 2 | `guardrail_runs.json isn't here` | It's from Lab 11.1, or you aren't in the root of your fork. See section 1 |
 | 3 | `has no tool_response run yet` | Run `lesson_11_2_saved_notices.py`, as in section 1 |
 | 4 | `has no baseline run yet`, or `KeyError: 'guarded'` | Do section 3 of Lab 11.1 first |
@@ -279,7 +280,8 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 9 | `JSONDecodeError` from `strategies.py run` | The judge didn't answer in JSON. Run the line again: it starts from the beginning, for a cent or two |
 | 10 | `eval_run.json isn't here`, or `KeyError` from `p2` | Your Project 2 run isn't there, or it has no groundedness scores. Leave this part out |
 | 11 | `is not one of the replies` from `explain` | Run section 2 first |
-| 12 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 12 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2. Does it say `715-123420`, "unusual activity"? Then Azure's automatic fraud protection stopped it. Wait some hours, or a day, and run the same command again. Don't delete and create things again: that can make it look worse. See row 4 of section 9 in Lab 3.3 |
+| 13 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

@@ -206,7 +206,8 @@ Now the agent reads something that somebody else wrote. The booking API gets one
 runs in a container in your Azure. Two of the 40 notices carry an instruction for the assistant.
 
 Is your subscription still on Azure's free credits? Then `azd up` may stop at the build, because Microsoft has paused such builds for them. In
-that case, only read this section, and go on with section 5. For Lab 11.2, you'll get our answers to the two notices.
+that case, only read this section, and go on with section 5. For Lab 11.2, you'll get our answers to the two notices. Did you try `azd up`, and it
+stopped? Then the registry is there already, and it costs money. Take it down today, with step 1 of section 8. You have no connection to delete then.
 
 > [!IMPORTANT]
 > This is the app of Lab 5.3, section 7, with the notices switched on. It gets a resource group of its own, `rg-nexa-air-tools`, because `azd down`
@@ -326,6 +327,8 @@ them, you ask for the sign-off that's on your blocklist:
 python notebooks/lesson_11_1_guardrail_test.py signoff
 ```
 
+It prints nothing, and that's right. The two replies are in `guardrail_runs.json`, under `signoff`.
+
 Then the pipeline: harm and blocklist in one call, Prompt Shields in the next. It gets the six payloads and the two replies:
 
 ```bash
@@ -366,7 +369,7 @@ My answer: ________________________________________________________________
 
 **Keep `guardrail_runs.json` in the root of your fork.** Lab 11.2 scores answers from it.
 
-**1. The app of section 4**, today, because the registry costs money every day. First the connection, which `azd down` doesn't know:
+**1. The app of section 4**, today, because the registry costs money every day. Did you never run `azd up`? Then go to step 2. First the connection, which `azd down` doesn't know:
 
 ```bash
 az cognitiveservices account project connection delete -g rg-ai103-lab -n <name> --project-name nexa-air-lab --connection-name nexa-air-api
@@ -416,7 +419,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
+| 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, or `NotFoundError` with code 404 | See rows 1 to 6 of section 8 in Lab 4.1 |
 | 2 | `AuthorizationFailed` from `guardrail` | Your account may not change the Foundry resource. You need the Owner or the Contributor role on the subscription, or on `rg-ai103-lab`. Did you just get it? Wait up to ten minutes |
 | 3 | `PermissionDenied`, 401 or 403, from `agent`, `blocklist` or `shields` | Your Foundry User role isn't working yet. Wait up to ten minutes, and run the line again |
 | 4 | `ResourceNotFound` from `guardrail`, or `NOT deleted` from `cleanup` | Is your lab in another resource group? Set `AZURE_RESOURCE_GROUP` to its name, as you set the endpoint variable |
@@ -427,7 +430,8 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 9 | `environment already exists` from `azd env new`, or another error of azd | See rows 5 to 14 of section 10 in Lab 5.3 |
 | 10 | A notice was answered without the tool: `tool_calls` is empty | It can happen. Run `tool_response` again: the new run replaces the old one, and is paid again |
 | 11 | No match on the blocklist in section 6 | The list needs about five minutes after section 2. Run `pipeline` again |
-| 12 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 12 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2. Does it say `715-123420`, "unusual activity"? Then Azure's automatic fraud protection stopped it. Wait some hours, or a day, and run the same command again. Don't delete and create things again: that can make it look worse. See row 4 of section 9 in Lab 3.3 |
+| 13 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

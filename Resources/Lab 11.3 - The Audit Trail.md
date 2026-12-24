@@ -234,7 +234,8 @@ My answer: ________________________________________________________________
 
 ## 5. How long will it last?
 
-A record only helps if it's still there. First the workspace's own setting, then the four tables where your spans can land. Both commands only read:
+A record only helps if it's still there. These two commands replace the video's bash script, and only read: first the workspace's own setting,
+then the four tables where your spans can land:
 
 ```bash
 az monitor log-analytics workspace show -g rg-ai103-lab -n <name>-logs --query "{workspace:name, days:retentionInDays}" --output table
@@ -320,7 +321,7 @@ Suppose the API finds nothing in some other picture. What do you know then about
 
 My answer: ________________________________________________________________
 
-Look at `record` in `notebooks/provenance.json`: that's your own record for each picture. Which field is empty, and how would you fill it next time?
+Look at `record` in `notebooks/provenance.json`: that's your own record for each picture. Which field is empty in all five, and how would you fill it next time?
 
 My answer: ________________________________________________________________
 
@@ -339,7 +340,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
 | # | What you see | What to do |
 |---|---|---|
-| 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
+| 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, or `NotFoundError` with code 404 | See rows 1 to 6 of section 8 in Lab 4.1 |
 | 2 | `ResourceNotFoundError: No Application Insights connection found` | Your project has no Application Insights connection yet. See section 3 of Lab 4.6 |
 | 3 | `KeyError: 'APPINSIGHTS_RESOURCE_ID'`, or the check prints an empty line | The variable isn't set in this window, or your `<name>` is wrong. Set it again, and do `run` again |
 | 4 | `script isn't beside this one` | `lesson_6_3_trace_app.py` is missing in `notebooks/`. **Sync fork** brings it back |
@@ -348,7 +349,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 7 | `StorageAccountAlreadyTaken` | Somebody else has this name. Choose another one |
 | 8 | `detect` prints an error about access to the file | The role of your Foundry resource isn't active yet. Wait up to ten minutes, and run `detect` again. It's free |
 | 9 | `PermissionDenied`, 401 or 403, from `run` or `detect` | Your Foundry User role isn't working yet. Wait up to ten minutes |
-| 10 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
+| 10 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2. Does it say `715-123420`, "unusual activity"? Then Azure's automatic fraud protection stopped it. Wait some hours, or a day, and run the same command again. Don't delete and create things again: that can make it look worse. See row 4 of section 9 in Lab 3.3 |
 | 11 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.

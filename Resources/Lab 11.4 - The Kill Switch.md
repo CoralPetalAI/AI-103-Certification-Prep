@@ -314,12 +314,12 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 2 | `No module named 'nexa_air_api.governance'` | The file `nexa_air_api/governance.py` is missing. **Sync fork** brings it back |
 | 3 | `nothing answers at http://127.0.0.1:` and a port | The API for this port isn't running. See the section for the command that starts it |
 | 4 | `issues no tokens: start it with --with governance` | The API runs without its new part. Stop it with `Ctrl+C`, and start it as in section 3 |
-| 5 | `address already in use` | An API from before still has this port. Find its window, and stop it with `Ctrl+C` |
+| 5 | `address already in use`, or on Windows `only one usage of each socket address` | An API from before still has this port. Find its window, and stop it with `Ctrl+C` |
 | 6 | `IndentationError` or `NameError: name 'gate' is not defined` | Compare your copy with section 3: one line under `import agent_tools`, three lines with eight spaces under `def call` |
 | 7 | `your host` shows `ran` for an action, or an error of the API in place of `refused by the host` | You ran the host without your check, or your three lines stand in the wrong function |
 | 8 | `PermissionDenied`, 401 or 403, in section 6 | Your Foundry User role isn't working yet. Wait up to ten minutes |
 | 9 | `none: this agent has no identity of its own` | Read again after a minute. Still none? The agent was made in an older way. The two of section 6 should have one |
-| 10 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
+| 10 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2. Does it say `715-123420`, "unusual activity"? Then Azure's automatic fraud protection stopped it. Wait some hours, or a day, and run the same command again. Don't delete and create things again: that can make it look worse. See row 4 of section 9 in Lab 3.3 |
 | 11 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
