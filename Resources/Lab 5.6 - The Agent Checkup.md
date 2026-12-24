@@ -26,8 +26,9 @@ what broke in Nexa Air's dry run, and what you'd fix first.
 
 > [!NOTE]
 > We ran the tracing, the evaluators and the error analysis with these scripts on December 19 and 20, 2026, on a Mac, in a project of
-> our own. We haven't clicked through the portal steps of sections 4 and 5, so a name on your screen may differ. We tested the way the
-> commands follow each other in your fork with a stand-in for the model and the judge. We haven't run anything on Windows or Linux.
+> our own. On December 23, we ran the commands of sections 3, 5 and 6 once more, from a clean copy of these files. We haven't opened the
+> portal for sections 4 and 5: those steps follow Microsoft Learn, so what you see there may differ. We haven't run anything on Windows
+> or Linux.
 
 ## 1. What it costs
 
@@ -174,8 +175,9 @@ This makes the version of Lab 5.3 once more, and asks it when Nexa Air 305 leave
 python notebooks/lesson_5_3_tool_catalog.py local-time --store store.json --save local_time_run.json
 ```
 
-Give it a few minutes. Then go to **Build**, **Agents** in the portal, open `nexa-disruption-agent`, and select its newest trace on the
-**Traces** tab.
+Give it a few minutes. Then go to **Build**, **Agents** in the portal, open `nexa-disruption-agent`, and go to its **Traces** tab. The
+service writes one trace for each call to the model, so your one question made several. Select its **Conversation ID** to see them
+together.
 
 | # | What to check | The script's agent | Your Lesson 5.3 agent |
 |---|---|---|---|
@@ -309,13 +311,14 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 3 | `No Application Insights connection string found`, and an `AttributeError` with `force_flush` at the end | Your project has no Application Insights connection. See section 2 |
 | 4 | `argument --resource: expected one argument`, or `ValueError: No value for given attribute`, from `read` | The command got no resource ID. Check your `<name>`, and that `az` is signed in |
 | 5 | `read` still prints nothing after ten minutes | Send the message again with `run`, and use the new trace. If you're not the owner of the subscription, you may also need the role **Log Analytics Reader** on your Application Insights |
-| 6 | `NotFoundError` with code 404 that names a vector store | The store in `store.json` is deleted. Build it again, as in section 5, and run the `local-time` command again too: the agent has to know the new store |
+| 6 | `NotFoundError` with code 404 that names a vector store | The store in `store.json` is deleted. Do section 5 again, both commands: the agent has to know the new store |
 | 7 | `StopIteration` from `collect` | Your project has no version of the agent yet. Run both commands of section 5 |
 | 8 | `FileNotFoundError` with `agent_eval.json`, or `KeyError: 'evaluation'` | A step is missing. The order is `collect`, `evaluate`, `cp`, then `evidence` and `evaluate` |
 | 9 | Fewer than ten under `scored` | The judge hit the limit of your mini, and a verdict came back empty. Run `evaluate` again after a minute |
-| 10 | An error with code 404, 401 or 403 | Your mini or your role is only minutes old. Wait five minutes, even if the deployment said `Succeeded`, and try again. Still 404? Then check that the deployment is called `gpt-5.4-mini` |
+| 10 | An error with code 404, 401 or 403 | Your mini or your role is only minutes old. Wait five minutes, even if the deployment said `Succeeded`, and try again. Still 404? Check that the deployment is called `gpt-5.4-mini` |
 | 11 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 12 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 13 | `RuntimeError: evaluation run ended failed`, for example with `Timeout` | The service didn't finish the scoring. Your answers are saved: run `evaluate` again. Ours worked the second time |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

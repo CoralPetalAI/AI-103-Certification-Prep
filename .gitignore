@@ -15,12 +15,22 @@ Datasets/
 nexa_air_api_audit.jsonl
 nexa_air_api_ops.jsonl
 
+# The pictures and clips the labs of Module 7 make
+notebooks/out/
+/frame.png
+/my_crop.mp4
+/tail.jpg
+
 # What the project's steps save from Azure: it holds the travelers' names (Project 3)
 projects/p3/saved/
 
 # The compiled template that `az bicep build` writes (Lesson 3.3)
 infra/main.json
 projects/*/infra/main.json
+
+# The two recordings that Lab 8.5 makes
+notebooks/agent_reply.wav
+notebooks/voice_live_reply.wav
 
 # Python
 .venv/
