@@ -25,8 +25,8 @@ dry run of March 2027, and put it all on four tiles. The model costs about three
 
 > [!NOTE]
 > We ran the scripts of this lab on December 19, 2026, on a Mac, in a project of our own, and the numbers under "ours" come from those runs. The short
-> commands that start with `python -c` are newer: we tried them on our saved results. The portal steps of section 6 come from Microsoft's
-> pages, and we haven't tried them ourselves. We tried the commands on a Mac only, not on Windows or Linux.
+> commands that start with `python -c` are newer. On December 24, we ran sections 2 to 6 again with these commands, and built the four tiles in
+> the portal as section 6 says. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -139,8 +139,11 @@ The answer is long. This prints it with one line for each row:
 python -c "import json; [print(name.upper(), *rows, '', sep='\n') for name, rows in json.load(open('traces_readback.json', encoding='utf-8')).items() if isinstance(rows, list)]"
 ```
 
-Only `[]`, or fewer than four traces? Wait two more minutes, and do both commands again. Then fill in the tokens. You can type into the fields of
-the PDF:
+Only `[]`, or fewer than four traces? Wait two more minutes, and do both commands again. Still nothing after ten minutes, and you created your
+Application Insights only today? Then the first spans may be lost. It happened to us on December 24, in a run a quarter of an hour after we had
+created it. A run four minutes later arrived. Do section 2 again with a new name, such as `lab2`, and use that name from here on.
+
+Then fill in the tokens. You can type into the fields of the PDF:
 
 | # | Step | Calls, ours | Yours | Tokens in, ours | Yours | Tokens out, ours | Yours |
 |---|---|---|---|---|---|---|---|
@@ -148,7 +151,8 @@ the PDF:
 | 2 | `critique` | 5 | ______ | 8,645 | ______ | 456 | ______ |
 | 3 | `revise` | 2 | ______ | 3,920 | ______ | 548 | ______ |
 
-No line for `revise`? Then your critiques kept every draft.
+No line for `revise`? Then your critiques kept every draft. Your counts can differ from ours: our second run had six critiques and three
+revisions.
 
 `ONE_TRACE` holds the spans of the first question, in the order they started. The lines whose `name` starts with `chat` are the model calls, and
 each line with `POST` is a request that went over the network. A result of `429` there means that the mini was at its limit, and the
@@ -216,11 +220,13 @@ python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_6_3_trace_
 You need the first four: `traces`, `tokens`, `latency` and `safety`. Put them on a workbook:
 
 1. In the [Azure portal](https://portal.azure.com), open **Monitor**, then **Workbooks**, and click **New**.
-2. Click **Add**, then **Add query**. As the data source, choose **Logs (Analytics)**, not **Logs (Basic)**, and as the resource type **Application Insights**. Then choose
-   your `<name>-insights`.
+2. Click **Add**, then **Add query**. The data source must be **Logs (Analytics)**, not **Logs (Basic)**. As the resource type, choose
+   **Application Insights**. In the list beside it, check your `<name>-insights`. Is the list empty? Check **Load all subscriptions** in it, then open the list again.
 3. Paste the query `traces`, set the time range to the last 24 hours, and click **Run Query**. You should see a small table.
-4. Click **Done editing**. Then add the other three the same way.
-5. Save the workbook in the group `rg-ai103-lab`, so that cleanup finds it.
+4. For the next tile, click **Clone** under the table. The copy keeps your Application Insights. Replace its query with the next one, and click
+   **Run Query**. Is the table still the old one? Click **Run Query** again. Do this three times: for `tokens`, `latency` and `safety`.
+5. With all four tiles in place, click **Done Editing** under each one.
+6. Click the disk in the bar at the top, give the workbook a title, choose the group `rg-ai103-lab`, so that cleanup finds it, and click **Save As**.
 
 Check it against ours:
 
@@ -231,7 +237,8 @@ Check it against ours:
 | 3 | `latency` | The step with the highest `p95_ms` | `draft`, 18,476 | ________________ |
 | 4 | `safety` | Calls that were blocked | 2 | ________________ |
 
-Our times are long because our mini had a small limit, and the waiting is in them. Which two tiles would you set an alert on, and at what
+Our times are long because our mini had a small limit, and the waiting is in them. With 50 units, in our second run, `draft` was the slowest
+again, at 4,429. Which two tiles would you set an alert on, and at what
 number?
 
 My answer: ________________________________________________________________
@@ -258,7 +265,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 2 | `ResourceNotFoundError: No Application Insights connection found` | Your project has no Application Insights connection yet. See section 3 of Lab 4.6 |
 | 3 | `KeyError: 'APPINSIGHTS_RESOURCE_ID'`, or the check in section 1 prints an empty line | The variable isn't set in this window, or your `<name>` is wrong. Set it again, with the `name` from setup |
 | 4 | `StopIteration` from `trace` or `attack` | A script of Lab 6.1 or 6.2 is missing. `lesson_6_1_tune_replies.py` and `lesson_6_2_reflect.py` must be in `notebooks/`, under these names |
-| 5 | `readback` or a tile stays empty, or an earlier step is missing | The run's name must be the same as in section 2. Spans can take five minutes. `readback` looks at the last four hours: for a whole day, add `--minutes 1440`. In the workbook, check the time range too |
+| 5 | `readback` or a tile stays empty, or an earlier step is missing | The run's name must be the same as in section 2. Spans can take five minutes, and the first ones of a new Application Insights can get lost: see section 3. `readback` looks at the last four hours: for a whole day, add `--minutes 1440`. In the workbook, check the time range too |
 | 6 | Your numbers are twice as high as they should be | Two runs have the same name. Do sections 2, 3 and 5 again with a new one |
 | 7 | `NotFoundError` with code 404 | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |
 | 8 | An error with code 401 or 403 | Your role isn't active yet. Wait at least five minutes after setup has given it to you |
