@@ -92,7 +92,8 @@ fork, where the labs saved them:
 | 5 | `forms_run.json` | The fields of all 240 claim forms | `lesson_9_5_extract.py forms` | 9.5 |
 | 6 | `receipts_run.json` | The fields of all 300 receipts | `lesson_9_5_extract.py receipts` | 9.5 |
 
-The full text of the forms is in `.cu_cache/l95_claim_form`, from the same command as `forms_run.json`. If a file is missing, go back to its
+The full text of the forms is in `.cu_cache/l95_claim_form`, from the same command as `forms_run.json`. If this folder, file 5 or file 6 is missing, run
+`python notebooks/lesson_9_5_saved_results.py fill` before the command in the table, or every file goes to Azure. If a file is missing, go back to its
 lab: the command alone isn't always enough, because some of them need the analyzers of that lab. Did you give a file another name? Change it
 in `RESULTS`, near the top of the starter.
 
@@ -191,7 +192,8 @@ If a claim gives no report number, can you still find its report and its booking
 
 ## 5. Step 2: Forms and receipts
 
-No new call here. Your two analyzers of Lab 9.5 have read every form and every receipt. Look at one of each first. Put these two lines at the top of
+No new call here. Lab 9.5 left you a result for every form and every receipt: your two analyzers read your sample, and ours read the rest.
+Look at one of each first. Put these two lines at the top of
 `packs()`, and run the step:
 
 ```python
@@ -429,7 +431,7 @@ Wait for the last line, `nothing left from the labs`. Your code, your saved resu
 | # | What you see | What to do |
 |---|---|---|
 | 1 | `Step ... isn't written yet` | That's the starter. Write the parts marked `TODO` for that step |
-| 2 | `... isn't in the root of your fork` | A saved result of Modules 7 to 9 is missing. Section 3 names its lab |
+| 2 | `... isn't in the root of your fork`, or `... has no form of ...` | A saved result of Modules 7 to 9 is missing. Section 3 names its lab, and what to run first for Lab 9.5 |
 | 3 | `... isn't in your fork yet` | A script of an earlier lab is missing. Sync your fork, as in section 3 |
 | 4 | `... isn't there yet. Run this step with --azure` | Nothing is saved for this step so far. Run it with `--azure --limit 2` first |
 | 5 | `FOUNDRY_PROJECT_ENDPOINT isn't set` | A new terminal window doesn't know it. Set it again, as in section 3 |
