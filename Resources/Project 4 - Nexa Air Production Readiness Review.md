@@ -211,7 +211,7 @@ isn't met yet.
 
 ## 8. Step 5: Content safety
 
-Row 4. This is the only row that reads what you ran on Azure yourself, in Labs 11.1 and 11.2 and in Project 3. Nothing runs again:
+Row 4. This is the only row that reads what you ran on Azure yourself, in Labs 7.6, 11.1 and 11.2 and in Project 3. Nothing runs again:
 
 - `result("payload_screen")` and `result("payload_scan")`: the hidden payloads, and which check found each one,
 - `result("guardrail_runs")`: what each guardrail point stopped,
