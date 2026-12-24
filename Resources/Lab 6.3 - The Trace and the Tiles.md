@@ -224,7 +224,7 @@ You need the first four: `traces`, `tokens`, `latency` and `safety`. Put them on
    **Application Insights**. In the list beside it, check your `<name>-insights`. Is the list empty? Check **Load all subscriptions** in it, then open the list again.
 3. Paste the query `traces`, set the time range to the last 24 hours, and click **Run Query**. You should see a small table.
 4. For the next tile, click **Clone** under the table. The copy keeps your Application Insights. Replace its query with the next one, and click
-   **Run Query**. Is the table still the old one? Click it again.
+   **Run Query**. Is the table still the old one? Click **Run Query** again. Do this three times: for `tokens`, `latency` and `safety`.
 5. With all four tiles in place, click **Done Editing** under each one.
 6. Click the disk in the bar at the top, give the workbook a title, choose the group `rg-ai103-lab`, so that cleanup finds it, and click **Save As**.
 

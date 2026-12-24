@@ -28,7 +28,7 @@ Nexa Air's rules engine on two years of its decisions, and teach it one more rul
 > [!NOTE]
 > We ran `route`, `door` and `hybrid` on December 19, 2026, on a Mac, in a project of our own, and the numbers under "ours" come from those runs.
 > On December 24, we ran sections 2 to 7 again with these commands, and tried two changed lines in section 3: what they did is at the end of that
-> section. We tried the commands on a Mac only, not on Windows or Linux.
+> section. Section 8 ran on December 23. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -166,10 +166,10 @@ refund message went another way. Then we tried two changes, each from the printe
 | # | What we added to `ROUTER` | Agree, of 20 | What moved, both times |
 |---|---|---|---|
 | 1 | After "a question about one": ", never for a refund" | 13 and 14 | The three refund messages, from the rules to a policy answer |
-| 2 | After "seats": ", a family seated apart" | 16 and 16 | The five seat messages, from a person to a policy answer |
+| 2 | After "seats": ", a family seated apart" | 16 and 16 | The five seat messages, from a person to a policy answer, and one refund message, from the rules to a policy answer |
 
-So one line can mend one kind of miss. But one message that moves proves nothing: one moved without any change. And is the second line
-better? The number says so, but a parent seated apart from a child may well need a person.
+So one line can mend one kind of miss. But one message that moves proves nothing: one refund message moved without any change, and
+another one with a line that doesn't mention refunds. And is the second line better? The number says so, but a parent seated apart from a child may well need a person.
 
 ## 4. Four messages through the front door
 

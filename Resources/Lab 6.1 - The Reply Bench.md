@@ -175,13 +175,13 @@ examples:
 
 | # | Change | Language checks passed, of 20 | Tokens in |
 |---|---|---|---|
-| 1 | None | 17 | 6,767 |
+| 1 | None | 17, in one run | 6,767 |
 | 2 | The sentence above | 19, 17 and 18 | 7,207 |
 | 3 | The English example last | 18, 17 and 18 | 6,767 |
 | 4 | An example in French and one in German | 20, 20 and 20 | 10,667 |
 
-After its first run, the sentence looked like a repair. Only the examples in all four languages held, and they cost about 60% more input
-tokens. The rules without any examples got every language right too, for 2,947 tokens.
+After its first run, the sentence looked like a repair. Its next two runs were no better than the first examples alone: these passed 17 here,
+and 18 on December 19. Only the examples in all four languages held, and they cost about 60% more input tokens. The rules without any examples got every language right too, for 2,947 tokens.
 
 ## 4. Probe temperature
 

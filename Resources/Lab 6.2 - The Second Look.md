@@ -191,8 +191,8 @@ must a difference between two ways be, before you'd believe it?
 
 My answer: ________________________________________________________________
 
-Our second run, on December 24, moved more. Its first grading found 6, 7, 8 and 9 answers correct, in the order of the table. The second
-grading of the same answers found 9, 9, 8 and 8.
+In our second run, on December 24, 6 of 44 grades changed, and that turned the order around. The first grading found 6, 7, 8 and 9 answers
+correct, in the order of the table. The second grading of the same answers found 9, 9, 8 and 8.
 
 ## 5. Read one summary of the reasoning
 
@@ -207,7 +207,7 @@ which one do you have to take its word for?
 
 My answer: ________________________________________________________________
 
-An empty list, `[]`, isn't a mistake of yours. Microsoft says that a summary isn't guaranteed for every request. Run the command again, a few times if you have to: on December 24, only one of our four runs gave a summary.
+An empty list, `[]`, isn't a mistake of yours. Microsoft says that a summary isn't guaranteed for every request. Run the command again, a few times if you have to: on December 24, only one of our four runs gave a summary. Still none? Then go on: nothing later in the lab needs it.
 
 ## 6. Decide
 
