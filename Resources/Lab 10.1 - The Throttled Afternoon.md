@@ -301,7 +301,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 1 | `No module named`, `can't open file`, `No CSV files in`, or a sign-in error | See rows 1, 2 and 4 of section 8 in Lab 4.1 |
 | 2 | `Set FOUNDRY_PROJECT_ENDPOINT (Lesson 4.1).` or `set AZ_RG and AZ_FOUNDRY first` | The variables live in one terminal window. Set them again in this one, with section 3 or section 6 |
 | 3 | `the service answered [404]: check --deployment` | There's no deployment called `gpt-5.4-mini`, or it's new. Deploy it with section 1, and wait five minutes |
-| 4 | `the service answered [401]` or `[403]` | Your role isn't active yet. Wait ten minutes after setup, then run the command again |
+| 4 | `the service answered [401]` or `[403]` | Your role isn't active yet. Wait up to ten minutes after setup has given it to you, then run the command again |
 | 5 | No 429 at all, and `a throttled call: null` | Your requests arrived too slowly for your limit. Run it again with `--burst 240`, or look at `x-ratelimit-limit-requests`: does your deployment have more than 50 units? |
 | 6 | The deployment fails with `InsufficientQuota`, or with a message about the model's version | See rows 1 to 3 of section 7 in Lab 2.2. With fewer units, your limits are lower, and you see a 429 sooner |
 | 7 | `monthly-5-block already exists on this resource` | You have it already. Go on with `show`, or delete it first |

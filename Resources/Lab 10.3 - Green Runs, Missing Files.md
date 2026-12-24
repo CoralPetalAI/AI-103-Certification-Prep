@@ -340,7 +340,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 2 | `FileNotFoundError` with `Datasets` in the path | The data isn't there. Run `python generate_data.py` in the root of your fork |
 | 3 | `KeyError` with the name of a variable | The variables live in one terminal window. Set them again in this one, with section 3 |
 | 4 | `KeyError: 'AZURE_STORAGE_CONNECTION_STRING'` | From `build`, it's `SEARCH_BLOB_CONNECTION` that isn't set. See the end of section 3 |
-| 5 | `AuthorizationPermissionMismatch`, or `You do not have the required permissions` | Your storage role from Lab 9.1 is missing or new. Its command is in section 2 of that lab, and it can take ten minutes to work |
+| 5 | `AuthorizationPermissionMismatch`, or `You do not have the required permissions` | Your storage role from Lab 9.1 is missing or new. Its command is in section 2 of that lab, and it can take up to ten minutes to work |
 | 6 | `401` or `403` with `/indexes/` or `/datasources/` in the line | The admin key is missing, or it belongs to another service. Set both search variables again |
 | 7 | A word on a quota or a limit from `build` | There's no room for a fourth index, indexer or data source. Is the index `l94-ops` from Lab 9.4 still there? You don't need it anymore. Delete it, or another one that you don't need, in the Azure portal, on the page of your search service |
 | 8 | `Credentials provided in the connection string are invalid or have expired` | Make a new signature with section 3, and run `build` again |
