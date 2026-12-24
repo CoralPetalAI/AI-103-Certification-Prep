@@ -99,13 +99,12 @@ in `RESULTS`, near the top of the starter.
 
 **What this project costs.** Only three small steps call Azure:
 
-| # | What costs money | Price in our run, at list prices | Step |
-|---|---|---|---|
-| 1 | The picture check on 120 bag photos | About 21 cents | 3 |
-| 2 | The claim fields of the baggage calls, on the mini | Less than 1 cent | 4 |
-| 3 | The personal-data check on the forms and the baggage calls | About 25 cents | 5 |
+| # | What costs money | Price, at list prices | Time in our run | Step |
+| --- | --- | --- | --- | --- |
+| 1 | The picture check on 120 bag photos | About 21 cents | 15 minutes | 3 |
+| 2 | The claim fields of the baggage calls, on the mini | Less than 1 cent | 1 minute | 4 |
+| 3 | The personal-data check on the forms and the baggage calls | About 25 cents | Up to 6 minutes | 5 |
 
-The photos took us 15 minutes, the personal data up to six, and the calls about one. You see a line for each finished one.
 Every answer is saved, so a second run costs nothing. You can write steps 1, 2 and 6 without Azure.
 
 Open a terminal in the root of your fork, and switch your environment on:

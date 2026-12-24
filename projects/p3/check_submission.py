@@ -63,7 +63,7 @@ def main():
         if "datasets" in parts or f.suffix.lower() in DATA_SUFFIXES or f.stat().st_size > BIG:
             errors.append(f"data or media file would go up: {f}")
             continue
-        if f.name == ".env" or f.name.endswith(".env"):
+        if f.name.startswith(".env") or f.name.endswith(".env"):
             errors.append(f"environment file would go up: {f}")
             continue
         if FOLDER / "saved" in f.parents:
