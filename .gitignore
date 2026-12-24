@@ -9,6 +9,8 @@ Datasets/
 *.xls
 *.pkl
 *.zip
+# The score tracker is a CSV that belongs here (Lesson 12.2)
+!Resources/Score Tracker - *.csv
 
 # Files the lesson scripts write while they run
 .cu_cache/
