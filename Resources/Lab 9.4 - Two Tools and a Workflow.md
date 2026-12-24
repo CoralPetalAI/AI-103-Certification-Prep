@@ -64,8 +64,8 @@ az resource list --resource-type Microsoft.Search/searchServices --query "[].{na
 | # | What's missing | What to do |
 |---|---|---|
 | 1 | Nothing: you see a Free and a Basic service | Go on |
-| 2 | The Basic service, or its index `nexa-mx-chunks` | Do the rest of this section first. Then create both again with Lab 9.3: section 3, `create` and `status` from section 5, and the tags of section 6. **The Basic service costs money every hour from then on** |
-| 3 | The Free service, or its index `nexa-ops` | Create both again with Lab 9.1: sections 2 to 4, then the `push` of your saved `media_run.json` from section 5. With that file, you don't pay for the photos, calls and clips twice |
+| 2 | The Basic service, or its index `nexa-mx-chunks` | Do the rest of this section first. Then open a second terminal window for Lab 9.3, because it points the same two variables to the Basic service. In that window, do its section 1, its section 3, `create` and `status` from section 5, and the tags of section 6. **The Basic service costs money every hour from then on.** Come back to your first window for section 2 |
+| 3 | The Free service, or its index `nexa-ops` | Do this before row 2. If your whole lab is gone, set it up first, as shown below. Then create both again with Lab 9.1: sections 2 to 4, then the `push` of your saved `media_run.json` from section 5. With that file, you don't pay for the photos, calls and clips twice |
 
 If both of your indexes are on one Basic service, that works too: use its name in place of both names, and keep it until section 7.
 
@@ -87,8 +87,9 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
 `az cognitiveservices account deployment show --deployment-name gpt-5.4-mini -g rg-ai103-lab -n <name> --query properties.provisioningState --output tsv`.
 
-Now the variables, all in this terminal window. `<your-search-service>` is your Free one. The two keys come straight from Azure, so you never
-have to type or save one:
+Now the variables, all in this terminal window. `<your-search-service>` is your Free one. If the list above
+shows it in another group, put that group in the place of `rg-ai103-lab` in every command with `<your-search-service>` in it. The two keys come
+straight from Azure, so you never have to type or save one:
 
 **Windows**
 
@@ -145,11 +146,19 @@ l94-ops: 212 documents {'maintenance': 120, 'policy': 36, 'photo': 40, 'call': 1
 ```
 
 **Delete the Basic service now**, unless you still need it for Lab 9.3 today, or `nexa-ops` is on it too. This lab doesn't read it again, and it
-costs money until it's gone:
+costs money until it's gone. As in Lab 9.3, this prints its long ID:
 
 ```bash
-az search service delete -g rg-ai103-lab -n <your-basic-search-service> --yes
+az search service list -g rg-ai103-lab --query "[?sku.name=='basic'].id" --output tsv
 ```
+
+You should see one line that ends with your `<your-basic-search-service>`. Delete the service by this ID, and type `y` when it asks:
+
+```bash
+az search service delete --ids "<the long ID>"
+```
+
+Then list again. This time the command should print nothing. If the line is still there, delete the service again, with the whole ID.
 
 ## 3. Give an agent the search tool
 
@@ -330,6 +339,8 @@ Then delete the folder `nexa-air-search`, next to your fork, by hand: your key i
 python -c "import os, requests; print([i['name'] for i in requests.get(os.environ['SEARCH_ENDPOINT'] + '/indexes?api-version=2026-10-01', headers={'api-key': os.environ['SEARCH_ADMIN_KEY']}).json()['value']])"
 az resource list --resource-type Microsoft.Search/searchServices --query "[].{name:name, group:resourceGroup, tier:sku.name}" --output table
 ```
+
+Is there still a Basic service that you don't need today? Delete it as in section 2.
 
 **Step 4, your lab.** Lab 9.6 puts new documents into `nexa-ops`. So keep your Free search service, which costs nothing, and your
 `media_run.json`. Are you doing Lab 9.5 today? Then keep the lab and its mini too: they cost nothing while they're idle.

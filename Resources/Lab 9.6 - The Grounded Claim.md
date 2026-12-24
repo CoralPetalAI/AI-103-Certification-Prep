@@ -76,7 +76,8 @@ Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name text-embedding-3-small --model-name text-embedding-3-small --model-version 1 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
 ```
 
-Set the variables in this terminal window, with your own names. The first one is the `projectEndpoint` from setup. The other two are for section 4:
+Set the variables in this terminal window, with your own names. The first one is the `projectEndpoint` from setup. The other two are for section 4.
+`<your-search-service>` is your Free service of Lab 9.1. If it's in another group, put that group in the place of `rg-ai103-lab`:
 
 **Windows**
 

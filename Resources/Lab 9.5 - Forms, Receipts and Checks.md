@@ -367,7 +367,7 @@ Git leaves it out of your commits.
 | 4 | `HTTPError: 400` from `create` | The resource doesn't know both models yet. Run both `defaults` commands of section 3, then `create` |
 | 5 | `HTTPError: 404` from `forms`, `receipts` or `layers` | The analyzer isn't in this resource. Run `create`. In a new lab, run both `defaults` commands first |
 | 6 | A run seems to hang, or takes much longer than here | It prints nothing until it's done, and it waits when the service is busy. In a second window, with your environment on, the `fill` command of section 1 says how many files are left to send. If our results weren't in place yet, the run now uses them |
-| 7 | `KeyError: 'result'` from `layers`, or a `status` that isn't `Succeeded` in a saved run | The service gave no result after six tries. Is the mini called `gpt-5.4-mini`? Then repeat the command: only those files are sent again |
+| 7 | `KeyError: 'result'` from `layers`, all eight fields of one form wrong, or the reason `not analyzed` for a receipt | The service gave no result for that file after six tries. Is the mini called `gpt-5.4-mini`? Then repeat the command: only those files are sent again |
 | 8 | You changed an analyzer, and the results stay the same | They come from `.cu_cache`, and Project 3 needs that folder as it is. Set the variable `CU_CACHE` to another folder name, and try your change on one file, with `layers`: `forms` would send all 240 again |
 | 9 | The mini's or the embedding model's deployment, setup or cleanup stops with an error | See section 8 of the Setup Guide, and rows 1 to 3 of section 7 in Lab 2.2. For the embedding model, 20 units are enough |
 

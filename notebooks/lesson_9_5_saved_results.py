@@ -12,8 +12,9 @@ Resources/ says when:
 fill never replaces a result of yours, and you can run it as often as you like. It calls no model and costs nothing.
 
 Our results are in lesson_9_5_saved_results.json.gz, next to this script. They're from our run of December 21, 2026, as Azure
-returned them, without the ID of each request. Of prebuilt-read, we kept only the text of each receipt. The names and account
-digits in them are made up, like all data of Nexa Air. In .cu_cache/, each file of ours starts with "saved_by". Yours don't.
+returned them, except for two things: we left out the ID of each request, and a content warning on two receipts that list
+underwear. Of prebuilt-read, we kept only the text of each receipt. The names and account digits in them are made up, like all
+data of Nexa Air. In .cu_cache/, each file of ours starts with "saved_by". Yours don't.
 """
 import argparse
 import gzip

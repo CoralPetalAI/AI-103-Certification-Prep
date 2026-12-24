@@ -315,7 +315,7 @@ My answer: ________________________________________________________________
 
 ## 7. Clean up
 
-**Are you going on with this module in the next days?** Then keep all of it. Labs 9.2 to 9.4 use this index, and Lab 10.3 uses the container.
+**Are you going on with this module in the next days?** Then keep all of it. Labs 9.2 to 9.4 and Lab 9.6 use this index, and Lab 10.3 uses the container.
 Nothing here costs money by the hour. If your signature has run out by then, make a new one with the end of section 3.
 
 If you'd rather start fresh later, you can. Sections 2 to 4, `push` and a new setup bring everything back in half an hour, and `media_run.json`
