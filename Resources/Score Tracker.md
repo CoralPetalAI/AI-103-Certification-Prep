@@ -10,12 +10,12 @@
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lessons 12.2 to 12.7
 
 One tracker for all five mocks: a row of scores for each, and a list of misses. Type into the fields of the PDF and save it, or print it. If you
-prefer a spreadsheet, the same tables are in `Score Tracker - Scores.csv` and `Score Tracker - Misses.csv`. Excel, Google Sheets and Numbers open
-both, and so does any text editor.
+prefer a spreadsheet: `Score Tracker - Scores.csv` has the rows of sections 1 and 5, and `Score Tracker - Misses.csv` has a line for every question.
 
 ## 1. Your five rows
 
-Count your right answers in each domain. Every question counts all or nothing, so half right is a miss.
+Count your right answers in each domain. In our mocks, every question counts all or nothing, so half right is a miss.
+(Microsoft's exam gives a point for each right part of most multi-part questions.)
 The total is out of 50. Mocks 4 and 5 are the readiness mocks: there, the total decides.
 
 | # | Mock | Plan and manage | Generative AI and agents | Computer vision | Text analysis | Information extraction | Total |
@@ -26,13 +26,13 @@ The total is out of 50. Mocks 4 and 5 are the readiness mocks: there, the total 
 | 4 | **Mock 4** | ____ of 14 | ____ of 16 | ____ of 7 | ____ of 7 | ____ of 6 | ____ |
 | 5 | **Mock 5** | ____ of 14 | ____ of 16 | ____ of 7 | ____ of 6 | ____ of 7 | ____ |
 
-| # | Mock | Date | Minutes used | Total in percent (total x 2) | One thing to do differently next time |
+| # | Mock | Date | Minutes used | Percent (total x 2) | One thing to do differently next time |
 |---|---|---|---|---|---|
-| 1 | Mock 1 | ________ | ________ | ________ | ________ |
-| 2 | Mock 2 | ________ | ________ | ________ | ________ |
-| 3 | Mock 3 | ________ | ________ | ________ | ________ |
-| 4 | Mock 4 | ________ | ________ | ________ | ________ |
-| 5 | Mock 5 | ________ | ________ | ________ | ________ |
+| 1 | Mock 1 | ____________ | ____ | ____ | ____________________________ |
+| 2 | Mock 2 | ____________ | ____ | ____ | ____________________________ |
+| 3 | Mock 3 | ____________ | ____ | ____ | ____________________________ |
+| 4 | Mock 4 | ____________ | ____ | ____ | ____________________________ |
+| 5 | Mock 5 | ____________ | ____ | ____ | ____________________________ |
 
 Under the columns, you write what the rows tell you:
 
@@ -54,11 +54,14 @@ Under the columns, you write what the rows tell you:
   today:** a new loss.
 - **Before Mock 4:** first what stayed, with its other fix. Then, if you have fewer than 40, the other domains, most points lost first.
 - **In a domain of six or seven questions,** one answer moves your score by 14 points or more. So look at two rows before you call something a gap.
+- **In the CSV files:** put y or n beside each question, filter by mock and domain, and count. Does Excel show everything in one column? Then import the
+  file: Data > From Text/CSV, with the comma as delimiter. In a plain text editor, leave commas out of what you type.
 
 ## 2. Your misses
 
 For each miss, write down its question number, its lesson (the walkthrough names it), and its kind. If a lesson is on an earlier list too, put a
-star next to it: Lesson 12.4 starts with those. More than 16 misses? Print the page twice, or use `Score Tracker - Misses.csv`.
+star next to it: Lesson 12.4 starts with those. More than 16 misses? Save a second copy, print the page twice, or use
+`Score Tracker - Misses.csv`.
 
 | # | Kind | It means | Its cure (Lesson 12.4) | If it stays after Mock 3 (Lesson 12.5) |
 |---|---|---|---|---|
@@ -161,15 +164,16 @@ Your result shows the domain of each question. This table has the same by number
 
 ## 5. If you need a re-test
 
-Below 80% on Mock 4 or Mock 5, you review first (Lesson 12.4). No mock is left to check the result, so our final exam does it: new questions on
-each attempt. Two attempts **in a row** at 80% or more, and you book.
+- **Mock 4 is below 80%:** review first (Lesson 12.4), then take Mock 5. It's the last new mock you have.
+- **After Mock 5, one of the two is below 80%, or both are:** review again. No mock is left to check the result, so our final exam does it, after
+  Project 4: new questions on each attempt. Two attempts **in a row** at 80% or more, and you book.
 
 | # | Attempt | Date | Score (%) | 80% or more? |
 |---|---|---|---|---|
-| 1 | Final exam, attempt 1 | ________ | ________ | ________ |
-| 2 | Final exam, attempt 2 | ________ | ________ | ________ |
-| 3 | Final exam, attempt 3 | ________ | ________ | ________ |
-| 4 | Final exam, attempt 4 | ________ | ________ | ________ |
+| 1 | Final exam, attempt 1 | ____________ | ________ | ________ |
+| 2 | Final exam, attempt 2 | ____________ | ________ | ________ |
+| 3 | Final exam, attempt 3 | ____________ | ________ | ________ |
+| 4 | Final exam, attempt 4 | ____________ | ________ | ________ |
 
 This program prepares you for Microsoft's exam AI-103. Coral Petal AI is not affiliated with or endorsed by Microsoft.
 

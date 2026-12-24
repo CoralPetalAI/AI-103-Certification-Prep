@@ -15,7 +15,7 @@ Two free places from Microsoft to practice in, and when each one helps. Both lin
 
 | # | What | Link | Login | What it's for |
 |---|---|---|---|---|
-| 1 | **Exam sandbox** | [aka.ms/examdemo](https://aka.ms/examdemo) | No | The exam's own screens: every question style, the review screen, and the button for Microsoft Learn. It teaches the screens, not AI-103 |
+| 1 | **Exam sandbox** | [aka.ms/examdemo](https://aka.ms/examdemo) | No | The exam's own screens: the question styles, the review screen, and the buttons for Microsoft Learn and for a break. It teaches the screens, not AI-103 |
 | 2 | **Practice Assessment for AI-103**, on AI Skills Navigator | [aka.ms/AI103-PA](https://aka.ms/AI103-PA) | Yes | Microsoft's own practice questions for this exam, as often as you like |
 
 ## 2. In the sandbox: try each style with its technique

@@ -22,36 +22,26 @@ Tracker, and the Lesson List by Exam Objective. Type into the fields of the PDF 
 | 4 | Text analysis | ________ of 13 | ________ | ________ |
 | 5 | Information extraction | ________ of 13 | ________ | ________ |
 
-The "of" numbers are for Mocks 1 and 2 together. For another pair, add up the "of" numbers of its two rows.
+Section 3 of the tracker turns right answers into percent. The "of" numbers are for Mocks 1 and 2 together. For another pair, add up the "of" numbers of its two rows.
 
-1. **The gaps first:** every domain under 70% on both mocks, most points lost first. No gap? Then start with the most points lost.
+1. **The gaps first:** every domain under 70% on both mocks, most points lost first. No gap? Then start with the most points lost. A
+   tie? Either one first.
 2. **Then the domains that were high once and low once.**
 3. **Inside a domain,** begin with the lesson that's on two of your lists.
 
 ## 2. One block for each domain, in that order
 
-| # | Block 1 | Write here | Hours | Done |
-|---|---|---|---|---|
-| 1 | Domain | ________ |  |  |
-| 2 | The lesson I wrote down | ________ | ________ | ________ |
-| 3 | Its practice questions (Lesson 12.4) | ________ | ________ | ________ |
-| 4 | The module's quiz | ________ | ________ | ________ |
+Each line is one block. Fill in only the domains that you put in order, the first one first.
 
-| # | Block 2 | Write here | Hours | Done |
-|---|---|---|---|---|
-| 1 | Domain | ________ |  |  |
-| 2 | The lesson I wrote down | ________ | ________ | ________ |
-| 3 | Its practice questions (Lesson 12.4) | ________ | ________ | ________ |
-| 4 | The module's quiz | ________ | ________ | ________ |
+| # | Domain | The lesson I wrote down | Its practice questions (Lesson 12.4) | The module's quiz | Hours | Done |
+|---|---|---|---|---|---|---|
+| 1 | ______________________ | ____________ | __________ | __________ | ____ | ______ |
+| 2 | ______________________ | ____________ | __________ | __________ | ____ | ______ |
+| 3 | ______________________ | ____________ | __________ | __________ | ____ | ______ |
+| 4 | ______________________ | ____________ | __________ | __________ | ____ | ______ |
+| 5 | ______________________ | ____________ | __________ | __________ | ____ | ______ |
 
-| # | Block 3 | Write here | Hours | Done |
-|---|---|---|---|---|
-| 1 | Domain | ________ |  |  |
-| 2 | The lesson I wrote down | ________ | ________ | ________ |
-| 3 | Its practice questions (Lesson 12.4) | ________ | ________ | ________ |
-| 4 | The module's quiz | ________ | ________ | ________ |
-
-For misreads and timing, reading more won't help. Use a quiz as a timed set: 10 questions in 20 minutes.
+For misreads and timing, reading more won't help. Use a quiz as a timed set, 10 questions in 20 minutes:
 
 | # | Timed set | Which quiz | Right answers | Done |
 |---|---|---|---|---|
@@ -67,15 +57,15 @@ Fit the blocks into your five hours a week. Each mock with its walkthrough takes
 
 | # | What | Starts on | Ready when |
 |---|---|---|---|
-| 1 | The blocks above | ________ | Every line says done |
-| 2 | Mock 3, with its walkthrough | ________ | The last block is done |
-| 3 | Mock 4, with its walkthrough | ________ | What stayed got its other fix |
-| 4 | Mock 5, with its walkthrough | ________ | A day off after Mock 4, and no open block |
-| 5 | My booking week (from Lesson 1.3) | ________ | 80% or more on Mock 4 **and** on Mock 5 |
+| 1 | The blocks above | ____________ | Every line you filled in says done |
+| 2 | Mock 3, with its walkthrough | ____________ | The last block is done |
+| 3 | Mock 4, with its walkthrough | ____________ | What stayed got its other fix |
+| 4 | Mock 5, with its walkthrough | ____________ | A day off after Mock 4, and no open block |
+| 5 | My booking week (from Lesson 1.3) | ____________ | 80% or more on Mock 4 **and** on Mock 5 |
 
 If the mocks don't fit before your booking week, move the booking week, not the mocks.
 
-**Below 80% on Mock 4 or Mock 5?** Fill in a new sheet with your new rows. The method stays the same.
+**Below 80% on Mock 4 or Mock 5?** Fill in a new sheet with your last two rows. The method stays the same.
 
 This program prepares you for Microsoft's exam AI-103. Coral Petal AI is not affiliated with or endorsed by Microsoft.
 

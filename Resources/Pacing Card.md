@@ -36,7 +36,8 @@ the numbers of questions, because Microsoft doesn't publish how many your exam h
 
 ## 2. For another number of questions
 
-The opening pages of the exam tell you how many questions you have. The four minutes stay. Only the targets move:
+Microsoft says that most of its exams have 40 to 60 questions. The opening pages of yours tell you the number. The four minutes stay. Only the
+targets move, rounded to a whole question:
 
 | # | Minute | Target | Example: 50 main questions | Mine |
 |---|---|---|---|---|
