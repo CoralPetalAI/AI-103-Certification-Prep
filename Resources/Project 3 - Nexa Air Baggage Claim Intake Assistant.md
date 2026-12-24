@@ -29,9 +29,9 @@ you there. Lesson P3.2 explains the approach. There are no results in here, beca
 | 13 | [If something goes wrong](#13-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran our own solution on December 22, 2026, on a Mac. We tested the starter on December 23, 2026, with a stand-in that gives our saved
-> answers back, not with live Azure services. We haven't tried this project on a Windows or Linux computer. So your screen may differ from
-> the words here. If a step stops, look in section 13 first, then ask the Petal Agent or your instructor.
+> We ran our own solution on December 22, 2026, on a Mac. On December 24, we filled in the starter from this brief alone and ran every step
+> on live Azure services. We haven't tried this project on a Windows or Linux computer. So your screen may differ from the words here. If a
+> step stops, look in section 13 first, then ask the Petal Agent or your instructor.
 
 ## 1. The request
 
@@ -105,6 +105,7 @@ in `RESULTS`, near the top of the starter.
 | 2 | The claim fields of the baggage calls, on the mini | Less than 1 cent | 4 |
 | 3 | The personal-data check on the forms and the baggage calls | About 25 cents | 5 |
 
+The photos took us 15 minutes, the personal data up to six, and the calls about one. You see a line for each finished one.
 Every answer is saved, so a second run costs nothing. You can write steps 1, 2 and 6 without Azure.
 
 Open a terminal in the root of your fork, and switch your environment on:
