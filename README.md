@@ -115,7 +115,8 @@ AI-103 - Developing AI Apps and Agents on Azure - Course Structure.pdf
 generate_data.py              builds the Nexa Air data into Datasets/ and adds the media pack
 validate_data.py              checks your data matches everyone else's
 requirements.txt              pinned packages
-Resources/                    the setup guide, the study plan template, the lab guides and the project briefs (Markdown and PDF)
+Resources/                    the setup guide, the study plan template, the lab guides, the project briefs, and the pages for
+                             the exam (Module 12): pacing card, score tracker, lesson list, study plan, checklist (Markdown and PDF)
 labs/lab_env.py               checks your tools, creates your budget and lab, and cleans up (Lesson 1.4)
 notebooks/                    the lesson scripts, starting with the first look at the data (Lesson 1.5)
 nexa_air_api/, nexa_air_mcp.py  Nexa Air's mock booking API and its MCP server, the tools of Module 5's agents (Lessons 5.1 and 5.3)
