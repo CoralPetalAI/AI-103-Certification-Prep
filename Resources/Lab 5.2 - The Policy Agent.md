@@ -23,9 +23,8 @@ it says so. Our run cost less than three cents of tokens, and you do two to four
 | 7 | [If something goes wrong](#7-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We built the store and ran both chats with this script on December 19, 2026, on a Mac, in a project of our own. We haven't asked the
-> agent the question of section 4. We only searched the policies for an answer, as you do there, and found none. We haven't run
-> anything on Windows or Linux.
+> We built the store and ran both chats with this script on December 19, 2026, on a Mac, in a project of our own. On December 23, we
+> asked the agent the question of section 4 too. We haven't run anything on Windows or Linux.
 
 ## 1. Before you start
 
@@ -97,7 +96,7 @@ Every command in this lab is one line. If you're reading the PDF, copy the long 
 ## 2. Build the store
 
 This uploads the eleven current pages of the policy library, without the old FAQ, to one vector store. Run it once: `store.json`
-remembers only the last store you built.
+remembers only the last store you built. It can take a minute or two.
 
 ```bash
 python notebooks/lesson_5_2_policy_agent.py build-store --save store.json
