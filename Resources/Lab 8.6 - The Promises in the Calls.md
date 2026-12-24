@@ -26,7 +26,9 @@ every answer has one shape. This lab costs about $1.15.
 
 > [!NOTE]
 > We ran every step of this lab on December 21 and 22, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come from
-> those runs. A model's answers change from run to run, so yours will differ. We tried the commands on a Mac only, not on Windows or Linux.
+> those runs. On December 24, we ran sections 2 to 6 again with these commands. Reading flagged the same eight calls. Listening flagged three,
+> with 19 answers in prose, and then seven with the tool. A model's answers change from run to run, so yours will differ. We tried the
+> commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -119,7 +121,8 @@ Every command in this lab is one line. If you're reading the PDF, copy the long 
 
 ## 2. Transcribe the forty calls
 
-Each request sends one call and four candidate languages. The service finds out which one is spoken, and tells the speakers apart:
+Each request sends one call and four candidate languages. The service finds out which one is spoken, and tells the speakers apart.
+It took us about three minutes:
 
 ```bash
 python notebooks/lesson_8_6_audio_reasoning.py transcribe --save run_transcripts.json
@@ -177,7 +180,7 @@ My answer: ________________________________________________________________
 ## 4. Review them by listening
 
 Now the model hears the recordings itself, and nobody makes a transcript. That's one Voice Live session for each call, one after the other, so
-give it time. A line for each call shows you how far it is. If a session drops, the script tries that call again:
+it took us about seven minutes. A line for each call shows you how far it is. If a session drops, the script tries that call again:
 
 ```bash
 python notebooks/lesson_8_6_audio_reasoning.py listen --save run_listen.json
@@ -202,7 +205,7 @@ My answer: ________________________________________________________________
 ## 5. Translate the sixteen calls, two ways
 
 First, Speech translation hears each recording and writes English. Then the mini translates your transcripts, with the prompt from Lab 8.3.
-Nothing moves on the screen while a call is being heard:
+Nothing moves on the screen while a call is being heard. It took us about four minutes:
 
 ```bash
 python notebooks/lesson_8_6_audio_reasoning.py translate run_transcripts.json --save run_translate.json
@@ -283,11 +286,12 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 3 | `FileNotFoundError` with `Datasets/media/calls`, with `ffmpeg`, or `The system cannot find the file specified` | See rows 3 and 5 of section 8 in Lab 8.5 |
 | 4 | `retry` and a number after a call | The session dropped, and the script tries that call again, up to three times. You have nothing to do |
 | 5 | `Voice Live failed three times` | The run stops there, and nothing is saved. Read the reason in the `retry` lines above it. Code 401 or 403: see row 7 of section 8 in Lab 8.5. Otherwise, wait ten minutes and run it again: you pay for the calls again |
-| 6 | `RuntimeError` from `translate`, with `Authentication` or a code | Your role isn't active yet, or `<name>` in the endpoint is wrong. Wait ten minutes after setup, then run the command again |
+| 6 | `RuntimeError` from `translate`, with `Connection failed`, `Authentication` or a code | Your role isn't active yet, or `<name>` in the endpoint is wrong. Wait ten minutes after setup, then run the command again |
 | 7 | An error that names `Microsoft.CognitiveServices.Speech.core`, with `import azure.cognitiveservices.speech` above it | The Speech SDK can't start. Section 1 has Microsoft's pages for Windows and Linux |
 | 8 | `ValueError` or `FileNotFoundError` with `run_transcripts.json` | Run section 2 first, to its end |
 | 9 | The deployment fails with `InsufficientQuota`, or with a message about the model's version | See rows 1 to 3 of section 7 in Lab 2.2 |
-| 10 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 10 | In section 2, a call has no language, only `-`, and `speakers: 0` | The service sent an answer without words, three times in a row. Run the first command of section 2 again, for 15 cents. Sections 3 and 5 and Project 3 need every call |
+| 11 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

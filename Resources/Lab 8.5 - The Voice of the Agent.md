@@ -26,7 +26,8 @@ it. This lab costs about eleven cents, and it needs no model deployment.
 
 > [!NOTE]
 > We ran the calls to Azure Speech and Voice Live once each, on December 19 and 21, 2026, on a Mac, in a project of our own. The numbers
-> under "ours" come from those runs. We tried the commands on a Mac only, not on Windows or Linux.
+> under "ours" come from those runs. On December 24, we ran sections 2 to 6 again with these commands. The words of the transcripts
+> and all scores were the same, and the agent said something else each time. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -94,7 +95,7 @@ export FOUNDRY_PROJECT_ENDPOINT="<projectEndpoint>"
 |---|---|---|---|
 | 1 | Fast transcription | 0.36 for an hour of audio | 9.2 cents, for 7.7 minutes twice |
 | 2 | Text to speech, neural voice | 15.00 for a million characters | Half a cent |
-| 3 | Voice Live, Standard, with Azure speech in and out | At most 0.026 in and 0.048 out for a thousand tokens | One cent |
+| 3 | Voice Live, Standard, with Azure speech in and out | At most 0.026 in and 0.048 out for a thousand tokens | One to three cents a turn |
 
 You pay again whenever you run one of these commands. Nothing costs money while it's idle.
 
@@ -195,15 +196,15 @@ python notebooks/lesson_8_5_voice_agent.py voice --transcripts run_transcribe.js
 python -c "import json; r = json.load(open('run_voice.json', encoding='utf-8')); [print(k.ljust(20), r[k]) for k in ('turn_seconds', 'heard', 'said', 'reply_audio_seconds', 'status')]"
 ```
 
-Play `notebooks/voice_live_reply.wav`. The model writes its own words, so yours can differ. Run it three times and compare. That's three
-cents:
+Play `notebooks/voice_live_reply.wav`. The model writes its own words, so yours can differ. Run it three times and compare. A short answer
+costs one cent, and 20 seconds of talking cost more than two:
 
 | # | What to check | Ours | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|---|---|
 | 1 | Flight, city and date heard right | Yes | ________ | ________ | ________ |
 | 2 | Asks for the booking reference | Yes | ________ | ________ | ________ |
 | 3 | Promises something | No | ________ | ________ | ________ |
-| 4 | Seconds of audio | 4.33 | ________ | ________ | ________ |
+| 4 | Seconds of audio | 4.33, and on December 24 between 4 and 22 | ________ | ________ | ________ |
 
 The instructions forbid a promise. What else would you put between this agent and a real traveler?
 
@@ -246,7 +247,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 4 | `FileNotFoundError` with `run_transcribe.json` or `run_transcribe_phrases.json` | Run both commands of section 2 first. If `notebooks` is in the path, your command needs `--transcripts` and `--phrase-run`, as printed |
 | 5 | `FileNotFoundError` with `ffmpeg`, or `The system cannot find the file specified` | ffmpeg isn't installed, or this terminal was open before you installed it. Open a new one |
 | 6 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait ten minutes after setup, then run the command again |
-| 7 | Only `voice` stops with code 401 or 403 | Microsoft's page on Voice Live names a second role, **Cognitive Services User**. The command under this table gives it to you. Then wait ten minutes |
+| 7 | Only `voice` stops with code 401 or 403 | **Foundry User** was enough for us on December 24. If it still isn't for you ten minutes after setup: Microsoft's page on Voice Live names a second role, **Cognitive Services User**. The command under this table gives it to you. Then wait ten minutes again |
 | 8 | `CERTIFICATE_VERIFY_FAILED` | The script brings its own certificates, unless `SSL_CERT_FILE` is already set in your terminal. Open a new terminal without it |
 | 9 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
