@@ -1,0 +1,8 @@
+{
+  "properties": {
+    "category": "CognitiveSearch",
+    "target": "https://<your-search-service>.search.windows.net",
+    "authType": "ApiKey",
+    "credentials": { "key": "<your admin key>" }
+  }
+}
