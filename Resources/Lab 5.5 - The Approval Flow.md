@@ -26,8 +26,7 @@ the advisor's limit, and watch what happens when the booking system keeps failin
 
 > [!NOTE]
 > We ran the rebooking, the refund, the run around the agent and the chaos profile with this script on December 20, 2026, on a Mac, in
-> a project of our own. We tested your own yes or no of section 5 with a stand-in for the model: we haven't refused a proposal with a
-> real one. We haven't run anything on Windows or Linux.
+> a project of our own. On December 23, we refused a proposal too, as in section 5. We haven't run anything on Windows or Linux.
 
 ## 1. Before you start
 

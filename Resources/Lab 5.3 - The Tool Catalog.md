@@ -26,11 +26,9 @@ extras let Foundry run the tools itself: the API and its MCP server in Azure, an
 | 10 | [If something goes wrong](#10-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran sections 3 to 6 on December 19, 2026, on a Mac, and the agents of sections 7 and 8 on December 21 and 23, in a project of our
-> own. `azd up`, the checks of 7.2 and `azd down` ran on December 23, from a clean copy of these files. Four things we
-> haven't run. Your corrected `local_time()` with a real model: we tested it with a stand-in. The commands of 7.3 and 7.4 as they stand
-> here: our agents called an app that we had deployed with the Azure CLI. The sign-in without a key in section 8: it follows Microsoft
-> Learn, and our run used a key. And anything on Windows or Linux.
+> We ran sections 3 to 6 on December 19, 2026, on a Mac, in a project of our own. On December 23, we ran your corrected `local_time()`
+> and sections 7 and 8, with the commands as they stand here, from a clean copy of these files. We haven't run anything on Windows or
+> Linux.
 
 ## 1. What it costs
 
@@ -348,6 +346,9 @@ First the API, as an OpenAPI tool:
 python notebooks/lesson_5_3_tool_catalog.py openapi-agent --url <address> --connection nexa-air-api --save openapi_run.json
 ```
 
+Does the reply only say that it will check, with nothing but `message` in the brackets? Then the agent didn't call the tool. Run it
+again: that happened in one of our six runs.
+
 Then the MCP server. The traveler picks a flight, and the run stops for an approval. In the script, `approve()` always says yes. Make
 it ask you: replace its last line, `return True`, with this one:
 
@@ -359,8 +360,9 @@ it ask you: replace its last line, `return True`, with this one:
 python notebooks/lesson_5_3_tool_catalog.py mcp-agent --url <address> --connection nexa-air-mcp --save mcp_run.json
 ```
 
-Run it twice, once with `y` and once with `n`. Under each message, you see what the service did. With `y`, what's the status of the approval?
-And with `n`, what does the agent tell the traveler?
+Run it twice, once with `y` and once with `n`. If it asks a second time, give the same answer again. Under each message, you see what
+the service did. After the run with `y`, open `mcp_run.json`, because the next run replaces it, and find the answer of
+`request_approval`: what's the status of the approval? And with `n`, what does the agent tell the traveler? Is it true?
 
 With `y`: ____________________. With `n`: ________________________________________________.
 
@@ -397,11 +399,12 @@ If all is well, delete it:
 azd down
 ```
 
-azd prints the group's name and what's in it, and then `Total resources to delete: 5`. Those are your four, and the group itself. Read
-the name once more. The question at the end has No as its answer if you only press Enter, so type `y`.
+azd prints the group's name and three of your four resources, without the identity. Then it says `Total resources to delete: 5`: all
+four, and the group itself. Read the name once more. The question at the end has No as its answer if you only press Enter, so type `y`.
 
-The app and the registry go quickly. The Container Apps environment goes last, and takes much longer: `azd down` took about 26 minutes in
-our run on December 23. Leave the window open until azd is done. Then this must print `false`:
+The app and the registry go quickly. The Container Apps environment goes last, and takes much longer: `azd down` took about 25 minutes
+in both our runs on December 23. Leave the window open until its last line says `SUCCESS: Your application was removed from Azure`.
+Then this must print `false`:
 
 ```bash
 az group exists -n rg-nexa-air-tools
@@ -415,19 +418,10 @@ still in it.
 You need the index of Lab 4.3 and its search service. You deleted both that day, so build them again: do sections 3 and 4 of Lab 4.3, and come
 back. **From then on, the service costs $0.101 an hour.**
 
-**Step 1, four roles.** This time it's not you who searches, but Foundry. Your Foundry resource has an identity of its own, and so does
-your project in it. Microsoft's pages don't agree on which of the two signs in to the search service, so give both the same two roles.
-First the resource. Run these one after the other:
-
-```bash
-az role assignment create --assignee-object-id $(az cognitiveservices account show -g rg-ai103-lab -n <name> --query identity.principalId --output tsv) --assignee-principal-type ServicePrincipal --role "Search Index Data Contributor" --scope $(az search service show -g rg-ai103-lab -n <name>-search --query id --output tsv)
-```
-
-```bash
-az role assignment create --assignee-object-id $(az cognitiveservices account show -g rg-ai103-lab -n <name> --query identity.principalId --output tsv) --assignee-principal-type ServicePrincipal --role "Search Service Contributor" --scope $(az search service show -g rg-ai103-lab -n <name>-search --query id --output tsv)
-```
-
-Then the project, with the same two roles:
+**Step 1, two roles.** This time it's not you who searches, but Foundry. It signs in to the search service with the identity of your
+project, so that identity needs the same two roles as you. Some of Microsoft's pages name the identity of your Foundry resource
+instead. We tried each one alone: with the roles on the resource, the search was refused, and with the roles on the project, it worked.
+Run these one after the other:
 
 ```bash
 az role assignment create --assignee-object-id $(az cognitiveservices account project show -g rg-ai103-lab -n <name> --project-name nexa-air-lab --query identity.principalId --output tsv) --assignee-principal-type ServicePrincipal --role "Search Index Data Contributor" --scope $(az search service show -g rg-ai103-lab -n <name>-search --query id --output tsv)
@@ -472,7 +466,7 @@ az cognitiveservices account project connection delete -g rg-ai103-lab -n <name>
 ```
 
 Then the index and the service, as in section 8 of Lab 4.3: list the services, delete yours by its full ID, and list them again. The
-four roles go with it.
+two roles go with it.
 
 ## 9. Clean up
 
@@ -505,11 +499,11 @@ or `crnexaair`, that's section 7: do 7.6 now.
 | 7 | The agent of 7.4 says that it can't look the flight up | Ask for `/health` again, then run the command again: the app may have been asleep. If it still fails, compare the address (7.5) and the key in both files (7.3) |
 | 8 | `ResourceNotFoundError` from one of the agents in 7.4 or section 8 | The name after `--connection` isn't in your project. List the connections, as in 7.3 |
 | 9 | The app is in `rg-ai103-lab` after all | Don't run `azd down`. Clean up with section 9: it deletes the whole lab, the app too |
-| 10 | `search-agent` stops with an error about access, or finds nothing | The roles of step 1 may need ten minutes. Did you run all four commands? Then check the address in `search_connection.json` |
+| 10 | `search-agent` stops with "A user error occurred while executing a tool call", or finds nothing | Foundry probably can't get into your search service. The roles of step 1 may need ten minutes. Did you run both? Then check the address in `search_connection.json` |
 | 11 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 12 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
-| 13 | `All connection attempts failed`, or `MCPError`, from `mcp-local` | The MCP server wasn't ready after four seconds. Run the command again. Does it still fail? Then another program is using port 8051: stop that one first |
-| 14 | `environment already exists` from `azd env new` | You've done section 7 before. Is everything from that day deleted, as in 7.6? Then run `azd env remove nexa-air-tools`, answer with `y`, and run `azd env new` again |
+| 13 | `All connection attempts failed`, or `MCPError`, from `mcp-local` | The MCP server wasn't ready in time. Try again. Still the same? Then stop the program that uses port 8051 |
+| 14 | `environment already exists` from `azd env new` | You've done section 7 before. Is all of it deleted (7.6)? Then run `azd env remove nexa-air-tools`, answer with `y`, and run `azd env new` again |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 
