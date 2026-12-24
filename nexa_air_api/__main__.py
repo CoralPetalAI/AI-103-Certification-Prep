@@ -1,7 +1,9 @@
 """Start the mock booking API: python -m nexa_air_api [--clock 2026-12-22T14:00Z] [--faults off|lesson|chaos]
-[--port 8050] [--audit nexa_air_api_audit.jsonl] [--with notices] [--with claims].
+[--port 8050] [--audit nexa_air_api_audit.jsonl] [--with notices] [--with claims]
+[--with governance [--revoke IDENTITY:API:SCOPE] [--disable IDENTITY]].
 Run it from the root of your fork, after `python generate_data.py`. It keeps this terminal window until Ctrl+C.
-claims is the draft-claim store (Project 3). One more --with part gets its file later: governance, in Lesson 11.4.
+notices are the station notices of Lab 11.1, claims is the draft-claim store of Project 3, and governance holds the scoped tokens, the
+crew roster and flight operations of Lab 11.4.
 """
 import argparse
 
