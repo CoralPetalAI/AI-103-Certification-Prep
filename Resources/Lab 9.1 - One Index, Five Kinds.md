@@ -180,7 +180,8 @@ $env:SEARCH_BLOB_CONNECTION = "ContainerSharedAccessUri=https://<your-storage>.b
 export SEARCH_BLOB_CONNECTION="ContainerSharedAccessUri=https://<your-storage>.blob.core.windows.net/m9-search-content?$(az storage container generate-sas --account-name <your-storage> -n m9-search-content --permissions rl --expiry <expiry> --https-only --auth-mode login --as-user --output tsv);"
 ```
 
-This checks that the signature is in there, without printing it. It should say `True`:
+This checks that the signature is in there, without printing it. It should say `True`. If it says `False`, the command above has printed an error,
+and section 8 has it:
 
 ```bash
 python -c "import os; print('sig=' in os.environ['SEARCH_BLOB_CONNECTION'])"
@@ -213,6 +214,8 @@ python -c "import json; r = json.load(open('indexer_run.json', encoding='utf-8')
 | 3 | How long it took | 49 seconds | ________________ |
 | 4 | Policy documents in the index | 36 | ________________ |
 | 5 | Maintenance documents in the index | 60 | ________________ |
+
+Does your run say something other than `success`? Open `indexer_run.json`: `errorMessage` says why.
 
 > [!IMPORTANT]
 > Keep `indexer_run.json` in the root of your fork. It also has a list called `warnings`, and Lab 9.3 opens it.
@@ -306,7 +309,7 @@ python -c "import json; r = json.load(open('first_search.json', encoding='utf-8'
 | 1 | The first three, of every kind | `MX-041.pdf`, `CLIP-1.mp4 segment 3`, `CALL-08.mp3` | ________________________________ |
 | 2 | With the filter, the clip and its second | `CLIP-1.mp4 segment 3`, 19.16 | ________________________________ |
 
-Play the clip from that second. Is it the right place?
+Play the clip, `Datasets/media/clips/CLIP-1.mp4`, from that second. Is it the right place?
 
 My answer: ________________________________________________________________
 
@@ -339,11 +342,11 @@ your three objects in it are gone.
 | 1 | `No module named`, `can't open file`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1, 3 and 4 of section 8 in Lab 4.1 |
 | 2 | `KeyError` with `STORAGE_ACCOUNT_URL`, `SEARCH_ENDPOINT` or `SEARCH_ADMIN_KEY` | The variable isn't set in this terminal window. See sections 2 and 3 |
 | 3 | `KeyError: 'AZURE_STORAGE_CONNECTION_STRING'` from `create` | It's `SEARCH_BLOB_CONNECTION` that isn't set. See the end of section 3 |
-| 4 | `AuthorizationPermissionMismatch` from `upload` or from the signature | Your storage role isn't active yet. Wait up to ten minutes |
+| 4 | `AuthorizationPermissionMismatch` from `upload`, or `You do not have the required permissions` from the signature | Your storage role isn't active yet. Wait up to ten minutes. The keys of your storage account are off, so `--auth-mode key` doesn't help |
 | 5 | `uploaded 0 files`, or `FileNotFoundError` with `Datasets` in the path | The data or the media isn't there. Run `python generate_data.py` in the root of your fork |
 | 6 | The search service can't be created in East US 2, for example `InsufficientResourcesAvailable` | The region is full, as it was for us on December 21. Use `-l eastus`. The rest stays the same |
 | 7 | `401` or `403` with `/datasources/` or `/indexes/` in the line | The admin key is missing, or it belongs to another service. Set both search variables again |
-| 8 | `Credentials provided in the connection string are invalid or have expired` | Make a new signature with the end of section 3, run `cleanup`, and then `create` |
+| 8 | `Credentials provided in the connection string are invalid or have expired` | Make a new signature with the end of section 3, run `cleanup`, and then `create`. That empties the index, so if you had already done the `push` of section 5, do it again |
 | 9 | `HTTPError: 401` or `403` from `analyze` | Your **Foundry User** role isn't active yet. Wait at least five minutes after setup has given it to you |
 | 10 | `HTTPError: 400` or `404` from `analyze`, or `Failed` in the line of every file | Check that your deployment is called `gpt-5.4-mini`, and run `defaults` again |
 | 11 | `KeyError: 'contents'` from `push`, or fewer than 52 succeeded | A file didn't make it. Run `analyze` once more, for another 20 cents |

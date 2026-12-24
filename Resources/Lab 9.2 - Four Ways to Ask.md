@@ -61,6 +61,9 @@ az search service list -g rg-ai103-lab --query "[].name" --output tsv
 **Is it gone?** Then you've cleaned up since Lab 9.1. Do sections 1 to 6 of that lab again, but skip `analyze`: `push` takes your saved
 `media_run.json`, so you don't pay for the photos, calls and clips again.
 
+**Is your Free service in another group?** Then this list doesn't show it, but it's still there. In the first command with `admin-key` below, put
+its group in the place of `rg-ai103-lab`.
+
 This lab needs a model that turns text into numbers. If you still have its deployment from an earlier lab, skip this. Your `<name>` is what
 `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints:
 
@@ -206,8 +209,8 @@ python notebooks/lesson_9_2_evaluate.py --save eval_run.json
 | 3 | hybrid | 0.444 | ________ | 0.570 | ________ |
 | 4 | semantic | 0.389 | ________ | 0.548 | ________ |
 
-Small gaps are normal, because the photos and calls in your index have other words than ours. This prints the questions that only the
-keywords got right, and the usual time of each mode in milliseconds:
+Small gaps are normal, because the photos and calls in your index have other words than ours. This prints the questions where the
+keywords found the best document and the vectors missed it, and the usual time of each mode in milliseconds:
 
 ```bash
 python -c "import json; r = json.load(open('eval_run.json', encoding='utf-8')); print([e['query'] for e in r['keyword_wins']['examples']], r['latency_ms'])"

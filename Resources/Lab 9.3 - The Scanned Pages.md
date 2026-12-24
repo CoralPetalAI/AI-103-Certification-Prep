@@ -62,6 +62,9 @@ az storage account list -g rg-ai103-lab --query "[].name" --output tsv
 **Are they gone?** Then you've cleaned up since Lab 9.1. Do its sections 1 to 4 again. They cost next to nothing, and this lab doesn't need the
 photos, calls and clips.
 
+**Is your Free service in another group?** Then this list doesn't show it, but it's still there. In the first command with `admin-key` below, put
+its group in the place of `rg-ai103-lab`.
+
 What it costs, in US dollars. We read these prices on Azure's price list for East US 2 on December 23, 2026. Today's are on the pricing pages
 for [Azure AI Search](https://azure.microsoft.com/pricing/details/search/) and
 [Azure OpenAI](https://azure.microsoft.com/pricing/details/azure-openai/):
@@ -119,7 +122,8 @@ $env:SEARCH_BLOB_CONNECTION = "ContainerSharedAccessUri=https://<your-storage>.b
 export SEARCH_BLOB_CONNECTION="ContainerSharedAccessUri=https://<your-storage>.blob.core.windows.net/m9-search-content?$(az storage container generate-sas --account-name <your-storage> -n m9-search-content --permissions rl --expiry <expiry> --https-only --auth-mode login --as-user --output tsv);"
 ```
 
-This checks that the signature is in there, without printing it. It should say `True`:
+This checks that the signature is in there, without printing it. It should say `True`. If it says `False`, the command above has printed an error,
+and section 8 has it:
 
 ```bash
 python -c "import os; print('sig=' in os.environ['SEARCH_BLOB_CONNECTION'])"
@@ -142,7 +146,7 @@ python notebooks/lesson_9_3_find_empty.py --save empty_docs.json
 | 3 | `empty_by_type`: what kind of files they are | All `.png` | ________________ |
 | 4 | `only_empty_count`: questions that only an empty document could answer, of 50 | 15 | ________ |
 
-Your indexer told you on the first day. Open the envelope from Lab 9.1:
+Your indexer told you on the first day. Open the list of warnings that you kept in Lab 9.1:
 
 ```bash
 python -c "import json; w = json.load(open('indexer_run.json', encoding='utf-8'))['warnings']; print(len(w), 'warnings, for example', w[0]['name'], '|', w[0]['details'])"
@@ -220,8 +224,8 @@ My guess: ________________________________________________________________
 
 ## 5. Add the OCR indexer, and score again
 
-`create` without the option starts over with an empty index and two indexers: one for the PDF files, and one that reads the scanned pages. Run it
-once today, because OCR is free for 20 documents a day, and you have 18:
+`create` without the option starts over with an empty index, and this time it builds the OCR indexer, too. Run it once today, because OCR is free
+for 20 documents a day, and you have 18:
 
 ```bash
 python notebooks/lesson_9_3_skillset.py create
@@ -336,10 +340,10 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 2 | `KeyError` with the name of a variable | It isn't set in this terminal window. See section 1, and section 3 for the Basic service |
 | 3 | `HTTPError: 404` from `lesson_9_3_find_empty.py` | The index `nexa-ops` isn't on this service. `SEARCH_ENDPOINT` must be your Free service in section 2 |
 | 4 | `FileNotFoundError` with `indexer_run.json` | You didn't save it in Lab 9.1. `python notebooks/lesson_9_1_ingest.py status --save indexer_run.json` gets the last run again. It has the warnings only if that run read all the files |
-| 5 | `AuthorizationPermissionMismatch` when you make the signature | You need the role **Storage Blob Data Contributor** on the storage account, from section 2 of Lab 9.1. It can take ten minutes |
-| 6 | `Credentials provided in the connection string are invalid or have expired` | Make a new signature with section 1, then run `create` again |
-| 7 | `401` or `403` with `/datasources/` or `/indexes/` in the line | The admin key belongs to another service. Set both variables of section 3 again |
-| 8 | Errors about the skill `embed` in `status`, or `400` from `eval` | The role of the service's identity isn't active yet, or `OPENAI_ENDPOINT` is wrong. Wait up to ten minutes, and run `create` again |
+| 5 | `You do not have the required permissions` when you make the signature | You need the role **Storage Blob Data Contributor** on the storage account, from section 2 of Lab 9.1. It can take ten minutes. The keys of the account are off, so `--auth-mode key` doesn't help |
+| 6 | `Credentials provided in the connection string are invalid or have expired` | Make a new signature with section 1, then run `create` again. In section 4, that's `create --no-ocr` |
+| 7 | `401` or `403` with `/datasources/` or `/indexes/` in the line | The admin key belongs to another service. Set both search variables again: in section 2 to your Free service, from section 3 on to the Basic one |
+| 8 | Errors about the skill `embed` in `status`, or `400` from `eval` | The role of the service's identity isn't active yet, or `OPENAI_ENDPOINT` is wrong. Wait up to ten minutes, and run `create` again. In section 4, that's `create --no-ocr` |
 | 9 | `free skillset execution quota has been reached` | Your OCR indexer has read 20 documents today. Microsoft's page says that a reset starts the count again: `python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_9_3_skillset as s; s.call('POST', '/indexers/nexa-mx-ocr/reset'); s.call('POST', '/indexers/nexa-mx-ocr/run', ok=(202, 204))"`. We haven't needed it. Otherwise delete the service, and go on tomorrow |
 | 10 | Your recall with OCR is far below ours | Look at `documents_with_chunks` in `ingest_run.json`. If it's under 60, the OCR indexer didn't finish. Run `status`, then `eval` again |
 | 11 | `Address already in use`, or an error with port 7071 | Another program uses the port of the skill, perhaps your own `serve`. Stop it with `Ctrl+C` |

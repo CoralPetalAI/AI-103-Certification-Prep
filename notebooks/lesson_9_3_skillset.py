@@ -21,11 +21,9 @@ It reads these variables:
                                         text-embedding-3-small
     SEARCH_BLOB_CONNECTION              how the data source connects to your container, as in Lab 9.1
 
-Cost: the free allowance is 20 documents per indexer per day for a skillset with a billable skill such as OCR, and it
-counts every document that passes through, images or not. So the 42 PDFs go through a text indexer with no billable
-skill, and only the 18 scanned pages through the OCR indexer. Text Split and Text Merge are free, the embedding skill
-bills your model by the token, and image extraction is billed by the search service, about $1 for a thousand images.
-The Basic service itself costs money every hour, used or not.
+Cost: OCR is free for a small number of documents a day. Text Split and Text Merge are free, the embedding skill bills
+your model by the token, and image extraction is billed by the search service, about $1 for a thousand images. The
+Basic service itself costs money every hour, used or not.
 """
 import argparse
 import csv
@@ -42,8 +40,8 @@ import requests
 API = "api-version=2026-10-01"
 CONTAINER = "m9-search-content"
 NAMES = {"datasource": "nexa-mx-blob", "index": "nexa-mx-chunks"}
-# two indexers into one chunk index: free text extraction for the PDFs, OCR only for the scanned pages, because the
-# free allowance counts every document that passes through a skillset with a billable skill (20 a day per indexer)
+# two flows into one chunk index, each with an indexer and a skillset of its own: `create` builds both of them, and
+# `create --no-ocr` builds the text flow only
 FLOWS = {"text": {"indexer": "nexa-mx-text", "skillset": "nexa-mx-text-skills"},
          "ocr": {"indexer": "nexa-mx-ocr", "skillset": "nexa-mx-ocr-skills"}}
 EMBED_MODEL = "text-embedding-3-small"
