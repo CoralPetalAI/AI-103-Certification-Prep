@@ -233,8 +233,12 @@ My answer: ________________________________________________________________
 
 ## 6. Fix the prose answers with a tool
 
-Read `REVIEW_TOOL` in the script, and the lines in `listen_turn` that start with `if tool:`. The session gets one function, its parameters are
-the schema from section 3, and calling it is required. Listen to all forty calls again:
+Read `REVIEW_TOOL` in the script, and the lines in `listen_turn` that start with `if tool:`. They add two settings to the session. What do
+you expect each one to change in the answers?
+
+My guess: ________________________________________________________________
+
+Listen to all forty calls again:
 
 ```bash
 python notebooks/lesson_8_6_audio_reasoning.py listen --tool --save run_listen_tool.json

@@ -13,7 +13,7 @@ Speech SDK packages are in requirements.txt:
     python notebooks/lesson_8_6_audio_reasoning.py listen --save run_listen.json            # audio in, no transcript
     python notebooks/lesson_8_6_audio_reasoning.py translate run_transcripts.json --save run_translate.json
     python notebooks/lesson_8_6_audio_reasoning.py score run_promises.json run_listen.json run_translate.json
-    python notebooks/lesson_8_6_audio_reasoning.py listen --tool --save run_listen_tool.json   # step 4: a required tool
+    python notebooks/lesson_8_6_audio_reasoning.py listen --tool --save run_listen_tool.json   # section 6 of the lab
 
 transcribe: fast transcription of every call, with the four languages as candidates (language identification) and
 two speakers. promises: gpt-5.4-mini reads five transcripts at a time with Nexa Air's Compensation and Goodwill
@@ -23,12 +23,12 @@ the same policy text and answers in text; no transcript is made first. translate
 English, through the Speech SDK's speech translation (audio in, English text out) and through gpt-5.4-mini on the
 transcripts. The checks: the calls each route flags, and booking references and flight numbers kept.
 listen --tool: the same sessions, with the review as a function tool (`report_review`, the transcript route's
-PROMISE_SCHEMA) and tool_choice "required", so the session answers by calling it instead of writing prose.
+PROMISE_SCHEMA). The two settings that add it to the session are in `listen_turn`.
 
 You sign in with `az login`, no key in the code. It loads the scripts of Labs 8.1, 8.3 and 8.5 from this folder. Keep
 run_transcripts.json and run_translate.json in the root of your fork: Project 3 reads them. Cost of the whole lab at
 list prices: about ninety cents (about 26 minutes of audio, read three ways), close to half of it speech translation;
-the step-4 re-run with the tool adds about thirty cents.
+the second run with the tool, section 6 of the lab, adds about thirty cents.
 """
 import argparse
 import asyncio

@@ -154,8 +154,9 @@ and what did yours write?
 My answer: ________________________________________________________________
 
 **Repair a booking reference.** Travelers spell it letter by letter, and one letter can sound like a word. Take each call that says
-`NOT FOUND`, listen to the traveler, and write down the six characters. Ours were CALL-01, near second 19, and CALL-21 and CALL-23, near
-second 10. Then look your code up, in place of `<CODE>`. An empty list, `[]`, means that no booking has it:
+`NOT FOUND`. To see what its transcript has, run the last command of section 2 with that call's name in place of `CALL-01`. Then listen to
+the traveler, and write down the six characters. Ours were CALL-01, near second 19, and CALL-21 and CALL-23, near second 10. Look your
+code up, in place of `<CODE>`. An empty list, `[]`, means that no booking has it:
 
 ```bash
 python -c "import sys; sys.path.insert(0, 'Nexa-Air-Data-Scripts'); from nexa.db import connect; print(connect().execute('SELECT pnr FROM bookings WHERE pnr = ?', ['<CODE>']).fetchall())"
@@ -181,7 +182,8 @@ python notebooks/lesson_8_5_voice_agent.py speak --save run_speak.json
 
 Play `notebooks/agent_reply.wav`. Ours has 11.06 seconds for 178 characters. The command printed yours as `audio_seconds`: ________
 
-Want to hear a change? Edit `REPLY` or `rate="-5%"`, save, and run it again. The new file replaces the old one, for half a cent.
+Want to hear a change? Edit `REPLY` or `rate="-5%"`, save, and run it again. The new file replaces the old one, for half a cent. Write "and"
+in the reply, never `&`: in SSML, that character starts a code.
 
 ## 5. Run one Voice Live turn
 

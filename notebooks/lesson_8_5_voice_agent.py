@@ -88,6 +88,7 @@ def fast_transcribe(tools, path, locales, phrases=None, speakers=2):
     if phrases:
         definition["phraseList"] = {"phrases": phrases}
     with open(path, "rb") as f:
+        f = f.read()  # the bytes, so that a second try sends the whole recording again
         r = tools.call("POST", f"/speechtotext/transcriptions:transcribe?api-version={STT_API}",
                        files={"audio": (path.name, f, "audio/mpeg"),
                               "definition": (None, json.dumps(definition), "application/json")})

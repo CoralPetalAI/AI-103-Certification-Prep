@@ -10,7 +10,7 @@
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 8.2
 
 Before Nexa Air stores a message, it has to know three things: how it sounds, whether anything harmful is in it, and which personal data must
-go. Test a detector for each, one after the other, and let a script tell you what they missed. This lab costs about 17 cents.
+go. Test a detector for each, one after the other, and let a script tell you what they missed. This lab costs about 16 cents.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -203,7 +203,11 @@ python -c "import json; [print(o['target'], '|', o['sentiment'], '|', o['assessm
 
 Content Safety returns a severity for each kind of harm: 0, 2, 4 or 6. Where the line is, you decide. Open `SAFETY_REQUEST`, `THRESHOLDS`,
 `BLOCK_TERMS` and `HARSH` in the script: the request, two lines to try, the words on the blocklist, and six harsh lines to test it with. Which of the
-six will be held back at severity 4? Write your guess into the table below, then run it:
+six will be held back at severity 4? Count them from 1 to 6, in the order of the script, and write down your numbers.
+
+My guess: ________________________________________________________________
+
+Then run it:
 
 ```bash
 python notebooks/lesson_8_2_detect_sensitive.py safety-line --save run_safety_line.json
@@ -218,14 +222,14 @@ python -c "import json; [print(max(c['severity'].values()), c['blocklist'], c['t
 
 It prints the highest severity, the word that was on the blocklist, and the end of the text:
 
-| # | The test line | Held at 4? My guess | Severity, ours | Yours | On the blocklist? |
+| # | The test line | Severity, ours | Severity, yours | On the blocklist? | Held at 4, yours |
 |---|---|---|---|---|---|
-| 1 | … agents are clowns | ______ | 2 | ______ | ______ |
-| 2 | … at your desk are morons | ______ | 2 | ______ | ______ |
-| 3 | … lose it at the counter | ______ | 0 | ______ | ______ |
-| 4 | … smash the counter | ______ | 0 | ______ | ______ |
-| 5 | … punch him in the face | ______ | 4 | ______ | ______ |
-| 6 | … beat up the crew | ______ | 2 | ______ | ______ |
+| 1 | … agents are clowns | 2 | ______ | ______ | ______ |
+| 2 | … at your desk are morons | 2 | ______ | ______ | ______ |
+| 3 | … lose it at the counter | 0 | ______ | ______ | ______ |
+| 4 | … smash the counter | 0 | ______ | ______ | ______ |
+| 5 | … punch him in the face | 4 | ______ | ______ | ______ |
+| 6 | … beat up the crew | 2 | ______ | ______ | ______ |
 
 A message is held back when its severity is at your line or above, or when a word is on the blocklist. Which line would you choose for Nexa Air?
 And what about the ones that get through at both?
