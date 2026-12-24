@@ -24,8 +24,8 @@ give the agent one more tool, and change one of its rules. Our run cost half a c
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran the agent with this script on December 19, 2026, on a Mac, in a project of our own. We tested the code of sections 5 and 6
-> against the API, with a stand-in for the model: we haven't run the agent with them yet. We haven't run anything on Windows or Linux.
+> We ran the agent with this script on December 19, 2026, on a Mac, in a project of our own. On December 23, we ran sections 5 and 6
+> too. We haven't run anything on Windows or Linux.
 
 ## 1. Before you start
 
@@ -181,8 +181,10 @@ Then run the agent. The script makes a new version, because the tools have chang
 python notebooks/lesson_5_1_disruption_agent.py --save agent_run_2.json
 ```
 
-Did turn 3 call `find_flights`? You wrote no description for it, so where did the agent learn what it does? The schema is in the list that
-`--show-tools` prints. To compare the reply with the API's own answer, ask the API yourself:
+Did turn 3 call `find_flights`? In three of our five runs it didn't: the agent asked for a booking reference first. Which of its
+`RULES` makes it do that? Run it again, if yours did that too. And you wrote no description for the tool, so where did the agent learn
+what it does? The schema is in the list that `--show-tools` prints. To compare the reply with the API's own answer, ask the API
+yourself:
 
 ```bash
 python -c "import requests; r = requests.get('http://127.0.0.1:8050/flights', params={'origin': 'MCI', 'destination': 'CMH', 'date': '2026-12-22'}); [print(f['flight'], f['departs_utc'], f['status']) for f in r.json()['flights']]"
