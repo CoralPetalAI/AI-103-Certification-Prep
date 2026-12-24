@@ -301,7 +301,7 @@ The API doesn't read them as you, but with the identity of your Foundry resource
 az role assignment create --assignee-object-id $(az cognitiveservices account show -g rg-ai103-lab -n <name> --query identity.principalId --output tsv) --assignee-principal-type ServicePrincipal --role "Storage Blob Data Reader" --scope "$(az storage account show -g rg-ai103-lab -n <your-storage> --query id --output tsv)/blobServices/default/containers/provenance"
 ```
 
-Wait ten minutes for this role, too. What will the API say about the stripped copy?
+Wait up to ten minutes for this role, too. What will the API say about the stripped copy?
 
 My guess: ________________________________________________________________
 
