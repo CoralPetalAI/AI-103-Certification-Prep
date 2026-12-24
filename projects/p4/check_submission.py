@@ -21,6 +21,7 @@ AREAS = ("Quotas and cost", "Monitoring", "Identity and networking", "Content sa
 VERDICTS = {"pass", "warning", "blocking"}
 FIELDS = ("area", "evidence", "verdict", "fix")
 DATA_SUFFIXES = {".csv", ".parquet", ".duckdb", ".db", ".zip", ".mp3", ".wav", ".mp4", ".jpg", ".jpeg"}
+OURS = re.compile(r"Resources/Score Tracker - \w+\.csv")      # your score tracker of Lesson 12.2: it came with your fork
 BIG = 5_000_000                                   # bytes: anything larger is almost certainly data
 KEY_PATTERNS = [re.compile(p, re.I) for p in (
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
@@ -79,6 +80,8 @@ def main():
     if memo.is_file() and len(memo.read_text(encoding="utf-8").split()) > ONE_PAGE_WORDS:
         notes.append(f"{memo}: more than {ONE_PAGE_WORDS} words; the readout should fit one page")
     for f in going_up():
+        if OURS.fullmatch(f.as_posix()):
+            continue
         parts = {p.lower() for p in f.parts}
         if FOLDER.parent / "p3" / "saved" in f.parents:
             errors.append(f"saved Azure answers with travelers' names would go up: {f}")

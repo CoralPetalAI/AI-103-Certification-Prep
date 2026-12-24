@@ -51,7 +51,8 @@ RESULTS = {"payload_screen": (Path("payload_screen.json"), "Lab 11.1"),
            "setup_run": (Path("setup_run.json"), "Labs 11.1 and 11.2"),
            "strategies": (Path("strategies.json"), "Lab 11.2"),
            "p2_agent": (Path("projects/p2/agent.json"), "Project 2"),
-           "p3_gate": (Path("projects/p3/saved/gate_run.json"), "Project 3")}
+           "p3_gate": (Path("projects/p3/saved/gate_run.json"), "Project 3"),
+           "shields": (Path("shields.json"), "Lab 7.6")}
 
 RECORDS = {"pilot_calls": "pilot calls", "pilot_eval_scores": "evaluation scores", "indexer_runs": "indexer runs",
            "approvals": "approvals"}
@@ -145,8 +146,8 @@ def mock_api(claims=False, **options):
 
 
 def token(api, identity, audience):
-    """Ask the mock API for a token, as Microsoft Entra would be asked: token(api, "mi-status-updates", "nexa-booking-api").
-    Returns the status and the token. With a status other than 200, the second value is the reason."""
+    """Ask the mock API for a token, as Microsoft Entra would be asked: token(api, "mi-status-updates", "nexa-booking-api"). A token is for
+    one API, its audience: another API doesn't read it. Returns the status and the token. With a status other than 200, the second value is the reason."""
     from nexa_air_api.governance import demo_secret
     r = api.post("/oauth/token", json={"grant_type": "client_credentials", "client_id": identity, "client_secret": demo_secret(identity),
                                        "audience": audience})
@@ -156,6 +157,14 @@ def token(api, identity, audience):
 def bearer(text):
     """A token as the header of a call: api.get(path, headers=bearer(text))."""
     return {"Authorization": f"Bearer {text}"}
+
+
+def allowed(api, text, audience, scope):
+    """What the mock API's check says to a token: the status and the reason. allowed(api, t, "nexa-booking-api", "bookings.read"), for example.
+    The API's booking routes answer without a token, so a call there can't show you if a switch works. This check can."""
+    from nexa_air_api.governance import authorize
+    status, why, _ = authorize(api.app.state.identities, f"Bearer {text}", audience, scope)
+    return status, why
 
 
 def reason(r):
@@ -284,7 +293,8 @@ def flight_operations(api):
 
 
 def kill_switch(api, identity):
-    """TODO. Step 7, section 10. The drill: a token and a call, then the switch, then both again, then back on. Return every answer."""
+    """TODO. Step 7, section 10. The drill: a token, and what allowed() says to it, then the switch, then both again, then back on. Return
+    every answer."""
     todo(7)
 
 
@@ -296,7 +306,7 @@ def oversight():
 
 def rule(x):
     """TODO. Step 8, section 11. VERDICT_RULE in code, for one item: return its verdict and the part of the rule that decided it. An item
-    that is only a symptom gets no verdict of its own."""
+    that is only a symptom gets no verdict of its own. An item that fails but breaks no line has none either: stop there and say so."""
     todo(8)
 
 

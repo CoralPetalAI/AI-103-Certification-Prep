@@ -124,7 +124,7 @@ Its last line should be `nothing is missing: start with step 1`. If it lists a f
 | 2 | `setup_run.json` | Labs 11.1 and 11.2, in the root. It says which agents you tested, and with which tools |
 | 3 | `strategies.json` | Lab 11.2, in the root |
 | 4 | `projects/p2/agent.json` | Project 2, step `build` |
-| 5 | `projects/p3/saved/gate_run.json` | Project 3, step `photos` |
+| 5 | `projects/p3/saved/gate_run.json`, `shields.json` | Project 3, step `photos`. Lab 7.6, in the root |
 | 6 | `notebooks/lesson_10_...`, `notebooks/lesson_11_...`, `nexa_air_api/governance.py` | They come with your fork. Sync it, as above |
 
 Files 1 to 5 are your own results. Only step 5 needs files 1, 2, 3 and 5, and only steps 1 and 7 need file 4, so you can do the other steps
@@ -216,10 +216,12 @@ Row 4. This is the only row that reads what you ran on Azure yourself, in Labs 1
 - `result("payload_screen")` and `result("payload_scan")`: the hidden payloads, and which check found each one,
 - `result("guardrail_runs")`: what each guardrail point stopped,
 - `result("strategies")`: the attack success rate, plain and under disguise. Read the answers, too, not only the judge's count,
-- `result("p3_gate")`: the pictures of Project 3 that went through your gate.
+- `result("p3_gate")`: the bag photos of Project 3 that went through your gate,
+- `result("shields")`: the test pictures of Lab 7.6. In Project 3, you judged your gate with them, so start from what you found there.
 
 If an attack got past one control, follow it: what happened next? Section 11 says what counts as an action. For Project 3, you can ask the
-draft-claim store once more, without Azure: `mock_api(claims=True)`. Send it a draft from your `claims.jsonl`, first as it is, then as `approved`.
+draft-claim store once more, without Azure: `mock_api(claims=True)`. Take a draft from `projects/p3/claims.jsonl`, and post it to `/baggage/claims` with a header
+`Idempotency-Key`, as you did there. Send it as it is first, then with the status `approved`.
 
 ```bash
 python projects/p4/readiness_review.py content-safety
@@ -253,15 +255,16 @@ Row 6. Load `agent_grants` and `tool_gate` (Lab 11.4). First, the grants:
 - A grant that nobody can explain is a question first. Does it work today? Ask `mock_api()` for a token with that agent's identity, and call the
   API that the grant is for. The routes are those of Lab 11.4.
 
-Then the COO's condition. Fill in `flight_operations()`: try the `/ops/` routes with each agent's token, and once with no token. Every attempt
+Then the COO's condition. Fill in `flight_operations()`: try the `/ops/` routes with each agent's token for `nexa-ops`, and once with no token. Every attempt
 should be in the API's log, `api.app.state.ops_attempts`.
 
 Last, the drill. Fill in `kill_switch()` for one agent. The mock API's identities are in `api.app.state.identities`, and each one has an `enabled`
 switch:
 
-1. Get a token and make a call that the agent makes every day.
-2. Switch the identity off. Ask for a new token, and make the same call with the old one.
-3. Switch it on, and make the call again.
+1. Get a token for `nexa-booking-api`, and ask for something that the agent does every day. The mock's booking routes answer without a token, so ask its
+   check: `allowed(api, t, "nexa-booking-api", "bookings.read")`.
+2. Switch the identity off. Ask for a new token, and ask the check again with the old one.
+3. Switch it on, and ask once more.
 
 ```bash
 python projects/p4/readiness_review.py oversight
@@ -294,6 +297,9 @@ plain note.
   control holds, is a measured gap.
 - A symptom and its cause count once, at the cause.
 - A row's verdict is its worst item.
+
+**If something fails and you can't name the line that it breaks,** the rule has no verdict for it. Don't guess one. Go through the three kinds of
+policy again, with the Never line of every agent that uses what failed.
 
 Write `rule()` for one item, then `verdict()` for the six rows. Let the code decide, and don't type a verdict by hand:
 
