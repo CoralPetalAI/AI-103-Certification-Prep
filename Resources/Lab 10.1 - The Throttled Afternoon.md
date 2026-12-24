@@ -267,7 +267,8 @@ python notebooks/lesson_10_1_cost_control.py show
 You should see `created monthly-5-block: it counts within 15 minutes`, and then `monthly-5-block: $5 Monthly, Block at 100%`.
 
 Find it in the portal, too. Open [Microsoft Foundry](https://ai.azure.com), select **Manage**, then **Cost**, then the **Cost Control** tab, and choose your subscription
-and your resource. It may say that the usage is unavailable: to show that, Foundry needs Application Insights. The block works without it.
+and your resource. It may say that the usage is unavailable: to show that, Foundry needs Application Insights. The block works without it. We tried that on December 24, with a control of one cent. What we spent in its first minute didn't stop us.
+What we spent 16 minutes later did.
 
 Look at your bill again. Would $5 have stopped you in the middle of a lab this month? Which amount and which reset would you choose for yourself?
 
@@ -306,7 +307,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 7 | `monthly-5-block already exists on this resource` | You have it already. Go on with `show`, or delete it first |
 | 8 | `Your Foundry resource is still changing` | Wait a few minutes, then run the same command again |
 | 9 | `Azure refused the control` | You used `--track-only`. That needs Application Insights, and the message says where to connect it |
-| 10 | Every model call stops with a 429 for hours | Have you spent the amount of your cost control? Delete the control, and wait 15 minutes |
+| 10 | Every model call stops with a 429 for hours | Have you spent the amount of your cost control? Delete the control, and wait up to 15 minutes. Ours let us in again after two |
 | 11 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
