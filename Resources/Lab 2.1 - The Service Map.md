@@ -9,7 +9,8 @@
 
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 2.1
 
-Run the script from the lesson, change two of our choices, and check that your own Foundry can deploy the models.
+Run the script from the lesson, change two of our choices, check that your own Foundry can deploy the models, and try one of
+the services in the Foundry portal.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -17,8 +18,9 @@ Run the script from the lesson, change two of our choices, and check that your o
 | 2 | [Run the service map](#2-run-the-service-map) | 2.1.9 |
 | 3 | [Change two choices](#3-change-two-choices) | 2.1.9 |
 | 4 | [Check the models in your own Foundry](#4-check-the-models-in-your-own-foundry) | 2.1.9 |
-| 5 | [Clean up](#5-clean-up) | 1.4.8 |
-| 6 | [If something goes wrong](#6-if-something-goes-wrong) | Any time |
+| 5 | [Try Language Detection in the portal](#5-try-language-detection-in-the-portal) | 2.1.6a |
+| 6 | [Clean up](#6-clean-up) | 1.4.8 |
+| 7 | [If something goes wrong](#7-if-something-goes-wrong) | Any time |
 
 ## 1. Before you start
 
@@ -100,7 +102,28 @@ text-embedding-3-small   deployable: yes  embeddings  version 1
 Your versions can be different. If one of your lines says `NO`, find the request that needs this model, and choose
 another one for it.
 
-## 5. Clean up
+## 5. Try Language Detection in the portal
+
+Your lab from section 4 is still there, so use it for this, too. One message costs less than a cent.
+
+1. Open the Foundry portal, <https://ai.azure.com>, sign in, and open your lab's project, as in section 6.2 of the Setup
+   Guide. Its name stands at the top left.
+2. Start on the home page, and click **Services** in the menu on the left.
+3. Click the card **Language**. In the list that opens, click **Language Detection**.
+4. Copy this message into **Input text**. It's message `MSG008111` in `Datasets/messages.csv`, the one from the lesson:
+
+   ```text
+   ¿El vuelo Nexa Air 604 a Boston del 17/05 sale a tiempo?
+   ```
+
+5. Click **Detect**. You should see **Spanish**, and a confidence of 100%.
+6. Click **JSON**. Find `name`, `iso6391Name` and `confidenceScore`: that's what your own code would get back.
+7. Now try a message in another language. Open `Datasets/messages.csv`, pick one with `fr` or `de` in the column
+   `language`, click **Edit**, and put it in place of the first one. Which language does it find, and how sure is it?
+
+You can't see the whole answer? Fold the menu away with the small arrow at its foot, or make the window wider.
+
+## 6. Clean up
 
 Cleanup deletes the whole group `rg-ai103-lab` without asking:
 
@@ -113,7 +136,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 > [!TIP]
 > Lab 2.2 needs the same setup. If you do it in the same sitting, clean up once, at the end of Lab 2.2.
 
-## 6. If something goes wrong
+## 7. If something goes wrong
 
 | # | What you see | What to do |
 |---|---|---|
@@ -122,6 +145,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 3 | `The Azure CLI isn't installed` | Follow section 2.3 of the Setup Guide, then open a new terminal |
 | 4 | `command not found: python` | Your environment is off. Switch it on, as in section 1 |
 | 5 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 6 | **Detect** gives an error about access in the portal | Your access can take a few minutes after setup. Wait five minutes, reload the page, and try again |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 
