@@ -22,8 +22,8 @@ Edited images land in notebooks/out/. `measure` also reports whether each compos
 (it doesn't: the composite is a new file written by this script, so the model's C2PA manifest is gone; Lesson 7.6 covers
 what to do). `low` repeats the red-tail edit at quality low and sets it beside the medium one: the share of pixels
 changed outside the tail, and the cost (read from the edits.json you saved; --edits names another file). There is no
-input_fidelity here: it's a control of the GPT-image-1 models, and gpt-image-2.6-flare refuses it with HTTP 400 (our
-run, December 23, 2026). The prompt and the mask say what to keep.
+input_fidelity here: not every image model takes it, and gpt-image-2.6-flare refuses it with HTTP 400 (our run,
+December 23, 2026). The prompt and the mask say what to keep.
 """
 import argparse
 import base64

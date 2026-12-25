@@ -148,6 +148,11 @@ Look at the request to the booking API. Your terminal shows only its path, but t
 
 I would ________________________________________________________________.
 
+OpenTelemetry is an open standard for traces. Our script sets it up with a ready-made package, the Azure Monitor OpenTelemetry Distro, as
+Agent Framework does. For a new app of your own, Microsoft recommends its newer
+[Microsoft OpenTelemetry Distro](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable). There, environment variables
+decide how many traces are kept. This lab works as it is.
+
 ## 4. Find it in the Foundry portal
 
 1. Open the Foundry portal at `https://ai.azure.com`, and your project, `nexa-air-lab`.

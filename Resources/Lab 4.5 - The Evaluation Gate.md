@@ -194,8 +194,8 @@ I would set the threshold to ________, because _________________________________
 
 ## 6. Add one more evaluator
 
-Coherence asks whether an answer reads well and makes sense from start to end. Would it have caught the pilot? Guess before
-you try. My guess: ________________________________________
+Coherence asks whether an answer reads well and makes sense from start to end. The lesson says a made-up answer can pass it. How many of the ten
+answers will pass? Guess before you try. My guess: ______ of 10
 
 In `lesson_4_5_evaluate_pilot.py`, find the list for `quality` in `criteria()`. It ends with `})]`. Put a comma in the place of that last `]`,
 and add a third evaluator under it:

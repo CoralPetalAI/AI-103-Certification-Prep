@@ -119,7 +119,7 @@ def quality_sweep(client):
 
 
 def from_reference(client):
-    """The edit endpoint with one input image. No input_fidelity here: it's a control of the GPT-image-1 models, and
+    """The edit endpoint with one input image. No input_fidelity here: not every image model takes it, and
     gpt-image-2.6-flare refuses it with HTTP 400 (our run, 23 Dec 2026)."""
     src = MEDIA / "reference" / f"{REFERENCE}.jpg"
     t0 = time.time()

@@ -26,7 +26,8 @@ dry run of March 2027, and put it all on four tiles. The model costs about three
 > [!NOTE]
 > We ran the scripts of this lab on December 19, 2026, on a Mac, in a project of our own, and the numbers under "ours" come from those runs. The short
 > commands that start with `python -c` are newer. On December 24, we ran sections 2 to 6 again with these commands, and built the four tiles in
-> the portal as section 6 says. We tried the commands on a Mac only, not on Windows or Linux.
+> the portal as section 6 says. We tried the commands on a Mac only, not on Windows or Linux. The steps on the page **Logs**, at the end of section 3,
+> follow Microsoft Learn. We've run that query with the script, but not on the page yet.
 
 ## 1. Before you start
 
@@ -124,6 +125,10 @@ time? Then take a new name, such as `lab2`, here and in every command after it. 
 
 The script prints an entry for each question: the ID of its trace, and the number of critiques.
 
+It uses the Azure Monitor OpenTelemetry Distro, the same ready-made package as in Lab 5.6. For a new app of your own, Microsoft recommends the newer
+[Microsoft OpenTelemetry Distro](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable). There, you don't set the sampling ratio in
+the call. You set two environment variables, always both: `OTEL_TRACES_SAMPLER` and `OTEL_TRACES_SAMPLER_ARG`. This lab works as it is.
+
 ## 3. Read it back
 
 Application Insights needs two to five minutes to show your spans. Wait three, then ask for them. This runs the queries in
@@ -157,6 +162,22 @@ revisions.
 `ONE_TRACE` holds the spans of the first question, in the order they started. The lines whose `name` starts with `chat` are the model calls, and
 each line with `POST` is a request that went over the network. A result of `429` there means that the mini was at its limit, and the
 script tried again. How long did the whole question take, and which step took most of it?
+
+My answer: ________________________________________________________________
+
+Now ask for the same trace yourself, in the Azure portal. This prints the query, with your run's name in it. Is your run not called `lab1`? Then
+change the name in the command:
+
+```bash
+python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_6_3_trace_app as app; print(app.parse_kql(app.HERE / 'dashboard.kql')['one_trace'].replace('{service}', app.SERVICE).replace('{run}', 'lab1'))"
+```
+
+1. In the [Azure portal](https://portal.azure.com), search for your `<name>-insights`, and open it. In the menu, under **Monitoring**, choose **Logs**.
+   Does a window with sample queries open? Close it.
+2. At the top right, switch from **Simple mode** to **KQL mode**. KQL is short for Kusto Query Language. Like SQL, it asks questions of tables.
+3. Paste the query, and click **Run**.
+
+You should see the spans of `ONE_TRACE` again, as a table. Which line of the query picks its columns?
 
 My answer: ________________________________________________________________
 

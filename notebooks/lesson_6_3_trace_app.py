@@ -15,8 +15,8 @@ dashboard.kql, so keep them next to it.
 setup(): the project's Application Insights connection string (Lesson 4.6) goes to the Azure Monitor OpenTelemetry
 distro (both packages are in requirements.txt), with a sampling ratio of 1.0 so
 the lab keeps every trace. The service name tags every span, so your app's spans are easy to find next to everything
-else in the same Application Insights. (For a new app, Microsoft now also offers the Microsoft OpenTelemetry Distro,
-microsoft-opentelemetry; the spans and attributes are the same idea.)
+else in the same Application Insights. (For a new app, Microsoft recommends the newer Microsoft OpenTelemetry
+Distro, microsoft-opentelemetry; the spans and attributes are the same idea.)
 
 traced_call(): one span per model call, named and tagged the OpenTelemetry GenAI way (gen_ai.operation.name,
 gen_ai.request.model, gen_ai.response.model, gen_ai.usage.input_tokens and output_tokens), plus the app's own step
