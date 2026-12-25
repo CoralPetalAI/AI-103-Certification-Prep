@@ -9,13 +9,13 @@
 
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 2.2
 
-Deploy the mini and the nano, run the lesson's forty messages on both, and choose one from your own numbers. Our two
-runs together cost less than one cent.
+Deploy the mini and the nano, in the Foundry portal or with a command, try one message by hand, run the lesson's forty
+messages on both, and choose one from your own numbers. Our two runs together cost less than one cent.
 
 | # | Section | Lesson |
 |---|---|---|
 | 1 | [Before you start](#1-before-you-start) | 1.4, 1.5 |
-| 2 | [Deploy the two models](#2-deploy-the-two-models) | 2.2.9 |
+| 2 | [Deploy the two models](#2-deploy-the-two-models) | 2.2.5a, 2.2.5b |
 | 3 | [Run the task set on both](#3-run-the-task-set-on-both) | 2.2.6 |
 | 4 | [Compare](#4-compare) | 2.2.6 |
 | 5 | [Choose](#5-choose) | 2.2.6 |
@@ -54,9 +54,36 @@ minutes to work.
 
 ## 2. Deploy the two models
 
-Setup doesn't deploy a model, so you do that here. Put your own name in both commands, and run them one after the other.
-Every command in this lab is one line. If you're reading the PDF, copy the commands in sections 2, 3 and 7 from
-`Resources/Lab 2.2 - Two Models on One Task Set.md` in your fork.
+Setup doesn't deploy a model, so you do that here. There are two ways, and both give you the same deployments: click through
+the Foundry portal, as in the lesson, or run a command. Do it once in the portal, so you know the form. After a cleanup,
+the command is quicker.
+
+### In the Foundry portal
+
+1. Open [ai.azure.com](https://ai.azure.com) and sign in with the account of your Azure subscription. If you see a switch
+   called **New Foundry** at the top, turn it on.
+2. At the top left, open the project `nexa-air-lab`. Now you're on its home page.
+3. In the menu, click **Catalog**, then the tab **Models**.
+4. Search for `gpt-5.4-mini`, and open its page.
+5. Click **Deploy**, then **Custom settings**.
+6. Fill in the form with your four decisions:
+
+   | # | Field | What to enter |
+   |---|---|---|
+   | 1 | The model | It's in the form's title: **Deploy gpt-5.4-mini** |
+   | 2 | **Deployment name** | `gpt-5.4-mini`, the model's own name. The script looks up the price by it |
+   | 3 | **Deployment type** | **Data Zone Standard** |
+   | 4 | **Tokens per Minute Rate Limit** | `50000` |
+
+7. Click **Deploy**, and wait a moment.
+8. Do the same for the nano: steps 3 to 7, with `gpt-5.4-nano` as the model and as the name.
+9. In the menu, click **Models**. Both deployments are in the list, and both say **Succeeded**.
+
+### Or with a command
+
+Put your own name in both commands, and run them one after the other. Every command in this lab is one line. If you're
+reading the PDF, copy the commands in sections 2, 3 and 7 from `Resources/Lab 2.2 - Two Models on One Task Set.md` in your
+fork.
 
 ```bash
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 50
@@ -74,6 +101,37 @@ Look for `"provisioningState": "Succeeded"` in each answer. If one says `Creatin
 | 1 | `--deployment-name` | The name your code calls. It's the model's own name, because the script looks up the price by it |
 | 2 | `--sku-name DataZoneStandard` | The deployment type we used in the lesson. You pay for the tokens you use, and nothing while it's idle |
 | 3 | `--sku-capacity 50` | The low quota. For both models, 50 means 50 requests and 50,000 tokens a minute: enough for forty short calls, and still a stop for a runaway loop |
+
+### Try one message in the playground
+
+Before the big test, look at one answer yourself.
+
+1. In the portal, click **Models** in the menu, then `gpt-5.4-mini`. Its playground opens.
+2. Clear the box **Instructions**, and paste in the script's own instructions:
+
+   ```text
+   You read messages that travelers sent to Nexa Air. Reply with JSON only: {"flight_number": the digits of the Nexa Air flight number in the message, or null if there is none, "language": the ISO 639-1 code of the language the message is written in}.
+   ```
+
+3. Further down, under **Tools**, **Web search** is already on. Open the menu at the end of its row, and click **Remove**.
+   Web search can cost extra, and it can send data outside the area that Azure's compliance rules cover. A traveler's
+   message is personal, so it stays inside.
+4. Send this message, the one from the lesson:
+
+   ```text
+   Mein Flug Nexa Air 485 am 30/12 hatte etwa fünf Stunden Verspätung. Steht mir eine Entschädigung zu? HMP9QN Meine E-Mail-Adresse ist traveler0@example.com.
+   ```
+
+5. Is the flight number right? And the language?
+6. Now the nano. Click **Models** again. The portal asks whether to leave without saving: click **Leave without saving**,
+   then `gpt-5.4-nano`. Its page starts fresh, so repeat steps 2 to 4 there: the same instructions, web search removed,
+   the same message. Do both models give you the same answer?
+
+The page also has a **Compare models** button, which sends one message to two models at once. On December 25, 2026, the
+second model didn't get the instructions in that view, so it answered like a chatbot. For a fair test, use each model's
+own page.
+
+One message can't tell you which model is better. That's what the forty are for.
 
 ## 3. Run the task set on both
 
