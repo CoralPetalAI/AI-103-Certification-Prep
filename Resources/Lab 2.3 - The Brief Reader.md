@@ -10,7 +10,8 @@
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 2.3
 
 Read Nexa Air's four agent briefs with the script, make one agent's four choices yourself, and plan the search for the
-maintenance documents. Nothing runs in Azure in this lab, so there's nothing to pay for or clean up.
+maintenance documents. Then see in the Foundry portal where such choices are made. Sections 2 to 4 run on your computer. The
+agent you make in section 5 costs nothing as long as you don't send it a message.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -18,7 +19,9 @@ maintenance documents. Nothing runs in Azure in this lab, so there's nothing to 
 | 2 | [Run the brief reader](#2-run-the-brief-reader) | 2.3.8 |
 | 3 | [Change one agent's four choices](#3-change-one-agents-four-choices) | 2.3.8 |
 | 4 | [Plan the search for request 10](#4-plan-the-search-for-request-10) | 2.3.3, 2.3.4 |
-| 5 | [If something goes wrong](#5-if-something-goes-wrong) | Any time |
+| 5 | [See the choices in the Foundry portal](#5-see-the-choices-in-the-foundry-portal) | 2.3.6a, 2.3.8a |
+| 6 | [Clean up](#6-clean-up) | 1.4.8 |
+| 7 | [If something goes wrong](#7-if-something-goes-wrong) | Any time |
 
 ## 1. Before you start
 
@@ -103,13 +106,69 @@ your plan would miss one of them, go back to row 1.
 
 Keep your plan. You come back to these documents in Module 9.
 
-## 5. If something goes wrong
+## 5. See the choices in the Foundry portal
+
+You need your lab in Azure for this section. If you cleaned up after Lab 2.2, set it up again. It takes a few minutes:
+
+```bash
+az login
+python labs/lab_env.py setup
+```
+
+Setup also gives you the **Foundry User** role, and that can take up to ten minutes to work. If the portal says you don't
+have permission, wait, and try again.
+
+### Where the tools are
+
+1. Open [ai.azure.com](https://ai.azure.com) and sign in with the account of your Azure subscription. If you see a switch
+   called **New Foundry** at the top, turn it on.
+2. At the top left, open the project `nexa-air-lab`. Now you're on its home page.
+3. In the menu, click **Tools**. The first tab holds the **Toolboxes**.
+4. Click the tab **Tools**, then **Connect a tool**. Scroll down to **File search**, **Code interpreter** and **Web search**.
+   They're gray, because you switch them on inside an agent or a toolbox.
+5. Click the tab **Custom**. Which of our four agents need one of these three entries, and which one? Check your answer with
+   the output of section 2.
+6. Click **Cancel**. You don't connect anything today.
+
+My answer: ________________________________________________________________
+
+### Where one agent's choices are
+
+1. In the menu, click **Agents**, then **New agent**, then **Build an agent**.
+2. Name it `flight-status-agent`, leave the mode on **Text**, and click **Create agent and open playground**. Give it up to a
+   minute.
+3. Look at **Model**. If you still have your deployment `gpt-5.4-mini` from Lab 2.2, pick it. If not, leave the model as it is.
+   You won't send a message, so it doesn't matter today. If the portal asks for a model, deploy `gpt-5.4-mini` as in Lab
+   2.2, section 2.
+4. Go down to **Tools**. Web search is already there. The status agent doesn't need the public web, so take it
+   out: point to its row, open the menu at its right end, and click **Remove**. The X in the note above it closes only the
+   note.
+5. Go on to **Knowledge** and **Memory**. The status agent needs neither, so leave both empty.
+6. Click **Save**. At the top of the page, the agent now has version 2.
+
+Now do the same in your head for the agent you picked in section 3. Which of your four choices would you make on this page, and
+which one somewhere else?
+
+My answer: ________________________________________________________________
+
+## 6. Clean up
+
+Delete your lab now, with your agent in it. Cleanup deletes the whole group `rg-ai103-lab` without asking:
+
+```bash
+python labs/lab_env.py cleanup
+```
+
+It takes a few minutes. Wait for the last line, `nothing left from the labs`.
+
+## 7. If something goes wrong
 
 | # | What you see | What to do |
 |---|---|---|
 | 1 | `No module named` and a name, or `command not found: python` | Your environment is off, or you're not in the root of your fork. See section 1 |
 | 2 | `No such file or directory`, and a path that starts with `Datasets` | Run `python generate_data.py` in the root of your fork (Lesson 1.5) |
 | 3 | `SyntaxError` or `KeyError` after your change | Every choice needs its quotes, and a comma at the end. Each `# why:` needs a line of its own |
+| 4 | The portal opens a different project, or no project | Click the project's name at the top left, and pick `nexa-air-lab`. A new lab can take a few minutes to appear |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 
