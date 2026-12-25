@@ -285,6 +285,8 @@ What may such an identity touch in your subscription? Take one `principal_id` fr
 az role assignment list --assignee <principal_id> --all --query "[].{role:roleDefinitionName, scope:scope}" --output table
 ```
 
+Here, `scope` is a place again: where the role counts, as in Lesson 10.4. It isn't a permission like `bookings.read`.
+
 An empty answer means that nobody has given it a role. Is that what you'd want for a new agent?
 
 My answer: ________________________________________________________________

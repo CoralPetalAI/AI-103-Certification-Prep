@@ -258,6 +258,10 @@ The second job, `agent`, says that it was skipped. It waits for section 7. The t
 
 ## 7. Add the agent
 
+The triage agent is a prompt agent: a model with instructions, and no code of its own. The `azd` commands for prompt agents are still
+in preview, so Microsoft may change them. We used azd 1.41.0. If a command here doesn't work any more, look at
+[Microsoft's quickstart for this pipeline](https://learn.microsoft.com/azure/foundry/agents/quickstarts/set-up-cicd-prompt-agent).
+
 1. Install azd's Foundry extension:
 
    ```bash

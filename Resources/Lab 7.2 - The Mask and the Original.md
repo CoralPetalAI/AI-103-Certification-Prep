@@ -293,7 +293,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 2 | An error from the image model: quota, version, code 401, 403, 404 or 429, or the content filter | See rows 3 to 8 of section 9 in Lab 7.1 |
 | 3 | `FileNotFoundError` with `Datasets/media` in the path | The photos are missing. Run `python generate_data.py --extras-only` in the root of your fork |
 | 4 | `FileNotFoundError` with `notebooks` and `out` in the path, or with `edits.json` | An edit is missing. Run section 2 first, with `--save edits.json`, and to the end |
-| 5 | `BadRequestError` that names `input_fidelity` | You added a setting of the GPT-image-1 models. This model refuses it. Take it out: the prompt and the mask say what to keep |
+| 5 | `BadRequestError` that names `input_fidelity` | You added a setting that not every image model takes. This one refuses it. Take it out: the prompt and the mask say what to keep |
 | 6 | `TypeError: coordinate list must contain` or `TypeError: cannot unpack` from `my_ramp_snow.py` | `KEEP` needs at least three corners, each one a pair in its own parentheses |
 | 7 | You fill in `KEEP`, and the preview stays the same | Write the corners as fractions from 0 to 1, not as pixels, and save the file |
 | 8 | You fill in `KEEP`, and the preview shows only a thin line without coral | Two corners make a line, not an area. Add at least one more |

@@ -225,7 +225,8 @@ My answer: ________________________________________________________________
 
 ## 6. Open cost analysis, and set your first cost control
 
-**First, the bill.** Your bursts aren't on it yet, because costs show up 8 to 24 hours after use. Your earlier labs are:
+**First, the bill.** Your bursts aren't on it yet. Costs show up hours after use, and on pay-as-you-go, it can take up to three days. Your older
+labs are there:
 
 1. Sign in to the [Azure portal](https://portal.azure.com), and search for **Cost Management**. Open **Cost analysis**, and check that the scope at the top is
    your subscription.
