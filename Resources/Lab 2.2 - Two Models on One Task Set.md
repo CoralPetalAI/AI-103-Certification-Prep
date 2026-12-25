@@ -125,7 +125,9 @@ Before the big test, look at one answer yourself.
 5. Is the flight number right? And the language?
 6. Now the nano. Click **Models** again. The portal asks whether to leave without saving: click **Leave without saving**,
    then `gpt-5.4-nano`. Its page starts fresh, so repeat steps 2 to 4 there: the same instructions, web search removed,
-   the same message. Do both models give you the same answer?
+   the same message. Do both models give you the same answer? One model may write
+   `"485"` and the other `485`, without quotes. That's the same flight number, and the script in section 3
+   counts both as right.
 
 The page also has a **Compare models** button, which sends one message to two models at once. On December 25, 2026, the
 second model didn't get the instructions in that view, so it answered like a chatbot. For a fair test, use each model's
