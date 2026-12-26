@@ -319,7 +319,7 @@ My answer: ________________________________________________________________
 | 2 | The clip | 6.0 seconds, 1280 x 720, $0.54 |
 | 3 | Frame one | Our picture, with about 3 percent cut off at each edge |
 | 4 | What we'd asked for | The camera held still, and snow fell and settled on the concrete |
-| 5 | What we hadn't asked for | The belt didn't carry anything. The whole loader tilted up instead, until its end stood far above the floor of the hold |
+| 5 | What we hadn't asked for | The belt didn't move, and the suitcase kept its place on the belt. The loader's long arm tilted up instead, until its end stood far above the floor of the hold |
 
 Read `IMAGE_PROMPT` again: "starts to move up toward the open hold." What would you write, so that only the belt moves?
 

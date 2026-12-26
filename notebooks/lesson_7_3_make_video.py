@@ -15,9 +15,10 @@ your PATH. Lab 7.3 in Resources/ goes through it step by step, and has a way wit
 own, add --picture <file or https link> (image) or --clip <file> (extend: a clip that carries no content credential),
 and --prompt "<what moves>".
 
-Not run on LTX yet: `image` and `extend` send the picture inside the request, as a data URI. If LTX refuses an inline
-picture, pass an https link (fal's docs: links work with every model): put the picture where the model can open it,
-such as a storage link that expires soon, then run `image --picture "<https link>" --prompt "<what moves>"`.
+`image` and `extend` send the picture inside the request, as a data URI. We ran `image` on LTX once, on December 26, 2026,
+at 720p; `extend` hasn't run on LTX yet. If LTX refuses an inline picture, pass an https link (fal's docs: links work
+with every model): put the picture where the model can open it, such as a storage link that expires soon, then run
+`image --picture "<https link>" --prompt "<what moves>"`.
 
 The video model. Sora 2, the video model in Microsoft's AI-103 study guide era, retired from Foundry in 2026
 (Microsoft Learn, "Retired Foundry Models"). Foundry's video models today are fal's (public preview: Kling v3 Pro, LTX
