@@ -25,7 +25,7 @@ booking reference got lost. Then go the other way, with Nexa Air's own glossary,
 | 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran section 3 on December 19, 2026, and section 5 on December 20, on a Mac, in a project of our own, once each. The numbers under "ours"
+> We ran the commands of section 3 on December 19, 2026, and of section 5 on December 20, on a Mac, in a project of our own, once each. The numbers under "ours"
 > come from those runs. On December 24, we ran sections 2 to 7 again with these commands. The second version of the check found every code
 > again, and the terms kept were 19, 32 and 33. Your messages are the same as ours, but translations can differ from run to run. We tried
 > the commands on a Mac only, not on Windows or Linux.

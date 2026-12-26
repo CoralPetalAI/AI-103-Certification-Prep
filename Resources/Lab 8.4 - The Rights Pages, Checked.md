@@ -24,7 +24,7 @@ and let the flights table fill what the travelers didn't write. This lab costs a
 | 7 | [If something goes wrong](#7-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran every model call of this lab once, on December 19, 2026, on a Mac, in a project of our own. The numbers under "ours" come from
+> We ran every model call of the script once, on December 19, 2026, on a Mac, in a project of our own. The numbers under "ours" come from
 > those runs. On December 24, we ran sections 2 to 5 again with these commands. Sections 2 and 3 say what was different then. A model doesn't
 > write the same text twice, so yours will differ. We tried the commands on a Mac only, not on Windows or Linux.
 

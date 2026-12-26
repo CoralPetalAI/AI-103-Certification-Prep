@@ -25,7 +25,7 @@ every answer has one shape. This lab costs about $1.15.
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran every step of this lab on December 21 and 22, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come from
+> We ran every command of this lab on December 21 and 22, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come from
 > those runs. On December 24, we ran sections 2 to 6 again with these commands. Reading flagged the same eight calls. Listening flagged three,
 > with 19 answers in prose, and then seven with the tool. A model's answers change from run to run, so yours will differ. We tried the
 > commands on a Mac only, not on Windows or Linux.
