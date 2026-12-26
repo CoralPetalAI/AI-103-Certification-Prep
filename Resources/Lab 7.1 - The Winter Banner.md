@@ -25,9 +25,8 @@ check, the content credentials and the price decide what may ship. Pictures cost
 | 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran the commands of sections 2, 3, 4, 6 and 7 on December 23, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come from
-> those runs. We haven't run section 5, two reference images in one request, so we can't tell you what comes back. We tried the commands on
-> a Mac only, not on Windows or Linux.
+> We ran the commands of sections 2, 3, 4, 6 and 7 on December 23, 2026, on a Mac, in a project of our own. The numbers under "ours" come from
+> that run. On December 26, we ran them again, with section 5: two photos in one request work. We tried nothing on Windows or Linux.
 
 ## 1. Before you start
 
@@ -242,8 +241,8 @@ print("US dollars:", lab.cost(u))
 print(lab.save_image("gate-two-references.jpg", r.data[0].b64_json))
 ```
 
-Look at both photos first. Which of the two aircraft should you see outside the window, and how will you tell? Then run it. We
-expect about five cents:
+Look at both photos first. Which of the two aircraft should you see outside the window, and how will you tell? Then run it. Ours
+cost just under five cents:
 
 ```bash
 python notebooks/my_two_references.py
@@ -278,7 +277,7 @@ My answer: ________________________________________________________________
 
 ## 7. A streamed banner
 
-The medium banner once more, and this time two rough versions arrive before it:
+The medium banner once more, and this time one or two rough versions arrive before it:
 
 ```bash
 python notebooks/lesson_7_1_generate_images.py stream --save stream.json
