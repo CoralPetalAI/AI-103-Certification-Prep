@@ -272,6 +272,18 @@ python notebooks/lesson_10_3_index_health.py reproduce --strict
 | 2 | `itemsProcessed` and `itemsFailed` | ________________ | ________________ |
 | 3 | Does anything name a locked file, and where? In the strict way, it can be either of the two | ________________ | ________________ |
 
+### Both runs in the Azure portal
+
+1. On the home page of the [Azure portal](https://portal.azure.com), click **Resource groups**, then the group of your search service, then the
+   service. In the menu, open **Search management**, and click **Indexers**, then `l10-ops-docs`.
+2. Find your last two runs. The newest is on top, so that's the strict one. Isn't it there yet? Click **Refresh**.
+3. Click the status of each one:
+
+| # | The run | Its status in the list | What it says about a file |
+|---|---|---|---|
+| 1 | The first way | ________________ | ________________________________ |
+| 2 | The strict way, on top | ________________ | ________________________________ |
+
 Which of the two would have woken somebody up on May 17? And what happens to the other new files on that day, in the strict way?
 
 My answer: ________________________________________________________________
