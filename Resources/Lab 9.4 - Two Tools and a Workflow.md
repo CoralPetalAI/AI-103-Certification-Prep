@@ -26,8 +26,9 @@ for each hour that a Basic search service is running.
 
 > [!NOTE]
 > We ran the commands of sections 2 to 6 on December 21, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come from that run. The
-> connection files of this lab hold the same settings as ours, but we haven't sent these files yet, and we haven't run the cleanup. We tried
-> the commands on a Mac only, not on Windows or Linux.
+> connection files of this lab hold the same settings as ours. On December 26, we ran sections 2 to 7 again, with these files and the cleanup of
+> your own things, but on a Basic service in place of the Free one. That's the "second run" below. We tried the commands on a Mac only, not on
+> Windows or Linux.
 
 ## 1. Before you start
 
@@ -222,8 +223,8 @@ Read the answer to the fourth question, and what it cites:
 python -c "import json; r = json.load(open('tool_run.json', encoding='utf-8'))['runs'][3]; print(r['question']); print(r['answer']); print(r['cited_docs'])"
 ```
 
-Open the page that it cites, in `Datasets/documents/maintenance/`, and compare it with the answer, word by word. In our run, the answer had one
-word wrong, because OCR had misread the page.
+Open the page that it cites, in `Datasets/documents/maintenance/`, and compare it with the answer, word by word. In both of our runs, the answer had
+one word wrong, because OCR had misread the page.
 
 | # | Check | Yours |
 |---|---|---|
@@ -293,8 +294,9 @@ python -c "import json; r = lambda f: json.load(open(f, encoding='utf-8')); t = 
 | 4 | RQ-40 | 1,373 | ________ | 5,886 | ________ |
 | 5 | RQ-50 | 1,370 | ________ | 1,258 | ________ |
 
-Both agents answered most questions in two to three seconds. That's one run of five questions, so small gaps can be chance. Did your two agents
-cite the same documents? Where they didn't, does the answer need the extra one?
+Both agents answered most questions in two to three seconds. That's one run of five questions, so gaps can be chance: in a second run, the
+knowledge base took 1,932 tokens for the first question. Did your two agents cite the same documents? Where they didn't, does the answer need the
+extra one?
 
 My answer: ________________________________________________________________
 
@@ -316,8 +318,8 @@ python -c "import json; w = json.load(open('workflow_run.json', encoding='utf-8'
 
 | # | Look at | Ours | Yours |
 |---|---|---|---|
-| 1 | First question: results kept, and dropped | 4 and 1, a clip | ________ |
-| 2 | First question: the source that the answer cites | MX-041 | ________ |
+| 1 | First question: results kept, and dropped | 4 and 1. A clip, and in a second run a maintenance page | ________ |
+| 2 | First question: the source that the answer cites | MX-041. In a second run, MX-021 too | ________ |
 | 3 | Second question: results that came back | 5 | ________ |
 | 4 | Second question: the best score | 1.71 | ________ |
 | 5 | Second question: who gets it | a person | ________ |

@@ -31,8 +31,8 @@ notices through a tool, screen a year of messages, and count what each control s
 > [!NOTE]
 > We ran these commands on December 21, 2026, and the run with self-harm at medium on December 23, on a Mac, in a project of our own, once each.
 > The numbers under "ours" come from those runs. On December 26, we ran the commands of sections 2, 3, 5 and 6 again, and every
-> number was the same. Your data is the same as ours, but a model's answers and a classifier's findings can differ from run to run. Two
-> things we haven't run in this form: section 4 with the API's key (ours asked for none), and any of it on Windows or Linux.
+> number was the same. Your data is the same as ours, but a model's answers and a classifier's findings can differ from run to run. Section 4
+> ran again, too, this time with the API's key and with the same result. We haven't run any of it on Windows or Linux.
 
 ## 1. Before you start
 

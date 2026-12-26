@@ -26,8 +26,8 @@ that costs money by the hour.
 
 > [!NOTE]
 > We ran the script commands of sections 2, 3, 5 and 6 on December 21, 2026, on a Mac, on services of our own. The numbers under "ours" come from
-> those runs. The small file of section 4 hasn't run on a real service yet. It sends the same requests as section 5, which has. The `az`
-> commands of section 6 haven't run in exactly this form, and we haven't tried anything here on Windows or Linux.
+> those runs. On December 26, we ran sections 2 to 6 again, with the small file of section 4 and the `az` commands of section 6, but on a Basic
+> service in place of the Free one. That's the "second run" below. We haven't tried anything here on Windows or Linux.
 
 ## 1. Before you start
 
@@ -208,9 +208,12 @@ python notebooks/my_four_ways.py "damaged bag photo requirements"
 | # | Mode | Where `MX-046` is, ours | Yours |
 |---|---|---|---|
 | 1 | keyword | First | ________________ |
-| 2 | vector | Not among the five | ________________ |
+| 2 | vector | Not among the five. In a second run, first | ________________ |
 | 3 | hybrid | First | ________________ |
 | 4 | semantic | First | ________________ |
+
+Why can the vector mode miss it? The search walks a graph, and the graph of our first index had no way to `MX-046`. An exact search puts it first.
+So your row 2 can say either.
 
 Only the semantic mode prints a caption behind the title. Now the filters. Read the last two lines this time:
 
@@ -221,7 +224,7 @@ python notebooks/my_four_ways.py "baggage belt"
 | # | What to count | Ours | Yours |
 |---|---|---|---|
 | 1 | Calls with `preFilter` | 5 | ________ |
-| 2 | Calls with `postFilter` | 0 | ________ |
+| 2 | Calls with `postFilter` | 0, and 3 in a second run | ________ |
 
 Then ask a question of your own, in words that aren't in the documents: "moving walkway for suitcases", for example. Which mode copes best?
 
@@ -244,7 +247,8 @@ python notebooks/lesson_9_2_evaluate.py --save eval_run.json
 | 4 | semantic | 0.389 | ________ | 0.548 | ________ |
 
 Small gaps are normal, because the photos and calls in your index have other words than ours. This prints the questions where the
-keywords found the best document and the vectors missed it, and the usual time of each mode in milliseconds:
+keywords found the best document and the vectors missed it, and the usual time of each mode in milliseconds. If the list is empty, `[]`, there
+was no such question. In our first run, there was one, in the second none:
 
 ```bash
 python -c "import json; r = json.load(open('eval_run.json', encoding='utf-8')); print([e['query'] for e in r['keyword_wins']['examples']], r['latency_ms'])"
@@ -283,7 +287,7 @@ Take your `<name>` with `-basic` behind it. That's `<your-basic-search-service>`
 az search service create -g rg-ai103-lab -n <your-basic-search-service> -l eastus2 --sku basic --semantic-search free --identity-type SystemAssigned --tags program=AI-103 purpose=lab
 ```
 
-It can take a few minutes. Then let its identity use your model:
+It can take ten minutes. Then let its identity use your model:
 
 ```bash
 az role assignment create --assignee-object-id $(az search service show -g rg-ai103-lab -n <your-basic-search-service> --query identity.principalId --output tsv) --assignee-principal-type ServicePrincipal --role "Cognitive Services OpenAI User" --scope $(az cognitiveservices account show -g rg-ai103-lab -n <name> --query id --output tsv)
@@ -313,7 +317,7 @@ python notebooks/lesson_9_2_search_modes.py copy
 python notebooks/lesson_9_2_evaluate.py --compare-vectorizer eval_run.json --save vectorizer_run.json
 ```
 
-`same_top5` counts the questions with the same first five as your own vectors gave you. Ours: 44 of 50. Yours: ________
+`same_top5` counts the questions with the same first five as your own vectors gave you. Ours: 44 of 50, and all 50 in a second run. Yours: ________
 
 **Now delete the service**, unless you do Lab 9.3 today.
 

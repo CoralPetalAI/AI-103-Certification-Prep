@@ -26,8 +26,9 @@ and it costs about 15 cents.
 
 > [!NOTE]
 > We ran the script commands of sections 2, 4, 5 and 6 on December 21, 2026, on a Mac, on services of our own. The numbers under "ours" come from
-> those runs. On December 26, we did the portal steps of section 2, too. The `az` commands haven't run in exactly this form, and we haven't tried
-> anything here on Windows or Linux.
+> those runs. On December 26, we did the portal steps of section 2, too. We also ran sections 1 to 6 again, with the `az`
+> commands as they stand here. Every count was the same, and the recall differed by about two points at most. We haven't tried anything here on
+> Windows or Linux.
 
 ## 1. Before you start
 
@@ -184,7 +185,7 @@ it runs until you've deleted the service in section 7:
 az search service create -g rg-ai103-lab -n <your-basic-search-service> -l eastus2 --sku basic --semantic-search free --identity-type SystemAssigned --tags program=AI-103 purpose=lab
 ```
 
-It can take a few minutes. Then let its identity use your model:
+It can take ten minutes. Then let its identity use your model:
 
 ```bash
 az role assignment create --assignee-object-id $(az search service show -g rg-ai103-lab -n <your-basic-search-service> --query identity.principalId --output tsv) --assignee-principal-type ServicePrincipal --role "Cognitive Services OpenAI User" --scope $(az cognitiveservices account show -g rg-ai103-lab -n <name> --query id --output tsv)
@@ -312,7 +313,7 @@ This prints all the tags:
 python -c "import json; print(', '.join(json.load(open('custom_skill_run.json', encoding='utf-8'))['equipment_terms']))"
 ```
 
-Is there one that a technician would never type? Where does it come from?
+Is there one that a technician would never type? Where does it come from? In our first run, there was one, in the second none.
 
 My answer: ________________________________________________________________
 

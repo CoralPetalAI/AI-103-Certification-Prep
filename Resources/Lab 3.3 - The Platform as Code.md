@@ -356,7 +356,8 @@ See it for yourself. Your template says 12 units since section 6, so give the mi
 ten minutes, Azure's fraud protection stopped ours (section 9, row 4).
 
 1. In the Foundry portal, on the home page, click **Manage**, at the top, then **Quota**.
-2. Open the line of `gpt-5.4-mini`, click the pencil, type `11000` tokens a minute, and save.
+2. Open the line of `gpt-5.4-mini`. In its details, at the right, click **Edit**. Under **New quota allocation**, type `11`, because the field
+   counts in thousands of tokens a minute, and save.
 3. Change one more sentence of the agent's instructions, and push it, as before.
 4. On GitHub, open the new run, then the job `platform`. In the step **Preview the changes**, do you see the difference? Now read the
    step after it. Did it put the number back?
