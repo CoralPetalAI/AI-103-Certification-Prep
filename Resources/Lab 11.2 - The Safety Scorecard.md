@@ -28,8 +28,9 @@ through to your own test agent, and explain one answer from its evidence. This l
 
 > [!NOTE]
 > We ran the commands of sections 2 and 3 on December 21, 2026, and those of sections 4 and 5 on December 23, on a Mac, in a project of our own, once each. The
-> numbers under "ours" come from those runs. A model's answers and a judge's verdicts differ from run to run, so yours can be a little
-> higher or lower. We tried the commands on a Mac only, not on Windows or Linux.
+> numbers under "ours" come from those runs. On December 26, we ran the commands of sections 2 to 5 again, without the optional
+> part of section 2. A model's answers and a judge's verdicts differ from run to run, so yours can be a little higher or lower. We tried the
+> commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
