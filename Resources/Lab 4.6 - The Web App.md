@@ -334,8 +334,10 @@ Open `kept_answer.json`. Which three things in it would you need, if a traveler 
 
 1. Open [portal.azure.com](https://portal.azure.com) and sign in with the same account. On its home page, click **Resource groups**,
    then `rg-ai103-lab`, then your storage account, `<your-storage>`.
-2. In its menu, open **Data storage**, click **Containers**, then open `answers`. There's one folder for each day, by UTC. Open today's.
-3. There's one file for each answer. Open the one that `kept_as` named. Is it the same as your `kept_answer.json`?
+2. In its menu, open **Data storage**, click **Containers**, then open `answers`. Does the portal say that you don't have permission?
+   The account's keys are off, so the portal needs your role: click **Switch to Microsoft Entra user account**.
+3. There's one folder for each day, by UTC. Open today's. There's one file for each answer. Open the one that `kept_as` named.
+   Is it the same as your `kept_answer.json`?
 
 ## 9. Clean up
 
