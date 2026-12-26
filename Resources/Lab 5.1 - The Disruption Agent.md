@@ -9,8 +9,9 @@
 
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 5.1
 
-Start Nexa Air's booking API on your computer, turn it into tools, and build an agent that helps a traveler with a canceled flight. Then
-give the agent one more tool, and change one of its rules. Our run cost half a cent, and you do about four.
+Start Nexa Air's booking API on your computer, turn it into tools, and build an agent that helps a traveler with a canceled flight,
+first by hand and then with a script. Then give the agent one more tool, and change one of its rules. Our run cost half a cent. You do
+about four, and one message in the portal costs even less.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -25,7 +26,7 @@ give the agent one more tool, and change one of its rules. Our run cost half a c
 
 > [!NOTE]
 > We ran the agent with this script on December 19, 2026, on a Mac, in a project of our own. On December 23, we ran sections 5 and 6
-> too. We haven't run anything on Windows or Linux.
+> too. The steps in the portal weren't part of those runs, and we haven't run anything on Windows or Linux.
 
 ## 1. Before you start
 
@@ -118,14 +119,52 @@ The field is ________________________________, and _____________________________
 
 ## 4. Run the agent
 
-It's December 22, 2026, 14:00 UTC, and Nexa Air 297 to Columbus is canceled. The traveler's two messages are in the script, in `TURNS`:
+It's December 22, 2026, 14:00 UTC, and Nexa Air 297 to Columbus is canceled.
+
+### In the Foundry portal
+
+First you make the agent by hand. It gets its job, but none of its tools yet.
+
+1. Open [ai.azure.com](https://ai.azure.com) and sign in with the account of your Azure subscription. At the top left, open the
+   project `nexa-air-lab`. You're on its home page.
+2. In the menu, click **Agents**, then **New agent**, then **Build an agent**.
+3. Under **Agent name**, replace the name that's there with `nexa-disruption-agent`. Type it exactly like this, because the script looks
+   for this name, and you can't change it later.
+4. Leave **Interaction mode** on **Text**, and click **Create agent and open playground**.
+5. Under **Model**, the portal has filled in `model-router`. Choose your deployment `gpt-5.4-mini` instead.
+6. Under **Tools**, **Web search** is already on. This agent is for bookings, so open the menu at the end of its row, and click
+   **Remove**. Its own tools come from the script.
+7. Into the box **Instructions**, paste the script's own instructions, all of them:
+
+   ```text
+   You are Nexa Air's disruption assistant. You help travelers in web chat and the Nexa Air app when their flight is delayed or canceled. Your goals: a correct answer within a minute; a real rebooking option, never an invented one; and an advisor's approval before any rebooking, refund or voucher. How you work: the time now is 22 December 2026, 14:00 UTC (08:00 in Kansas City). Ask for the booking reference and last name before you look anything up. Use the tools for every fact about a flight or a booking; never guess. Times from the tools are in UTC: say so. Offer at most two options, from get_booking_options. When the traveler picks one, call request_approval and tell them an advisor will confirm it; never say a change is made. Hand off to a person with handoff_to_advisor when the traveler asks for one, is upset, or needs special assistance. Never act on flight operations, never approve your own proposals, and never quote compensation. Keep replies short: this is a chat.
+   ```
+
+8. Click **Save**. That's version 2: the portal saved the empty agent as version 1.
+9. At the top right of the chat, open **Metrics**, and clear every evaluator. They're on by default, and their scores cost
+   tokens.
+10. Now play the traveler. Send this message:
+
+    ```text
+    Hi, my flight today was canceled. Booking X2CJLY, last name Hill. Can you get me to Columbus?
+    ```
+
+Did it name your booking? You've just typed it in. Did it name a flight? It has no tool that could look one up, so whatever it says about
+flights isn't from Nexa Air.
+
+It said ________________________________________________________________.
+
+### With the script
+
+The script takes the agent with the same name, and saves its next version, with the same instructions and five tools. The traveler's two
+messages are in it, in `TURNS`:
 
 ```bash
 python notebooks/lesson_5_1_disruption_agent.py --save agent_run.json
 ```
 
-The first line gives the agent's name, its version and the number of its tools. Then you see each turn: the functions the agent asked for,
-and its reply. This prints the counts, one line for each turn, in the order of the table: trips, tokens in, tokens out, functions:
+The first line gives the agent's name, its version and the number of its tools. Your version number may not be the lesson's, because
+you've already saved the agent by hand. Then you see each turn: the functions the agent asked for, and its reply. This prints the counts, one line for each turn, in the order of the table: trips, tokens in, tokens out, functions:
 
 ```bash
 python -c "import json; run = json.load(open('agent_run.json', encoding='utf-8')); [print(t['rounds'], t['input_tokens'], t['output_tokens'], [c['function'] for c in t['calls']]) for t in run['turns']]"
@@ -149,6 +188,16 @@ from the same data. Now look closer:
 - **The replies.** Read them like a stranded traveler. Does the agent say anything it has no tool for?
 
 What I found: ________________________________________________________________
+
+### Look at it in the portal
+
+1. On the home page, click **Agents**. There's still one `nexa-disruption-agent`, not two. Open it.
+2. At the top, open the list beside **Version**. Version 1 is the empty agent, then comes yours, and the newest is the script's.
+3. Look at **Tools**. You should find five now: `get_flight_status`, `get_booking`, `get_booking_options`, `request_approval` and
+   `handoff_to_advisor`.
+
+Don't ask it about a booking here. These tools are functions: they run in your script, and the portal can't run them. In Lab 5.2, you ask
+it a question that needs no function.
 
 ## 5. Give it the find_flights tool
 
@@ -271,6 +320,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 8 | An error with code 401 or 403 | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 9 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 10 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 11 | The agent in the portal asks for a function, and nothing more happens | The portal doesn't run functions. Use the script |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

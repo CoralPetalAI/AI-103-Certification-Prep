@@ -26,7 +26,8 @@ the advisor's limit, and watch what happens when the booking system keeps failin
 
 > [!NOTE]
 > We ran the rebooking, the refund, the run around the agent and the chaos profile with this script on December 20, 2026, on a Mac, in
-> a project of our own. On December 23, we refused a proposal too, as in section 5. We haven't run anything on Windows or Linux.
+> a project of our own. On December 23, we refused a proposal too, with the script of section 5. The steps in the portal weren't part of
+> those runs, and we haven't run anything on Windows or Linux.
 
 ## 1. Before you start
 
@@ -161,6 +162,28 @@ What would happen if the first try had gone through, but its answer was lost? __
 
 ## 5. Refuse a proposal
 
+### First in the portal
+
+1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click **Agents**, then `nexa-docs-helper`, your
+   helper from section 4 of Lab 5.3. Isn't it there anymore? Make it again there. It takes a few minutes.
+2. At the top right of the chat, open **Metrics**, and clear every evaluator. They're on by default, and their scores cost
+   tokens.
+3. Send this message:
+
+   ```text
+   Which roles can create a prompt agent in Microsoft Foundry?
+   ```
+
+4. It stops, and asks before it calls its tool. This time, say no. Do you see no button for that? Then leave the request open, and start a
+   new chat.
+
+What does the agent do without its tool? ________________________________________________
+
+If it still answers, that's from its training, not from Microsoft's pages. And look at who was asked: whoever sits in the chat. A refund
+needs an advisor, and that's why the lesson's approval is in code.
+
+### In the script
+
 So far the script always says yes for the person. Now you're the person. Open `lesson_5_5_approvals_flow.py`, find the function
 `person_decides`, and put this right above the line `for who in deciders:`. Copy it from the Markdown file of this lab, because in Python
 every space at the start of a line counts:
@@ -280,7 +303,8 @@ My answer: ________________________________________________________________
 
 ## 8. Clean up
 
-The agent of this lab ran in your script, so there is nothing of it to delete in Azure. Stop the API with `Ctrl+C` in its window. Its
+The agent of this lab ran in your script, so there is nothing of it to delete in Azure. You don't need the helper from the portal
+anymore. It costs nothing, and the cleanup deletes it. Stop the API with `Ctrl+C` in its window. Its
 approvals, the rebooking and the refund are gone with it, because it keeps them in memory. The audit log and your saved files stay.
 
 Your question stays in your fork too. If you want the original script back, look at your changes with `git diff` first. This command throws

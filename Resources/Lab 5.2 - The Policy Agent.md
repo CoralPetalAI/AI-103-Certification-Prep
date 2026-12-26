@@ -10,7 +10,8 @@
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 5.2
 
 Give the disruption agent Nexa Air's policies, and hold two chats with it. Then ask it something the policies don't cover, and see if
-it says so. Our run cost less than three cents of tokens, and you do two to four. The searches cost a cent or two more.
+it says so. Our run cost less than three cents of tokens, and you do two to four. The searches and the messages in the portal cost a few
+cents more.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -24,7 +25,8 @@ it says so. Our run cost less than three cents of tokens, and you do two to four
 
 > [!NOTE]
 > We built the store and ran both chats with this script on December 19, 2026, on a Mac, in a project of our own. On December 23, we
-> asked the agent the question of section 4 too. We haven't run anything on Windows or Linux.
+> asked the agent the question of section 4 too. The steps in the portal weren't part of those runs, and we haven't run anything on
+> Windows or Linux.
 
 ## 1. Before you start
 
@@ -95,8 +97,45 @@ Every command in this lab is one line. If you're reading the PDF, copy the long 
 
 ## 2. Build the store
 
-This uploads the eleven current pages of the policy library, without the old FAQ, to one vector store. Run it once: `store.json`
-remembers only the last store you built. It can take a minute or two.
+### In the Foundry portal
+
+1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click **Agents**, then
+   `nexa-disruption-agent`. Isn't it there anymore? Then make it again first: section 4 of Lab 5.1, up to its second heading, **With the
+   script**.
+2. Under **Tools**, click **Add**, then **File search**. Then click **Upload files**.
+3. Under **Attach files**, pick these eleven files from `Datasets/documents/policy` in your fork. Leave out `help-center-faq-2025.html`,
+   because it's old, and the folder `fare-policy-2027-05`. Then click **Attach**:
+
+   | # | File | # | File |
+   |---|---|---|---|
+   | 1 | `baggage-policy.html` | 7 | `passenger-rights-eu261.html` |
+   | 2 | `compensation-goodwill-policy.html` | 8 | `passenger-rights-uk261.html` |
+   | 3 | `conditions-of-carriage-summary.html` | 9 | `passenger-rights-us-dot.html` |
+   | 4 | `disruption-rebooking-policy.html` | 10 | `refund-policy-2026.html` |
+   | 5 | `fare-brands-guide.html` | 11 | `special-assistance-guide.html` |
+   | 6 | `nexamiles-guide.html` | | |
+
+4. The portal puts them into a new vector store. Write its name down, because you look for it again in section 5. It's called
+   ________________________________.
+5. Wait until the files are ready, and click **Save**.
+6. At the top right of the chat, open **Metrics**, and clear every evaluator. They're on by default, and their scores cost
+   tokens.
+7. Send this message:
+
+   ```text
+   What does your policy say about refunds when you cancel my flight and I don't travel? I only want to know the policy.
+   ```
+
+   Does the agent ask for a booking all the same? Then start a new chat, and send it again.
+8. Find the source of its answer. Which page is it? Open that page in `Datasets/documents/policy`, and find the sentence behind the
+   answer.
+
+The page is ________________________________.
+
+### With the script
+
+The script makes a store of its own, so for a while you have two. This uploads the eleven current pages of the policy library, without
+the old FAQ. Run it once: `store.json` remembers only the last store the script built. It can take a minute or two.
 
 ```bash
 python notebooks/lesson_5_2_policy_agent.py build-store --save store.json
@@ -149,6 +188,22 @@ The model writes its own replies and its own search queries, so yours will diffe
 
 The sentence behind the answer, or its first words: ________________________________________________________________________________________________________________________
 
+### One chat, and a new one, in the portal
+
+1. On the home page, click **Agents**, then `nexa-disruption-agent`. At the top right of the chat, open **Metrics** again, and clear
+   every evaluator that's still checked. Then send this message:
+
+   ```text
+   I'd like seat 14C.
+   ```
+
+2. In the same chat, ask: `Which seat did I ask for?`
+3. Start a new chat with the small bubble at the top right of the chat, and ask the same question.
+
+If the agent asks for a function here, nothing answers it. Start a new chat, and try again.
+
+In the new chat, it knows ________________________________________________.
+
 ## 4. Ask something the policies don't cover
 
 A traveler with an allergy asks about peanuts. That question matters, and a model can easily make up a friendly answer. First make sure
@@ -194,8 +249,8 @@ The agent answered: ____________________________________________________________
 
 ## 5. Delete the store
 
-You're done with the store. Yours is small enough to be free, but a big one costs money every day, so make this a habit. This deletes
-the store and the uploaded copies of the pages, and nothing on your computer:
+You're done with both stores. Yours are small enough to be free, but a big one costs money every day, so make this a habit. This deletes
+the script's store and its uploaded copies of the pages, and nothing on your computer:
 
 ```bash
 python notebooks/lesson_5_2_policy_agent.py delete-store --store store.json
@@ -207,6 +262,17 @@ deleted nexa-policy-library and its 11 files
 
 Your agent still exists, but its file search has nothing to search anymore. Lab 5.3 builds the store again for one of its steps, with the
 command of section 2.
+
+### The store from the portal
+
+The script deletes only its own store. The other one is still there:
+
+1. On the home page of your project, click **Data**, further down in the menu, then the tab **Vector stores**.
+2. Find the store whose name you wrote down in section 2, and delete it there. Its eleven pages are on the tab **Files**. Delete them,
+   too.
+3. Do you see no way to delete them on these pages? Then leave them. The cleanup in section 6 deletes them with the whole lab, and until
+   then they cost nothing, because the first gigabyte is free.
+4. Go back to **Vector stores**. If both are deleted, and no other lab has a store, the list is empty now.
 
 ## 6. Clean up
 
@@ -236,7 +302,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 6 | `NotFoundError` with code 404 that names a deployment | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |
 | 7 | An error with code 401 or 403 | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 8 | A long pause in the middle of a run | Your mini is at its limit. The script tries again by itself |
-| 9 | You built the store twice | `store.json` only knows the second one. Cleanup deletes both, with the whole lab |
+| 9 | You ran `build-store` twice | `store.json` only knows the second store. Cleanup deletes both, with the whole lab |
 | 10 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 11 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 

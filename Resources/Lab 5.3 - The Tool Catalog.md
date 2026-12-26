@@ -27,8 +27,8 @@ extras let Foundry run the tools itself: the API and its MCP server in Azure, an
 
 > [!NOTE]
 > We ran sections 3 to 6 on December 19, 2026, on a Mac, in a project of our own. On December 23, we ran your corrected `local_time()`
-> and sections 7 and 8, with the commands as they stand here, from a clean copy of these files. We haven't run anything on Windows or
-> Linux.
+> and sections 7 and 8, with the commands as they stand here, from a clean copy of these files. The steps in the portal weren't part of
+> those runs, and we haven't run anything on Windows or Linux.
 
 ## 1. What it costs
 
@@ -37,6 +37,8 @@ extras let Foundry run the tools itself: the API and its MCP server in Azure, an
 | 1 | Sections 3 to 6 | Less than one cent for the mini. One cent for two scanned pages ($5.00 per 1,000 pages). Less than a third of a cent for each search of the policies, as in Lab 5.2 | You delete the store in section 6 |
 | 2 | Section 7, optional | $0.17 a day for a small registry. The app costs nothing while nobody calls it. Less than one cent for the mini | `azd down`, in section 7.6 |
 | 3 | Section 8, optional | **$0.101 an hour** for the search service, about $2.40 a day. Less than one cent for the models | You delete the service in section 8 |
+
+The helper you make in section 4 costs a cent or two more: a few calls to your mini. Microsoft's server is free.
 
 Do the two extras only if you have the time to take them down on the same day.
 
@@ -156,6 +158,51 @@ it. Change both to `9999`, and run the command again. What does an agent get to 
 It gets ________________________________________________________________.
 
 Set both back to 297. Then open `nexa_air_mcp.py`, and look at `request_approval()`. Who fills in `requested_by`?
+
+### Connect Microsoft's server in the portal
+
+Your own server runs on your computer, and Foundry can't call it there. So for a first try in the portal, take one that's already on the
+internet. Microsoft Learn has a public MCP server for its documentation. It's free, and it needs no key.
+
+1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click **Agents**, then **New agent**, then
+   **Build an agent**.
+2. Replace the name that's there with `nexa-docs-helper`, leave the mode on **Text**, and click **Create agent and open playground**. It's a
+   helper for your team, not for travelers.
+3. Two steps first, as in Lab 5.1. Under **Model**, choose `gpt-5.4-mini` instead of `model-router`. And under **Tools**, remove **Web
+   search**, so that this helper can only look things up on that server.
+4. Into the box **Instructions**, paste:
+
+   ```text
+   You help our own developers with questions about Microsoft Foundry. Always look the answer up in Microsoft Learn first, and name the page. Keep it short.
+   ```
+
+5. Under **Tools**, click **Add**, then **Add a new tool**. Open the tab **Custom**, click **Model Context Protocol (MCP)**, then
+   **Create**.
+6. Fill in the form, and click **Connect**:
+
+   | # | Field | What to enter |
+   |---|---|---|
+   | 1 | **Name** | `microsoft-learn` |
+   | 2 | **Remote MCP Server endpoint** | `https://learn.microsoft.com/api/mcp` |
+   | 3 | **Authentication** | **Unauthenticated** |
+
+7. The server is now under **Tools**. Click **Save**.
+8. At the top right of the chat, open **Metrics**, and clear every evaluator. They're on by default, and their scores cost
+   tokens.
+9. Send this message:
+
+   ```text
+   How do I delete a vector store in Foundry Agent Service?
+   ```
+
+10. The agent stops, and asks you first. Read which tool it wants to call, and what it wants to send. Then click **Approve**. It may ask
+    more than once.
+11. Which page does the answer name? Open it on Microsoft Learn, and check. If it names none, ask: `Which page is that from?`
+
+It asked for the tool ________________________________, with ________________________________.
+
+Your question goes to the server, so never send anything private to one that isn't yours. And keep this helper: you need it once more, in
+Lab 5.5.
 
 ## 5. Read a claim form
 
@@ -476,6 +523,8 @@ cleanup doesn't delete it.
 Stop the API with `Ctrl+C` in its window. Are you doing another lab of this module today? Then keep the lab and its mini, which costs
 nothing while it's idle. Clean up at the end of the last lab you do.
 
+Your helper from section 4 can stay, too. It costs nothing while nobody asks it anything, and the cleanup deletes it.
+
 Otherwise clean up now. Cleanup deletes the whole group `rg-ai103-lab` without asking. Your scripts and your saved files stay on your
 computer:
 
@@ -504,6 +553,7 @@ or `crnexaair`, that's section 7: do 7.6 now.
 | 12 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 | 13 | `All connection attempts failed`, or `MCPError`, from `mcp-local` | The MCP server wasn't ready in time. Try again. Still the same? Then stop the program that uses port 8051 |
 | 14 | `environment already exists` from `azd env new` | You've done section 7 before. Is all of it deleted (7.6)? Then run `azd env remove nexa-air-tools`, answer with `y`, and run `azd env new` again |
+| 15 | The helper in the portal answers without asking you first | It answered from its training. Start a new chat, and say in your message: look it up in Microsoft Learn |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 
