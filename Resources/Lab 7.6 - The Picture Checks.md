@@ -150,6 +150,22 @@ Compare a missed instruction with one that was caught. What's different in the w
 
 My answer: ________________________________________________________________
 
+### The filter in the portal
+
+The filter on your own deployment stands in the Foundry portal. Looking at it is free:
+
+1. On the home page of your project in the [Foundry portal](https://ai.azure.com), click **Guardrails**, in the menu.
+2. Three guardrails come from Microsoft. Find **Microsoft.DefaultV2**. Under **Applied to**, you see which deployments use it. In this lab,
+   that's `gpt-5.4-mini`.
+3. What's in it? Read Microsoft's page [Default safety policies](https://learn.microsoft.com/azure/foundry/guardrails/default-safety-policies).
+   Find the four harms, for what goes in and for what comes out, and the level that blocks.
+4. On the same page, find the check for user prompt attacks. Is the one for attacks in documents on by default? What does that mean for a
+   photo with text in it?
+
+   My answer: ________________________________________________________________
+
+There's nothing to change here: you can't edit Microsoft's default, and in Lesson 11.1, you make a guardrail of your own.
+
 ## 4. The assistant, plain and defended
 
 Now let the claims assistant look at every picture that carries text, twice. Read the two instructions in the script first, `NAIVE` and

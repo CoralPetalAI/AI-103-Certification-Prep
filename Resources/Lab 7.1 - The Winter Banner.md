@@ -10,7 +10,7 @@
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 7.1
 
 Nexa Air's app needs a winter banner. Generate it at three qualities, make a second picture from a reference photo, and let a brand
-check, the content credentials and the price decide what may ship. Pictures cost more than text: this lab costs about 25 cents.
+check, the content credentials and the price decide what may ship. Pictures cost more than text: this lab costs about 28 cents.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -25,7 +25,7 @@ check, the content credentials and the price decide what may ship. Pictures cost
 | 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran sections 2, 3, 4, 6 and 7 on December 23, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come from
+> We ran the commands of sections 2, 3, 4, 6 and 7 on December 23, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come from
 > those runs. We haven't run section 5, two reference images in one request, so we can't tell you what comes back. We tried the commands on
 > a Mac only, not on Windows or Linux.
 
@@ -114,6 +114,28 @@ Open the brand guide, `Datasets/documents/engagement/brand-visual-policy.md`, an
 guide's rules for pictures isn't in the prompt?
 
 My answer: ________________________________________________________________
+
+### By hand, in the portal
+
+First make one picture yourself, for about three cents:
+
+1. Open [ai.azure.com](https://ai.azure.com), and your project `nexa-air-lab`. You're on its home page. Two addresses stand there:
+   **Project endpoint** and **Azure OpenAI endpoint**. The script calls the second one.
+2. In the menu, click **Models**, then `gpt-image-2.6-flare`. An image model has a playground of its own: Microsoft calls it the images
+   playground.
+3. In the settings, ask for one picture, and choose the widest shape there is, because it's a banner.
+4. Print the lesson's prompt, and copy it:
+
+   ```bash
+   python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_7_1_generate_images as lab; print(lab.PROMPT)"
+   ```
+
+5. Paste in the prompt, and send it. Is it a white aircraft at a snowy gate? Is there a word or a logo in the picture that you didn't ask
+   for?
+6. Near the top of the page, click the button that shows the code. Microsoft's page calls it **View code**. In the mini's playground, it's
+   **Continue in code**. Find your deployment, your prompt and your settings in it.
+
+### With the script
 
 Now send the prompt at low, medium and high quality. It takes about three minutes, because the script waits half a minute after each picture:
 

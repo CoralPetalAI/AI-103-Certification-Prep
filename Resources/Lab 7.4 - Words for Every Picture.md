@@ -93,6 +93,31 @@ your fork.
 
 ## 2. Write both captions
 
+### By hand, in the portal
+
+Start with one photo, for under a cent:
+
+1. On the home page of your project in the [Foundry portal](https://ai.azure.com), click **Models**, in the menu, then `gpt-5.4-mini`.
+2. Clear the box **Instructions**. Under **Tools**, open the menu at the end of the row **Web search**, and click **Remove**. The script sends
+   neither.
+3. Click the paper clip in the message box, and attach `Datasets/media/images/scenes/SCN-001.jpg`.
+4. Send the concise prompt:
+
+   ```text
+   Write a caption of at most 12 words for this photo for Nexa Air's media library.
+   ```
+
+5. Start a new chat with the small bubble at the top right. If web search is back, remove it again. Then attach the same photo, and send the
+   detailed prompt. This prints it:
+
+   ```bash
+   python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_7_4_describe_images as lab; print(lab.DETAILED)"
+   ```
+
+6. Which one would you want in a search result? Which one in the picture's record?
+
+### With the script
+
 The first ten scenes get two captions each: a short one, with the picture at low detail, and a detailed one, at high detail. Both prompts are
 in the script, in `CONCISE` and `DETAILED`. Read them first:
 
@@ -210,6 +235,31 @@ Then read three of the new texts: did the prompt lose anything you'd want back?
 My answer: ________________________________________________________________
 
 ## 6. Ask two questions of your own
+
+### The trap, by hand
+
+First ask a photo something it can't answer:
+
+1. Open the mini's playground again, as in section 2, and start a new chat. Is **Web search** there under **Tools**? Then remove it, so the
+   answer can only come from the picture.
+2. Clear the box **Instructions**, and paste in what this prints:
+
+   ```bash
+   python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_7_4_describe_images as lab; print(lab.GROUNDED)"
+   ```
+
+3. Attach `SCN-007.jpg` from the same folder, and ask:
+
+   ```text
+   What flight number is shown on the aircraft or on a sign?
+   ```
+
+4. The answer should be "not visible", with its reason. Look at the photo yourself: is there a number?
+5. Now empty the box **Instructions**, start a new chat, and ask again, with the same photo. What's different?
+
+   My answer: ________________________________________________________________
+
+### Your two, with the script
 
 The script asks three questions about each of the first ten scenes, and the model can answer yes, no or not visible. Now add two of your own:
 

@@ -10,7 +10,7 @@
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 7.2
 
 The brand team wants part of a photo changed, and everything else left as it was approved. Edit four photos, measure what really changed,
-and paste the original back where nothing may move. Then draw a mask of your own. This lab costs about 25 cents.
+and paste the original back where nothing may move. Then draw a mask of your own. This lab costs about 29 cents.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -24,7 +24,7 @@ and paste the original back where nothing may move. Then draw a mask of your own
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran sections 2, 3, 4 and 6 on December 23, 2026, on a Mac, in a project of our own, once each, and the check of the originals in section
+> We ran the commands of sections 2, 3, 4 and 6 on December 23, 2026, on a Mac, in a project of our own, once each, and the check of the originals in section
 > 4 on December 19. The numbers under "ours" come from those runs. We haven't sent section 5's snow edit to the model, so we can't tell you what
 > comes back. We tried the commands on a Mac only, not on Windows or Linux.
 
@@ -103,7 +103,30 @@ Read `EDITS` in the script: four edits of three photos, two with a mask and two 
 
 My guess: ________________________________________________________________
 
-Now run them. It takes about four minutes, because the script waits half a minute after each picture:
+### By hand, in the portal
+
+Try one of the four yourself, the one with the red tail. It costs about four cents:
+
+1. On the home page of your project in the [Foundry portal](https://ai.azure.com), click **Models**, in the menu, then
+   `gpt-image-2.6-flare`, as in Lab 7.1.
+2. Attach `Datasets/media/images/reference/REF-04.jpg`, the aircraft in snow. In the settings, choose the widest shape there is, like the
+   photo.
+3. Send this prompt, without a mask:
+
+   ```text
+   Paint the aircraft's tail bright red. Keep everything else as it is. No text, no people.
+   ```
+
+4. Compare the result with the photo. What else changed? Write down your guess: the script will measure it.
+
+   What else changed, my guess: ________________________________________________
+
+The masks come with the script. Microsoft's page on the [playgrounds](https://learn.microsoft.com/azure/foundry/concepts/concept-playgrounds)
+offers inpainting there for gpt-image-1 and gpt-image-2, and doesn't name our model.
+
+### With the script
+
+Now run all four. It takes about four minutes, because the script waits half a minute after each picture:
 
 ```bash
 python notebooks/lesson_7_2_edit_images.py edit --save edits.json
