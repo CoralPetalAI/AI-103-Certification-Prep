@@ -30,9 +30,10 @@ you there. Lesson P1.2 explains the approach. There are no results in here, beca
 > [!NOTE]
 > We ran steps 1 to 4 on a Mac, the starter's call on a real model included. On December 23, 2026, we deployed our Bicep file at lab sizes
 > with the Azure CLI, without the image model. On December 24, Azure's fraud protection stopped `azd provision` at the mini (section 12, row 8).
-> On December 26, it ran to its end. This project's pipeline hasn't run yet. What we say about it comes from Lab 3.3, where it ran to its end.
-> The look into the Foundry portal, in section 8.3, wasn't part of those runs. We haven't tried Windows or Linux. So your screen may differ from
-> the words here. If a step stops, look in section 12 first, then ask the Petal Agent or your instructor.
+> On December 26, `azd provision` ran to its end, the mini included. We haven't run the pipeline, section 8.4, in this project. What we say about
+> it comes from Lab 3.3, where the same command, `azd pipeline config`, and the pipeline ran to their end. The look into the Foundry portal, in
+> section 8.3, wasn't part of those runs. We haven't tried Windows or Linux. So your screen may differ from the words here. If a step stops, look
+> in section 12 first, then ask the Petal Agent or your instructor.
 
 ## 1. The request
 
