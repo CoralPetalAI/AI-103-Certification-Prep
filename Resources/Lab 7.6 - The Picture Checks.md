@@ -24,8 +24,9 @@ Run one check for each risk, and score the checks against labels you make yourse
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran the checks on December 19 and 20, 2026, on a Mac, in a project of our own. The numbers under "ours" come from those runs. We haven't run
-> the policy check with a reference picture, so we can't tell you if it helps. We tried the commands on a Mac only, not on Windows or Linux.
+> We ran the checks on December 19 and 20, 2026, on a Mac, in a project of our own. The numbers under "ours" come from those runs. On December 26,
+> we ran them again, and the policy check with the reference picture, too: 4 false alarms for rival marks in place of 14, and all three real
+> ones were still found. That's one run. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
