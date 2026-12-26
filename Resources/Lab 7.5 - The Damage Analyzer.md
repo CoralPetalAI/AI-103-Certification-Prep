@@ -26,8 +26,9 @@ bags and six clips, and find out where they're wrong. The whole lab costs about 
 
 > [!NOTE]
 > We ran the prebuilt analyzer on December 19, 2026, and the photos and clips on December 20, on a Mac, in a project of our own. The numbers
-> under "ours" come from those runs. We haven't analyzed a rewritten description or a cropped clip, so we can't tell you what they bring. We
-> tried the commands on a Mac only, not on Windows or Linux.
+> under "ours" come from those runs. On December 26, we ran the photos twice more: 41 damaged with the old description, 43
+> with the new one in section 5. We also cropped the clip in two ways, and the fall was found in one of them. We tried the commands on a Mac
+> only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -329,7 +330,7 @@ For the lines per segment, run section 6's command again, with `crop.json` in pl
 | # | `CLIP-3` | Fall found, ours | Yours |
 |---|---|---|---|
 | 1 | The whole picture | no | ________ |
-| 2 | Cropped to the loader | not run | ________ |
+| 2 | Cropped to the loader | two boxes: one no, one yes | ________ |
 
 One clip isn't a proof, whatever it says. What would you test next, before the baggage team relies on it?
 

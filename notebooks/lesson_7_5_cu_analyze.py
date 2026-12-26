@@ -36,7 +36,7 @@ import time
 from pathlib import Path
 
 import requests
-from azure.identity import DefaultAzureCredential
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 
 API = "api-version=2025-11-01"
 DEPLOYMENT = "gpt-5.4-mini"
@@ -97,12 +97,12 @@ def endpoint():
     return os.environ["FOUNDRY_PROJECT_ENDPOINT"].split("/api/projects/")[0] + "/contentunderstanding"
 
 
-CREDENTIAL = DefaultAzureCredential()     # caches its token until it's close to expiring
+CREDENTIAL = DefaultAzureCredential(process_timeout=60)     # give a slow `az` a minute, not ten seconds
+TOKEN = get_bearer_token_provider(CREDENTIAL, "https://cognitiveservices.azure.com/.default")   # keeps the token until it's close to expiring
 
 
 def headers():
-    tok = CREDENTIAL.get_token("https://cognitiveservices.azure.com/.default").token
-    return {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+    return {"Authorization": f"Bearer {TOKEN()}", "Content-Type": "application/json"}
 
 
 def defaults(_=None):
