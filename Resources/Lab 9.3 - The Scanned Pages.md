@@ -26,7 +26,8 @@ and it costs about 15 cents.
 
 > [!NOTE]
 > We ran the script commands of sections 2, 4, 5 and 6 on December 21, 2026, on a Mac, on services of our own. The numbers under "ours" come from
-> those runs. The `az` commands haven't run in exactly this form, and we haven't tried anything here on Windows or Linux.
+> those runs. On December 26, we did the portal steps of section 2, too. The `az` commands haven't run in exactly this form, and we haven't tried
+> anything here on Windows or Linux.
 
 ## 1. Before you start
 
@@ -153,12 +154,14 @@ Your indexer told you on the first day:
 1. On the home page of the [Azure portal](https://portal.azure.com), click **Resource groups**, then `rg-ai103-lab`, then your Free search
    service. In the menu, open **Search management**, and click **Indexers**, then `nexa-ops-docs`.
 2. Find the first run, the one with 96 documents. What does it say? ________________
-3. Click its status. How many warnings are there? ________
-4. Read one of them. What did the indexer keep of this file, and what did it skip?
+3. Click its status, and scroll down to the warnings. How many are there? ________
+4. They stand in one group. Read the line at its top, though the page cuts off the end. What did the indexer keep of these files, and what did it
+   skip?
 
    My answer: ________________________________________________________________
 
-Is your first run no longer in the list? You kept its warnings in Lab 9.1, and this prints how many there are, and the first one:
+Is your first run no longer in the list? The box **Number of recent runs to show** says 10 at first, so try a higher number. You also kept the
+warnings in Lab 9.1. This prints how many there are, and the first one with its whole sentence:
 
 ```bash
 python -c "import json; w = json.load(open('indexer_run.json', encoding='utf-8'))['warnings']; print(len(w), 'warnings, for example', w[0]['name'], '|', w[0]['details'])"
