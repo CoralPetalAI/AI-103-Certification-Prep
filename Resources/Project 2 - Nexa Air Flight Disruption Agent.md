@@ -239,15 +239,12 @@ python projects/p2/disruption_agent.py build
 
 ### Look at it in the Foundry portal
 
-1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click **Agents**, then
-   `nexa-disruption-agent`, the name in your starter.
-2. Read its version and its model. Is the version higher than 1? Then the agent of Lab 5.1 is still there: it has the same name, and each
-   build adds a version.
+1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. Click **Agents**, then `nexa-disruption-agent`.
+2. Read its version and its model. Each build adds a version, and Lab 5.1's agent has the same name.
 3. Under **Instructions**, find your rule for a real option.
 4. Under **Tools**, look for the names that your terminal printed. There should be ten.
 
-Don't chat with it here. Most of its tools are functions: they run in your script, and the portal can't run them. But look here after
-every build, before you pay for a run.
+Look here after every build, before you pay for a run. But don't chat here: most of its tools run only in your script.
 
 **Check yourself:** does the list of tools show ten names? Is `approval_id` missing from all three actions? What does
 `check_compensation` say about a flight that left from the US?
