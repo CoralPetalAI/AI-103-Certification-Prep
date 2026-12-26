@@ -20,7 +20,7 @@ the photos, calls and clips into text.
 | 3 | [Create a Free search service](#3-create-a-free-search-service) | 9.1.3, 9.1.5 |
 | 4 | [Build the data source, the index and the indexer](#4-build-the-data-source-the-index-and-the-indexer) | 9.1.4, 9.1.5 |
 | 5 | [Turn photos, calls and clips into text, and push them](#5-turn-photos-calls-and-clips-into-text-and-push-them) | 9.1.6 |
-| 6 | [Check the counts and the storage](#6-check-the-counts-and-the-storage) | 9.1.6, 9.1.7 |
+| 6 | [Check the counts and the storage](#6-check-the-counts-and-the-storage) | 9.1.6, 9.1.6a, 9.1.7 |
 | 7 | [Clean up](#7-clean-up) | 9.1.9, 1.4.8 |
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
@@ -124,6 +124,14 @@ python notebooks/lesson_9_1_ingest.py upload
 It creates the container `m9-search-content`, and ends with `uploaded 96 files to m9-search-content`. If you get
 `AuthorizationPermissionMismatch` instead, your role isn't active yet. Wait up to ten minutes, and run it again.
 
+### Look at it in the Azure portal
+
+1. Open [portal.azure.com](https://portal.azure.com). On its home page, click **Resource groups**, then `rg-ai103-lab`, then your storage account.
+2. In the menu, open **Data storage**, and click **Containers**, then `m9-search-content`.
+3. You see the folders `maintenance` and `policy`. Does the portal say that you don't have permission instead? The account's keys are off, so the
+   portal needs your role: click **Switch to Microsoft Entra user account**, and give the role up to ten minutes.
+4. Open `maintenance`, and find `MX-041.pdf`.
+
 ## 3. Create a Free search service
 
 You can have one Free service per subscription. This shows whether you already have one, and in which group:
@@ -216,6 +224,14 @@ python -c "import json; r = json.load(open('indexer_run.json', encoding='utf-8')
 | 5 | Maintenance documents in the index | 60 | ________________ |
 
 Does your run say something other than `success`? Open `indexer_run.json`: `errorMessage` says why.
+
+### The same in the Azure portal
+
+1. On the home page of the [Azure portal](https://portal.azure.com), click **Resource groups**, then `rg-ai103-lab`, then your search service.
+2. Close the block **Essentials**, and click the tab **Usage**. How many of your three indexes are taken? ________
+3. In the menu, open **Search management**, and click **Indexers**, then `nexa-ops-docs`.
+4. Every line in the list of runs, the **Execution details**, is one run. Find yours, with 96 documents. Do you still have the service tomorrow?
+   Then come back, and look at the new line on top. How many documents did that run read? ________
 
 > [!IMPORTANT]
 > Keep `indexer_run.json` in the root of your fork. It also has a list called `warnings`, and Lab 9.3 opens it.
@@ -312,6 +328,25 @@ python -c "import json; r = json.load(open('first_search.json', encoding='utf-8'
 Play the clip, `Datasets/media/clips/CLIP-1.mp4`, from that second. Is it the right place?
 
 My answer: ________________________________________________________________
+
+### Ask in the Azure portal
+
+1. Open your search service from the portal's home page, as in section 4. In the menu, open **Search management**, and click **Indexes**, then
+   `nexa-ops`.
+2. How many documents does it hold? Compare the number with your own count above: ________
+3. Click the tab **Fields**. Which fields are filterable? ________________________________
+4. Go to the tab **Search explorer**, type `baggage belt`, and click **Search**. Are the first three titles the same as from
+   the command? ________
+5. Click **View**, and choose **JSON view**. Clear the box, paste this, and click **Search**. It's the question with the filter:
+
+   ```json
+   {
+     "search": "baggage belt",
+     "filter": "source_type eq 'clip'",
+     "select": "title, source_type, start_seconds",
+     "count": true
+   }
+   ```
 
 ## 7. Clean up
 

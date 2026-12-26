@@ -25,7 +25,7 @@ code checks what the analyzers read, and you compare it with a quick script.
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran sections 2 to 6 on December 21, 2026, on a Mac, in a project of our own, once each and with all the files. The numbers under "ours"
+> We ran the commands of sections 2 to 6 on December 21, 2026, on a Mac, in a project of our own, once each and with all the files. The numbers under "ours"
 > come from that run. On December 24, we ran section 2 again, and the 40 receipts of section 6, with these commands. Every number was the same.
 > We haven't sent the sample to the two analyzers on its own: the prices and times of sections 4 and 5 are counted from the full run. A second
 > run of the same files can read a field differently, or give it another confidence. We tried the commands on a Mac only, not on Windows or
@@ -131,7 +131,7 @@ You pay Content Understanding for each page, and the mini for its tokens:
 
 | # | Step | You send | Price |
 |---|---|---|---|
-| 1 | Section 2: read and layout on one pack | 5 calls | 2 cents |
+| 1 | Section 2: read and layout on one pack, and on one sheet by hand | 7 calls | 3 cents |
 | 2 | Section 4: the claim-form analyzer | 30 forms | 27 to 36 cents |
 | 3 | Section 5: the receipt analyzer | 40 receipts | 35 to 47 cents |
 | 4 | Section 6: read | 40 receipts | 4 cents |
@@ -176,6 +176,22 @@ python notebooks/lesson_9_5_extract.py layers PK-001 --file receipt-3.png --only
 On the page, that word is in "Bag tag number". Our OCR read `Bay tag mumber`. What does yours say, and what did layout add to the text?
 
 My answer: ________________________________________________________________
+
+### The same two layers by hand
+
+Now a page with a table and checkboxes, in Content Understanding Studio. It's a sample sheet, and it isn't one of the claims:
+
+1. Open [contentunderstanding.ai.azure.com](https://contentunderstanding.ai.azure.com), and sign in. Isn't your lab's resource connected yet? Open
+   the settings, click **+ Add resource**, choose it, and click **Next**. Leave the box **Enable autodeployment for required models if no defaults
+   are available** empty, because you make your deployments yourself, and click **Save**.
+2. On the Studio's home page, open the prebuilt analyzers, and choose read, `prebuilt-read`. A sample is already there. Upload
+   `Datasets/samples/itemized-claim-sheet.pdf` instead, and run it. This page and the next one cost less than a cent together.
+3. Go back, choose layout, `prebuilt-layout`, and run it on the same sheet.
+
+| # | Look at | Read | Layout |
+|---|---|---|---|
+| 1 | Is there a table? | ________ | ________ |
+| 2 | Can you tell which box is checked? | ________ | ________ |
 
 ## 3. Map the embedding model, create the two analyzers
 

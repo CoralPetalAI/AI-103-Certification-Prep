@@ -146,7 +146,19 @@ python notebooks/lesson_9_3_find_empty.py --save empty_docs.json
 | 3 | `empty_by_type`: what kind of files they are | All `.png` | ________________ |
 | 4 | `only_empty_count`: questions that only an empty document could answer, of 50 | 15 | ________ |
 
-Your indexer told you on the first day. Open the list of warnings that you kept in Lab 9.1:
+### The warnings in the Azure portal
+
+Your indexer told you on the first day:
+
+1. On the home page of the [Azure portal](https://portal.azure.com), click **Resource groups**, then `rg-ai103-lab`, then your Free search
+   service. In the menu, open **Search management**, and click **Indexers**, then `nexa-ops-docs`.
+2. Find the first run, the one with 96 documents. What does it say? ________________
+3. Click its status. How many warnings are there? ________
+4. Read one of them. What did the indexer keep of this file, and what did it skip?
+
+   My answer: ________________________________________________________________
+
+Is your first run no longer in the list? You kept its warnings in Lab 9.1, and this prints how many there are, and the first one:
 
 ```bash
 python -c "import json; w = json.load(open('indexer_run.json', encoding='utf-8'))['warnings']; print(len(w), 'warnings, for example', w[0]['name'], '|', w[0]['details'])"
@@ -266,6 +278,15 @@ python -c "import json; [print(i['chunks'], 'chunks from', i['documents_with_chu
 | 3 | Recall at five, hybrid | 0.428 | ________ | 0.762 | ________ |
 | 4 | Questions with the best document among the first five, hybrid | 35 | ________ | 50 | ________ |
 
+### Look at both indexers in the Azure portal
+
+This time, it's your Basic service:
+
+1. On the portal's home page, click **Resource groups**, then `rg-ai103-lab`, then the Basic service. In the menu, open **Search management**, and
+   click **Indexers**. There are two now. How many documents did each one process? ________ and ________
+2. In the same menu, click **Skillsets**, then `nexa-mx-ocr-skills`. You see the skills as JSON, the same as in the script. Find the skill that
+   calls your model, `text-embedding-3-small`.
+
 ## 6. Tag and filter the equipment
 
 A technician wants to see the documents of one kind of equipment only. Every document names it on one line, "Applies to". Read `equipment` in
@@ -297,6 +318,25 @@ Now filter by a tag of your choice, for example this one:
 ```bash
 python notebooks/lesson_9_3_custom_skill.py run --question "daily check" --equipment "belt loaders"
 ```
+
+### The filter in the Azure portal
+
+1. Open your Basic service from the portal's home page, as in section 5. In the menu, open **Search management**, and click **Indexes**, then
+   `nexa-mx-chunks`. In the lesson, it's a copy of these chunks on our Free service, so the index has another name there.
+2. In the tab **Search explorer**, click **View**, then **JSON view**. Clear the box, paste this, and click **Search**:
+
+   ```json
+   {
+     "search": "daily check",
+     "filter": "equipment/any(e: e eq 'galley ovens')",
+     "select": "title, chunk, equipment",
+     "top": 5
+   }
+   ```
+
+3. Read the text that comes back. Could this search have found the page before OCR? Why, or why not?
+
+   My answer: ________________________________________________________________
 
 ## 7. Clean up, today
 

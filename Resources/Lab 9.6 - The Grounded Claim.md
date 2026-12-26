@@ -111,18 +111,30 @@ in `.cu_cache`, so a second run doesn't pay again:
 
 | # | Step | Ours, at list price |
 |---|---|---|
-| 1 | Section 2: the policy, three pages, read twice | 4 cents |
+| 1 | Section 2: the policy, three pages, read twice with the script | 4 cents |
 | 2 | Section 3: document search on one pack, four files | 4 cents |
 | 3 | Section 5: ten packs, 25 files | 23 to 31 cents |
 | 4 | The embeddings and the agent's note | Less than a cent |
 
-A Free search service costs nothing. The prices are those of Lab 9.5, for East US 2 in Azure's public price list
+The policy once more by hand, in section 2, adds a few cents at most. A Free search service costs nothing. The prices are those of Lab 9.5, for
+East US 2 in Azure's public price list
 ([Azure Retail Prices](https://learn.microsoft.com/rest/api/cost-management/retail-prices/azure-retail-prices)), read on December 23, 2026.
 
 ## 2. Run document search on the baggage policy
 
-This reads `Datasets/documents/policy/baggage-policy.pdf` twice, as plain text and with document search. Then it cuts the markdown into chunks and
-embeds them:
+### By hand, in the Studio
+
+1. Open [contentunderstanding.ai.azure.com](https://contentunderstanding.ai.azure.com), and sign in. Isn't your lab's resource connected yet? Open
+   the settings, click **+ Add resource**, choose it, and click **Next**. Leave the box **Enable autodeployment for required models if no defaults
+   are available** empty, because you make your deployments yourself, and click **Save**.
+2. On the Studio's home page, open the prebuilt analyzers, and choose document search, `prebuilt-documentSearch`. A sample is already there.
+   Upload `Datasets/documents/policy/baggage-policy.pdf` instead, and run it. Three pages cost a few cents at most.
+3. Find "Carry-on bags". How do you see now that it's a heading? ________________________________
+4. Read the summary. What does it leave out that a traveler would ask for? ________________________________
+
+### With the script
+
+This reads the same policy twice, as plain text and with document search. Then it cuts the markdown into chunks and embeds them:
 
 ```bash
 python notebooks/lesson_9_6_cu_rag.py rag --save cu_rag_run.json
