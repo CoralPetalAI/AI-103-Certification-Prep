@@ -21,14 +21,15 @@ question, and that's a small fraction of a cent.
 | 4 | [Provision it with azd](#4-provision-it-with-azd) | 3.3.5 |
 | 5 | [Set up the pipeline](#5-set-up-the-pipeline) | 3.3.6 |
 | 6 | [Push a change](#6-push-a-change) | 3.3.6, 3.3.8 |
-| 7 | [Add the agent](#7-add-the-agent) | 3.3.7 |
+| 7 | [Add the agent](#7-add-the-agent) | 3.3.7, 3.3.8 |
 | 8 | [Clean up](#8-clean-up) | 1.4.8 |
 | 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
 > We ran this lab on December 23 and 24, 2026, on a Mac: sections 2 to 7 with both jobs of the pipeline to their end, and the
 > cleanup of section 8. We left out the image model, because we had no quota for it. We used a new repository instead of a fork, and
-> worked from the command line. So we haven't seen **Sync fork**, or any of GitHub's pages. We haven't tried Windows or Linux either.
+> worked from the command line. So we haven't seen **Sync fork**, or any of GitHub's pages, and the steps in the Azure portal and the
+> Foundry portal weren't part of that run. We haven't tried Windows or Linux either.
 > Your screen may differ from the words here. If a step stops, look in section 9 first, then ask the Petal Agent or your instructor.
 
 ## 1. Before you start
@@ -172,6 +173,16 @@ az cognitiveservices account deployment list --query "[].{name:name, sku:sku.nam
 ```
 
 You should see `gpt-5.4-mini` with 10 units, and the image model with 2 if you kept its line.
+
+### Look it up in the Azure portal
+
+azd printed what it did, and Azure kept a record of it, too:
+
+1. Open [portal.azure.com](https://portal.azure.com) and sign in with the same account. On its home page, click **Resource groups**,
+   then `rg-ai103-lab`.
+2. At the top of the page, open **Essentials**, and find the word **Deployments**. Beside it, you see how many succeeded. Click that.
+3. Open the newest one. Is every resource of your template there, and what does its status say?
+4. At the left, click **Template**. Do you recognize your file? It's the same template as JSON, like the one in `infra/main.json`.
 
 ## 5. Set up the pipeline
 
@@ -330,10 +341,28 @@ in preview, so Microsoft may change them. We used azd 1.41.0. If a command here 
 The first job runs again, and then the second. Its last step, **Check it answers**, passes when the agent gives an answer. Then change
 one sentence of the instructions and push again: the pipeline deploys a new version.
 
+Look at the result in the [Foundry portal](https://ai.azure.com). On your project's home page, click **Agents**, in the menu, then
+`nexa-triage`. At the top, open the list beside **Version**. After your second push, there are two. Is the agent of Lab 3.2 still there?
+Then its versions stand in the list, too: the two newest are your pipeline's.
+
 In both runs, look at the provision step of the first job too. It says `Skipped: Didn't find new changes.` That's not an error. azd
 compares your template with its own last deployment, not with what's in Azure now, and you haven't touched `infra`. So a change by hand,
 like the busy day's fix in the lesson, stays for now: the preview shows it, but azd doesn't undo it. The next change to the template
 puts back the code's value.
+
+### Optional: change it by hand
+
+See it for yourself. Your template says 12 units since section 6, so give the mini 11 by hand. Do it only once: after three changes in
+ten minutes, Azure's fraud protection stopped ours (section 9, row 4).
+
+1. In the Foundry portal, on the home page, click **Manage**, at the top, then **Quota**.
+2. Open the line of `gpt-5.4-mini`, click the pencil, type `11000` tokens a minute, and save.
+3. Change one more sentence of the agent's instructions, and push it, as before.
+4. On GitHub, open the new run, then the job `platform`. In the step **Preview the changes**, do you see the difference? Now read the
+   step after it. Did it put the number back?
+
+We did this on December 24, 2026, with a command in place of the portal. The preview said `11 => 12`. Then azd said
+`Skipped: Didn't find new changes.`, and the mini stayed at 11.
 
 ## 8. Clean up
 

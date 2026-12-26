@@ -278,6 +278,10 @@ azd provision --preview -e dev-us
 azd provision -e dev-us
 ```
 
+Then look at the result in the [Foundry portal](https://ai.azure.com). On the home page, at the top left, click the name of your project.
+Beside your lab's own project, is there one project per agent? Open the one for the disruption agent, and click **Models**, in the
+menu. The mini is there, too: a deployment belongs to the resource, so every project can use it.
+
 > [!WARNING]
 > Don't create production environments in your lab. azd suggests the newest one as the default. If you accept, the next
 > `azd provision` uses it, without your cap. Your comment in `azure.yaml` is enough.
