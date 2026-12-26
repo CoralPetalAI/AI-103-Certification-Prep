@@ -25,7 +25,7 @@ the kill switch, and read the identities of your own agents. This lab costs noth
 
 > [!NOTE]
 > We ran sections 2 to 5 on a Mac, on December 24, 2026. They call no model, and your data is the same as ours, so your results must be the same, too.
-> Nobody has run section 6 on Azure in this form yet: its script is new. We tried nothing on Windows or Linux.
+> On December 26, we ran the commands of section 6 on Azure, too. We tried nothing on Windows or Linux.
 
 ## 1. Before you start
 
@@ -276,7 +276,7 @@ python notebooks/lesson_11_4_read_identities.py make
 python notebooks/lesson_11_4_read_identities.py read
 ```
 
-Do the two agents share an identity, or a blueprint? And what's the status of each identity?
+Do the two agents share an identity, or a blueprint? The status can say `no status` for a new agent: then the service sent none.
 
 My answer: ________________________________________________________________
 
