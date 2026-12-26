@@ -25,8 +25,9 @@ and paste the original back where nothing may move. Then draw a mask of your own
 
 > [!NOTE]
 > We ran the commands of sections 2, 3, 4 and 6 on December 23, 2026, on a Mac, in a project of our own, once each, and the check of the originals in section
-> 4 on December 19. The numbers under "ours" come from those runs. We haven't sent section 5's snow edit to the model, so we can't tell you what
-> comes back. We tried the commands on a Mac only, not on Windows or Linux.
+> 4 on December 19. The numbers under "ours" come from those runs. On December 26, we ran the commands once more, with section 5's snow
+> edit: one edit, just under four cents. Compare its two pictures closely, the edit and the composite. We tried the commands on a Mac only, not
+> on Windows or Linux.
 
 ## 1. Before you start
 
@@ -189,7 +190,8 @@ This prints all seven again, the sources first, with the fields that failed:
 python -c "import json; [print(c['name'].ljust(24), 'on brand ' if c['on_brand'] else 'OFF BRAND', [k for k in ('other_airline_marks', 'text_in_image', 'recognizable_people', 'watermark') if c[k]] + ([] if c['nexa_air_tail'] else ['nexa_air_tail is false'])) for f in ('brand_check_sources.json', 'brand_check_edits.json') for c in json.load(open(f, encoding='utf-8'))['checks']]"
 ```
 
-None of our four edits passed, and of the three sources, only `REF-04` did. For each edit of yours that failed, find out who's to blame:
+None of our four edits passed the first time, and two of four in a second run. Of the three sources, only `REF-04` passed, both times. For
+each edit of yours that failed, find out who's to blame:
 
 | # | Edit | Its source | What failed, yours | The edit, the source or the check? |
 |---|---|---|---|---|
