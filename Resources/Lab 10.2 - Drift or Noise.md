@@ -23,9 +23,10 @@ see what a touchier rule would have told you. Then make a real alert that emails
 | 7 | [If something goes wrong](#7-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We made, read and deleted the same action group and the same alert on December 23, 2026, on a Mac, with a throwaway resource of our own. We used a
-> made-up email address, so we haven't seen the passcode of section 5 or an alert email ourselves: that part comes from Microsoft's pages. We haven't
-> tried anything here on Windows or Linux.
+> We made, read and deleted the same action group and the same alert on December 23, 2026, on a Mac, with a throwaway resource of our own. On
+> December 26, we made them again on our lab resource, with a real email address, and let the alert ring: the emails in section 5 are the ones we got.
+> Azure knew that address already, so we haven't seen the passcode ourselves: that part comes from Microsoft's pages. We haven't tried anything here on
+> Windows or Linux.
 
 ## 1. Before you start
 
@@ -234,6 +235,9 @@ python notebooks/lesson_10_2_alerts.py group --email you@example.com
 It prints the group, `ag-lab-10-2`, and your address. **Now check your inbox, and the spam folder.** Azure sends a new address a one-time passcode, and
 you have 30 minutes to enter it. Without that, no alert reaches you. Too late? Open the group in the Azure portal, and select **Resend**.
 
+Have you confirmed this address for another action group before? Then there's no passcode, only an email like ours: "You're now in the lab102 action
+group". It came within a minute.
+
 **When.** Read `create` in `notebooks/lesson_10_2_alerts.py`. How many throttled requests does it take, in how many minutes? Then create the alert, and
 read it back:
 
@@ -251,14 +255,22 @@ python notebooks/lesson_10_2_alerts.py show
 | 5 | `action_group` | ag-lab-10-2 | ________________ |
 
 **Optional: make it ring.** Do you still have the mini from Lab 10.1? Then set `FOUNDRY_PROJECT_ENDPOINT` as in its section 3, and throttle it again, for
-a fraction of a cent. Your alert needs more than five 429s within five minutes, and this burst has given us 12 to 15 each time. We haven't tried it
-together with the alert:
+a fraction of a cent. Your alert needs more than five 429s within five minutes, and this burst has given us 12 to 15 each time:
 
 ```bash
 python notebooks/lesson_10_1_throttle_demo.py headers
 ```
 
-Give it some minutes. This counts your requests of the last 24 hours by status code, and the alert should have sent you an email:
+Now watch your inbox. Our email came less than three minutes after the burst, with the subject "Azure: Activated Severity: 3 l10-2-throttled-requests".
+Find the same three lines in yours:
+
+| # | In the email | Ours | Yours |
+|---|---|---|---|
+| 1 | Value | 13 | ________________ |
+| 2 | Operator | GreaterThan | ________________ |
+| 3 | Threshold | 5 | ________________ |
+
+This counts your requests of the last 24 hours by status code. Does it show more 429s than your email? The email only counts five minutes:
 
 ```bash
 python notebooks/lesson_10_2_alerts.py metrics
@@ -303,7 +315,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 5 | `MissingSubscriptionRegistration` | Your subscription hasn't used Azure Monitor before. Run the command under this table, then try again |
 | 6 | `ResourceNotFound` with `ag-lab-10-2` in the line, from `create` | The action group isn't there. Run `group` first |
 | 7 | `ResourceNotFound` with `l10-2-throttled-requests` in the line, from `show` | The alert isn't there. Run `create` first |
-| 8 | No passcode, or no alert email | Look in your spam folder, for mail from azure-noreply@microsoft.com, azureemail-noreply@microsoft.com or alerts-noreply@mail.windowsazure.com |
+| 8 | No passcode, or no alert email | Look in your spam folder, for mail from azure-noreply@microsoft.com, azureemail-noreply@microsoft.com or alerts-noreply@mail.windowsazure.com. An address that you've confirmed before gets no passcode |
 | 9 | `metrics` prints `"requests_by_status_code": {}` | Your resource had no requests in the last 24 hours, or they aren't counted yet. Wait some minutes |
 | 10 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 

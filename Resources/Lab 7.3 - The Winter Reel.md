@@ -25,9 +25,9 @@ from section 3 on, every step has a way without one, and that way costs nothing.
 | 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran section 2 and every step "without a video model" in December 2026, on a Mac. On December 23, 2026, we also sent the text prompt of
-> section 4 to the model, once, and the numbers under "ours" come from that job. We haven't sent the pictures of sections 5 and 6 to this model,
-> so we can't tell you what comes back. We tried the commands on a Mac only, not on Windows or Linux.
+> We ran section 2 and every step "without a video model" in December 2026, on a Mac. We also sent two jobs to the model, one each:
+> the text prompt of section 4 on December 23, 2026, and the picture of section 5 on December 26. What we call "ours" comes from those jobs. We
+> haven't sent the last frame of section 6, so we can't tell you what comes back there. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -311,6 +311,20 @@ Watch `notebooks/out/picture-clip.mp4` to the end. Is its first frame your pictu
 
 My answer: ________________________________________________________________
 
+**Both ways.** This is what came back for us, from our prompt, at 720p:
+
+| # | What we checked | Ours |
+|---|---|---|
+| 1 | The wait | 43 seconds, 6 polls |
+| 2 | The clip | 6.0 seconds, 1280 x 720, $0.54 |
+| 3 | Frame one | Our picture, with about 3 percent cut off at each edge |
+| 4 | What we'd asked for | The camera held still, and snow fell and settled on the concrete |
+| 5 | What we hadn't asked for | The belt didn't carry anything. The whole loader tilted up instead, until its end stood far above the floor of the hold |
+
+Read `IMAGE_PROMPT` again: "starts to move up toward the open hold." What would you write, so that only the belt moves?
+
+My answer: ________________________________________________________________
+
 ## 6. A clip from a last frame
 
 To go on from a clip, start a new job with its last frame. This takes the last frame out of `CLIP-4`, on your computer, for both ways:
@@ -407,7 +421,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 7 | The deployment fails | Check that the state is `Registered`, and run `az provider register` again. With `InsufficientQuota`, your subscription has no quota for this model: take the way without one |
 | 8 | `HTTP 401`, `HTTP 403` or `HTTP 404` | No job was made, and you pay nothing. Your role or your deployment is still new: wait up to ten minutes. For 404, check the name `LTX-2.5-Fast` |
 | 9 | `HTTP 429` | One request a minute is your limit. Wait a minute, then run it again |
-| 10 | `HTTP 400` or `HTTP 422` for a picture | The model may not take a picture inside the request. Put it where the model can open it, such as a storage link that expires soon, and run `image` with that link after `--picture`, and with your `--prompt` |
+| 10 | `HTTP 400` or `HTTP 422` for a picture | Our picture went through inside the request: a PNG of 1280 x 720, about 0.6 MB. If yours doesn't, make it smaller, or put it where the model can open it, such as a storage link that expires soon, and run `image` with that link after `--picture`, and with your `--prompt` |
 | 11 | You closed the window, or the script stopped while it waited | Don't send the job again: it goes on, and you pay for it. The command under this table picks it up |
 | 12 | `KeyError: 'file'` in section 7 | One of the jobs didn't finish. Look at `statuses` in its saved run |
 | 13 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
