@@ -15,7 +15,7 @@ a function and a rule of your own. Our two runs together cost less than one cent
 | # | Section | Lesson |
 |---|---|---|
 | 1 | [Before you start](#1-before-you-start) | 1.4, 1.5, 4.1 |
-| 2 | [Run the flow](#2-run-the-flow) | 4.4.3, 4.4.4 |
+| 2 | [Run the flow](#2-run-the-flow) | 4.4.2a, 4.4.3, 4.4.4 |
 | 3 | [Push it](#3-push-it) | 4.4.6 |
 | 4 | [Run the check demo](#4-run-the-check-demo) | 4.4.5 |
 | 5 | [Add a read-only function of your own](#5-add-a-read-only-function-of-your-own) | 4.4.3, 4.4.4 |
@@ -25,7 +25,8 @@ a function and a rule of your own. Our two runs together cost less than one cent
 
 > [!NOTE]
 > We ran the flow, the push and the check demo with this script on December 19, 2026, on a Mac, in a project of our own. We tested the
-> code of sections 5 and 6 on the data, without a model: we haven't run the flow with them yet.
+> code of sections 5 and 6 on the data, without a model: we haven't run the flow with them yet. The steps in the portal weren't part of
+> those runs.
 
 ## 1. Before you start
 
@@ -84,8 +85,28 @@ Every command in this lab is one line. If you're reading the PDF, copy the long 
 
 ## 2. Run the flow
 
-It's December 22, 2026, 14:00 UTC, the storm's second day. A traveler with a canceled flight to Columbus writes in, and the question is
-already in the script:
+It's December 22, 2026, 14:00 UTC, the storm's second day. A traveler with a canceled flight to Columbus writes in.
+
+### Ask the model alone first
+
+1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click **Models**, in the menu, then
+   `gpt-5.4-mini`. Its playground opens.
+2. Further down, under **Tools**, **Web search** is already on. Open the menu at the end of its row, and click **Remove**.
+3. Send the traveler's question:
+
+   ```text
+   Booking X2CJLY, last name Hill. My flight today was canceled. What's the soonest you can get me to Columbus?
+   ```
+
+4. Read the answer. The model has only the words you typed. Which facts would it need, and where do they live?
+5. Under **Tools**, click **Add**, and read which tools are there. Web search, file search and code interpreter are on the list, and the
+   service runs them for you. Close the list without adding one. Your own functions aren't on it: you describe them in code.
+
+It would need ________________________________________________________________.
+
+### Then run the flow
+
+The same question is already in the script:
 
 ```bash
 python notebooks/lesson_4_4_rebooking_flow.py --save rebooking_run.json

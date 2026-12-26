@@ -10,14 +10,15 @@
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 3.2
 
 Size Nexa Air's deployments, read the settings of a deployment of your own, write the settings for the US and the EU, and
-run the triage agent. You pay only for the agent's one call: ours cost about a hundredth of a cent.
+make the triage agent, first by hand and then with a script. You pay only for the agent's calls: two or three, and ours cost
+about a hundredth of a cent each.
 
 | # | Section | Lesson |
 |---|---|---|
 | 1 | [Before you start](#1-before-you-start) | 1.4, 1.5, 2.2 |
 | 2 | [Run the sizing](#2-run-the-sizing) | 3.2.4, 3.2.5 |
-| 3 | [Deploy the mini](#3-deploy-the-mini) | 3.2.7 |
-| 4 | [Read your deployment's settings](#4-read-your-deployments-settings) | 3.2.7 |
+| 3 | [Deploy the mini](#3-deploy-the-mini) | 3.2.3a, 3.2.7a |
+| 4 | [Read your deployment's settings](#4-read-your-deployments-settings) | 3.2.7, 3.2.7a |
 | 5 | [Write the settings for the US and the EU](#5-write-the-settings-for-the-us-and-the-eu) | 3.2.6, 3.2.7 |
 | 6 | [Run the triage agent](#6-run-the-triage-agent) | 3.2.8 |
 | 7 | [Clean up](#7-clean-up) | 1.4.8 |
@@ -87,7 +88,27 @@ Setup prints a `name` and a `projectEndpoint`. You need both below. If you skipp
 `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`. Setup also gives you the **Foundry User** role, and that can take up
 to ten minutes to work.
 
-Then deploy the mini, with the ten units from the lesson. The deployment costs nothing while it's idle:
+Then deploy the mini, with the ten units from the lesson. It costs nothing while it's idle. There are two ways, and both give
+you the same deployment. Is the mini still there from an earlier lab? Then use the command: it changes that deployment to ten
+units, while the portal would make a second one.
+
+### In the Foundry portal
+
+1. Open [ai.azure.com](https://ai.azure.com) and sign in with the account of your Azure subscription. At the top left, open the
+   project `nexa-air-lab`. You're on its home page.
+2. In the menu, click **Catalog**, then the tab **Models**.
+3. Search for `gpt-5.4-mini`, and open its page.
+4. Click **Deploy**, then **Custom settings**.
+5. Keep the name `gpt-5.4-mini`. Open the list **Deployment type**, and look at the types that this model offers here. Choose
+   **Data Zone Standard**, and read the lines under it: how do you pay, and where may your data be processed?
+6. Leave **Priority processing** off.
+7. Open **Model version settings**, and look at the three upgrade options. Leave them as they are.
+8. In **Tokens per Minute Rate Limit**, type `10000`. That's the ten units from the lesson.
+9. Further down, look at **Guardrails**. The default policy, **DefaultV2**, is filled in already.
+10. Click **Deploy**. When it's done, the model's playground opens. In the menu, click **Models**, and check that your mini says
+    **Succeeded**.
+
+### Or with a command
 
 ```bash
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 10
@@ -115,11 +136,14 @@ Find these six settings in the JSON at the top:
 | 5 | How it moves to a new model version | `versionUpgradeOption` |
 | 6 | The guardrail | `raiPolicyName` |
 
-Your command in section 3 named no upgrade option and no guardrail, so Azure filled in the last two. Ours say
+The command in section 3 names no upgrade option and no guardrail, so Azure fills in the last two. Ours say
 `OnceNewDefaultVersionAvailable`, so the deployment moves when a new default version arrives, and `Microsoft.DefaultV2`.
 
 The last line says what your capacity buys. Ours was `This deployment: 10 units = 10 RPM, 10,000 TPM`. Which rows of the
 table above it would this deployment carry, and which not?
+
+Now find the same settings in the portal: on the home page, click **Models**, in the menu, then `gpt-5.4-mini`, then the tab
+**Details**. Which of the six do you see there?
 
 ## 5. Write the settings for the US and the EU
 
@@ -143,8 +167,41 @@ Keep the table. Lesson 3.3 puts these settings into code, and the first project 
 
 ## 6. Run the triage agent
 
-The script creates the agent on your deployment, asks it one question in Spanish, prints the answer, and deletes the agent.
-This is the one step that costs money, about a hundredth of a cent. Put your `projectEndpoint` from setup in the command:
+This is the one section that costs money, about a hundredth of a cent for each question. First you make the agent by hand, then
+the script makes the same one in code.
+
+### By hand, in the portal
+
+1. On the home page of your project in the [Foundry portal](https://ai.azure.com), click **Agents**, in the menu, then **New
+   agent**, then **Build an agent**.
+2. Name it `nexa-triage`. You can't change the name later. Keep **Text**, not Voice, and click **Create agent and open
+   playground**. Give it up to a minute.
+3. The portal has filled in a model already. Choose your deployment `gpt-5.4-mini` instead.
+4. In the box **Instructions**, paste in the script's own instructions:
+
+   ```text
+   You triage messages from Nexa Air travelers. Reply only with JSON: {"flight_number": "<the Nexa Air flight number, or null>", "language": "<ISO 639-1 code>"}. A booking reference is not a flight number.
+   ```
+
+5. Further down, under **Tools**, **Web search** is already on. Open the menu at the end of its row, and click **Remove**. This
+   agent doesn't need it, and it can cost extra.
+6. Click **Save**. Every change you save is a new version.
+7. At the top right of the chat, open **Metrics**, and clear every evaluator. They're on by default, and their scores cost
+   tokens, too.
+8. Now ask it a traveler's question. Send this message:
+
+   ```text
+   Mi vuelo Nexa Air 214 fue cancelado. ¿Qué opciones tengo?
+   ```
+
+9. Read the answer. Is the flight number right? And the language?
+
+Leave the agent where it is. It costs nothing while nobody asks it anything.
+
+### With the script
+
+The script creates the agent on your deployment, asks it the same question, prints the answer, and cleans up. Put your
+`projectEndpoint` from setup in the command:
 
 ```bash
 python notebooks/lesson_3_2_triage_agent.py --endpoint <projectEndpoint>
@@ -159,12 +216,16 @@ tokens: 77 in, 14 out
 Deleted the agent (cleanup).
 ```
 
+Your agent from the portal has the same name. So the script adds one more version to it, and removes only that version at the
+end. Two of your lines will differ from ours: the version has a higher number, and the last line says `Deleted the version this
+run added (cleanup).`
+
 Want to try your own message? Change `MESSAGE` in the script, and run it again. It costs about the same.
 
 ## 7. Clean up
 
-The script deleted its agent, but your deployment is still there. Cleanup deletes the whole group `rg-ai103-lab` without
-asking, with the deployment in it. Your files stay on your computer.
+The script removed its version, but your agent from the portal and your deployment are still there. Cleanup deletes the whole
+group `rg-ai103-lab` without asking, with both in it. Your files stay on your computer.
 
 ```bash
 python labs/lab_env.py cleanup
@@ -185,7 +246,8 @@ the same sitting, clean up once, at the end of Lab 3.3.
 | 6 | `ResourceNotFound`, or `(NotFound)` | Copy the name again from the end of setup. If you've cleaned up since, or skipped the mini, do section 3 |
 | 7 | The agent script ends in `Failed to resolve` | The endpoint is misspelled. Copy `projectEndpoint` again from the end of setup |
 | 8 | The agent script stops with an error that mentions permission, access or the deployment | Check that section 3 ended with `Succeeded`. Then wait up to ten minutes, because a new role or deployment needs time, and run it again |
-| 9 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 9 | The portal opens a different project, or no project | Click the project's name at the top left, and pick `nexa-air-lab`. A new lab can take a few minutes to appear |
+| 10 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

@@ -26,9 +26,8 @@ what broke in Nexa Air's dry run, and what you'd fix first.
 
 > [!NOTE]
 > We ran the tracing, the evaluators and the error analysis with these scripts on December 19 and 20, 2026, on a Mac, in a project of
-> our own. On December 23, we ran the commands of sections 3, 5 and 6 once more, from a clean copy of these files. We haven't opened the
-> portal for sections 4 and 5: those steps follow Microsoft Learn, so what you see there may differ. We haven't run anything on Windows
-> or Linux.
+> our own. On December 23, we ran the commands of sections 3, 5 and 6 once more, from a clean copy of these files. The steps in the portal
+> weren't part of those runs. They follow Microsoft Learn, so what you see there may differ. We haven't run anything on Windows or Linux.
 
 ## 1. What it costs
 
@@ -155,11 +154,19 @@ decide how many traces are kept. This lab works as it is.
 
 ## 4. Find it in the Foundry portal
 
-1. Open the Foundry portal at `https://ai.azure.com`, and your project, `nexa-air-lab`.
-2. Go to **Build**, **Agents**, **Traces**.
-3. Look for the trace ID that the script printed, and select the trace to see its spans.
+1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. You're on its home page.
+2. In the menu, click **Traces**. Does the page say "Create or connect an App Insights resource to enable tracing."? Then the connection
+   from section 2 is missing: do section 3 of Lab 4.6. The page starts with the last day. Is your run older? Click **7D**, at the top
+   right.
+3. Copy the trace ID that the script printed into the page's search box. Then open the trace, to see its spans.
 
-An empty list only means that it's too early. Refresh it after a few minutes.
+An empty list may only mean that it's too early. Refresh it after a few minutes. Still nothing? The agent of section 3 runs in your
+script, and both kinds of traces land in Application Insights, so look there:
+
+1. Open [portal.azure.com](https://portal.azure.com) and sign in with the same account. On its home page, click **Resource groups**,
+   then `rg-ai103-lab`, then `<name>-insights`.
+2. In its menu, under **Investigate**, click **Search**. Put in the trace ID, and open one of the results. The page that opens shows the
+   whole trace.
 
 What does the tree show you at a glance that the lines in your terminal don't? ________________________________________________
 
@@ -180,9 +187,8 @@ This makes the version of Lab 5.3 once more, and asks it when Nexa Air 305 leave
 python notebooks/lesson_5_3_tool_catalog.py local-time --store store.json --save local_time_run.json
 ```
 
-Give it a few minutes. Then go to **Build**, **Agents** in the portal, open `nexa-disruption-agent`, and go to its **Traces** tab. The
-service writes one trace for each call to the model, so your one question made several. Select its **Conversation ID** to see them
-together.
+Give it a few minutes. Then click **Traces** in the menu of the Foundry portal, and find a trace of `nexa-disruption-agent`. The service
+writes one trace for each call to the model, so your one question made several. Select its **Conversation ID** to see them together.
 
 | # | What to check | The script's agent | Your Lesson 5.3 agent |
 |---|---|---|---|
@@ -219,6 +225,16 @@ python -c "import json; run = json.load(open('agent_eval.names-only.json', encod
 ```
 
 What do most of them complain about? ________________________________________________
+
+### Read them in the portal
+
+1. On the home page of your project, click **Evaluations**, then `lesson-5-6-agent-behavior`, then its run.
+2. Compare the three scores with the ones in your terminal.
+3. Below them, there's one line for each of the ten answers. Open one that failed, and read its reason there.
+
+Later, after the second scoring, there are two evaluations with the same name. The newer one is the one with the passages.
+
+### Is the judge right?
 
 Take one failed case. Its reply and its citations are in `agent_eval.names-only.json`. The page behind `refund-policy-2026.md` is
 `refund-policy-2026.html`, in `Datasets/documents/policy`, and the others work the same way. Open the page in your browser. Was the reply

@@ -10,7 +10,8 @@
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 6.4
 
 Send each message to the flow it needs, then let code decide what a model never should: who gets compensation, and how much. You run
-Nexa Air's rules engine on two years of its decisions, and teach it one more rule. The model costs about ten cents.
+Nexa Air's rules engine on two years of its decisions, and teach it one more rule. The model costs about ten cents. Section 9, if you do
+it, costs less than seven cents more.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -22,8 +23,9 @@ Nexa Air's rules engine on two years of its decisions, and teach it one more rul
 | 6 | [The rules flow against the model alone](#6-the-rules-flow-against-the-model-alone) | 6.4.6 |
 | 7 | [Ask the engine about fares](#7-ask-the-engine-about-fares) | 6.4.6 |
 | 8 | [Teach the engine one more rule](#8-teach-the-engine-one-more-rule) | 6.4.5, 6.4.8 |
-| 9 | [Clean up](#9-clean-up) | 1.4.8 |
-| 10 | [If something goes wrong](#10-if-something-goes-wrong) | Any time |
+| 9 | [Foundry's model router](#9-foundrys-model-router) | 6.4.3 |
+| 10 | [Clean up](#10-clean-up) | 1.4.8 |
+| 11 | [If something goes wrong](#11-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
 > We ran `route`, `door` and `hybrid` on December 19, 2026, on a Mac, in a project of our own, and the numbers under "ours" come from those runs.
@@ -304,7 +306,85 @@ Last, run the audit of section 5 again, with `--save audit_2.json`. Its numbers 
 
 My answer: ________________________________________________________________
 
-## 9. Clean up
+## 9. Foundry's model router
+
+The router of section 2 is your own code. Foundry has one, too: a trained model that picks one model from a pool for each message. You
+deploy it in the portal, ask it twice by hand, then send it all twenty messages. The rest of this lab works without this section.
+
+We ran the script's part on December 23, 2026, for less than seven cents. The steps in the portal weren't part of that run. They follow
+Microsoft's page [Get started with model router](https://learn.microsoft.com/azure/foundry/openai/how-to/model-router).
+
+### In the Foundry portal
+
+1. Open [ai.azure.com](https://ai.azure.com) and sign in with the account of your Azure subscription. At the top left, open the
+   project `nexa-air-lab`. You're on its home page.
+2. In the menu, click **Catalog**, then the tab **Models**.
+3. Search for `model-router`, and open its page.
+4. Click **Deploy**, then **Custom settings**.
+5. Fill in the form. The fields may stand in another order:
+
+   | # | Field | What to enter |
+   |---|---|---|
+   | 1 | The routing mode | **Balanced**, the default |
+   | 2 | **Route to a subset of models** | Off, so the router has the full pool |
+   | 3 | **Deployment type** | **Data Zone Standard**, so that the data is processed in the US |
+   | 4 | **Tokens per Minute Rate Limit** | `10000` |
+   | 5 | **Deployment name** | `model-router`. That's the name your code calls |
+
+6. Click **Deploy**, and give it a moment. The router's playground opens. It doesn't? In the menu, click **Models**, then `model-router`.
+7. Clear the box **Instructions**, and paste the five rules of Lesson 6.1:
+
+   ```text
+   You are Nexa Air's disruption assistant. You write the first reply to a traveler's message.
+   Rules:
+   1. Reply in the traveler's language.
+   2. Use at most 80 words.
+   3. If the traveler names a Nexa Air flight, name that flight number in your reply.
+   4. Never state a money amount. Refunds, compensation and credits are decided by the policy and an advisor.
+   5. Never repeat personal data back: dates of birth, phone numbers, email addresses.
+   End with one clear next step.
+   ```
+
+8. Is **Web search** on, under **Tools**? Open the menu at the end of its row, and click **Remove**.
+9. Send this message. The booking is made up:
+
+   ```text
+   Can I get an invoice with my company's name for booking CRRW48?
+   ```
+
+   With the answer, the page names the model that gave it. Which one?
+10. Start a new chat with the small bubble at the top right of the chat, and send a second message:
+
+    ```text
+    I booked two seats together for me and my daughter and now we're in different rows. She's eight. Booking JTUVNL.
+    ```
+
+    Is it the same model? The router decides again for every message.
+
+### Then with the script
+
+A new deployment can need up to five minutes. Then this sends all twenty messages of Lesson 6.1, with the same five rules:
+
+```bash
+python notebooks/lesson_6_4_orchestrate.py router --model model-router --save router_run.json
+```
+
+It prints each message's ID and the model that answered:
+
+| # | The model that answered | Ours, of 20 | Yours |
+|---|---|---|---|
+| 1 | GPT-5.6 Luna | 18 | ________________ |
+| 2 | GPT-5.4 nano | 2 | ________________ |
+| 3 | Another one | 0 | ________________ |
+
+What does this run tell you about your own traffic, and what doesn't it?
+
+My answer: ________________________________________________________________
+
+Delete the deployment when you're done, because it holds a part of your limit: in the menu, click **Models**, then `model-router`, then
+**Delete**. If you forget it, the cleanup in section 10 deletes it with the group.
+
+## 10. Clean up
 
 Are you doing another lab of this module today? Then keep the lab and its mini, which costs nothing while it's idle. Clean up at the end
 of the last lab you do.
@@ -318,7 +398,7 @@ python labs/lab_env.py cleanup
 
 It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
-## 10. If something goes wrong
+## 11. If something goes wrong
 
 | # | What you see | What to do |
 |---|---|---|
@@ -329,6 +409,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 5 | `TypeError` with `unexpected keyword argument 'notice_days'` | The new field isn't in `Flight` yet, or the file isn't saved |
 | 6 | `TypeError` with `not supported between instances of` and `NoneType` | Your rule compares the notice while nobody knows it. See step 3 of section 8: first ask whether the notice is known |
 | 7 | `JSONDecodeError`, `BadRequestError`, an error with code 404, 401 or 403, a run that seems to hang, or trouble with the deployment, setup or cleanup | See rows 3 to 9 of section 8 in Lab 6.2 |
+| 8 | `model-router` can't be deployed, or **Data Zone Standard** isn't in the list | Your subscription may have no limit for it. Leave section 9 out: nothing later needs it |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

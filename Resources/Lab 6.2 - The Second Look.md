@@ -10,7 +10,8 @@
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 6.2
 
 A wrong answer about compensation costs Nexa Air real money. Have the model answer eleven compensation questions in four ways, grade the
-answers and the reasoning behind them, and decide which way you'd pay for. The whole lab costs about 40 cents of tokens.
+answers and the reasoning behind them, and decide which way you'd pay for. The whole lab costs about 40 cents of tokens, and the round
+in the portal less than a cent more.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -25,8 +26,8 @@ answers and the reasoning behind them, and decide which way you'd pay for. The w
 
 > [!NOTE]
 > We ran every command of this lab on December 19, 2026, on a Mac, in a project of our own, and the numbers under "ours" come from
-> those runs. On December 24, we ran sections 2 to 5 again with these commands: section 4 says what changed. We tried the commands on a Mac only, not on
-> Windows or Linux.
+> those runs. On December 24, we ran sections 2 to 5 again with these commands: section 4 says what changed. The steps in the portal weren't
+> part of those runs. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -85,6 +86,44 @@ export FOUNDRY_PROJECT_ENDPOINT="<projectEndpoint>"
 Every command in this lab is one line. If you're reading the PDF, copy the long ones from `Resources/Lab 6.2 - The Second Look.md` in your fork.
 
 ## 2. Run the four ways
+
+### First one round by hand, in the Foundry portal
+
+1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click **Models**, then `gpt-5.4-mini`.
+2. Under **Tools**, **Web search** is already on. Open the menu at the end of its row, and click **Remove**. Only your page counts here.
+3. Beside the model's name, click the icon with the two sliders, and set **Reasoning Effort** to the lowest value in its list: **none**, if
+   it's there. The script drafts without reasoning, too.
+4. In the box **Instructions** stands a sentence of the portal. Clear it, and paste the script's own task:
+
+   ```text
+   You answer Nexa Air travelers' questions using only the policy page below. Return the answer and its decision record: the rule that applies and why, the facts that decide it, and the outcome.
+
+   POLICY PAGE
+   ```
+
+5. In your fork, open `Datasets/documents/policy/passenger-rights-uk261.html` in a browser. Select the whole page, copy it, and paste it
+   under the last line in **Instructions**.
+6. Send the question: `My flight to London Gatwick was 6 hours late. Can I claim UK261?`
+7. That's the draft. Read it. Then send the five checks as the next message:
+
+   ```text
+   Check your answer against the policy page.
+   1. Does the rule you applied cover this flight, given where it departs and who operates it?
+   2. Are the delay, notice or other thresholds the page sets actually met?
+   3. Does an exception on the page apply, such as extraordinary circumstances?
+   4. Are any amount and currency exactly the page's?
+   5. Does the answer say only what the page supports?
+   Say keep if every check passes. Otherwise say revise, name the problems, and give the revised answer.
+   ```
+
+8. Did it keep its answer, or revise it? And is it right? The page decides, not the model: find its line on flights to London Gatwick.
+
+My answer: ________________________________________________________________
+
+That was one round. The script does up to two, on eleven questions, and it asks the critique in a new call that sees the draft only as
+text.
+
+### Then with the script
 
 The eleven questions come from the policy test set. Each one is answered from the policy page that the test set names, in four ways:
 

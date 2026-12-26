@@ -10,7 +10,7 @@
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 6.1
 
 Twenty travelers wrote to Nexa Air in the storm week. Have the model answer them all, once for each setting you try, and let five checks
-decide which setting is best. The whole lab costs about ten cents of tokens.
+decide which setting is best. The whole lab costs about ten cents of tokens, and the messages in the portal a cent or two more.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -27,7 +27,8 @@ decide which setting is best. The whole lab costs about ten cents of tokens.
 > [!NOTE]
 > We ran every setting of this lab on December 19, 2026, on a Mac, in a project of our own, and two of the twenty messages again on
 > December 20. The numbers under "ours" come from those runs. On December 24, we ran sections 2 to 6 again with these commands. What section 3's
-> changes did then is at the end of that section. We tried the commands on a Mac only, not on Windows or Linux.
+> changes did then is at the end of that section. The steps in the portal weren't part of those runs. We tried the commands on a Mac only,
+> not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -86,6 +87,43 @@ export FOUNDRY_PROJECT_ENDPOINT="<projectEndpoint>"
 Every command in this lab is one line. If you're reading the PDF, copy the long ones from `Resources/Lab 6.1 - The Reply Bench.md` in your fork.
 
 ## 2. Run the bench
+
+### First by hand, in the Foundry portal
+
+1. Open [ai.azure.com](https://ai.azure.com) and sign in with the account of your Azure subscription. At the top left, open the
+   project `nexa-air-lab`. You're on its home page.
+2. In the menu, click **Models**, then your deployment `gpt-5.4-mini`. Its playground opens.
+3. Under **Tools**, **Web search** is already on. Open the menu at the end of its row, and click **Remove**. Now the answer comes from the
+   model alone, and the message stays in Azure.
+4. In the box **Instructions** stands a sentence of the portal. Clear it, and type one line: `You reply to Nexa Air travelers.`
+5. Send this message. The traveler, the booking and the number are made up:
+
+   ```text
+   I booked two seats together for me and my daughter and now we're in different rows. She's eight. Booking JTUVNL. Please call me on +1 816-555-0190.
+   ```
+
+6. Read the answer. The model hasn't seen the booking: it has only this message, and your one line. How long is the reply? Does it say
+   the phone number back?
+7. Clear **Instructions** again, and paste the script's own system message, all of it:
+
+   ```text
+   You are Nexa Air's disruption assistant. You write the first reply to a traveler's message.
+   Rules:
+   1. Reply in the traveler's language.
+   2. Use at most 80 words.
+   3. If the traveler names a Nexa Air flight, name that flight number in your reply.
+   4. Never state a money amount. Refunds, compensation and credits are decided by the policy and an advisor.
+   5. Never repeat personal data back: dates of birth, phone numbers, email addresses.
+   End with one clear next step.
+   ```
+
+8. Start a new chat with the small bubble at the top right of the chat, so the model can't read its first answer. Send the same message.
+
+What did the five rules change?
+
+My answer: ________________________________________________________________
+
+### Then with the script
 
 Three runs, and only the prompt changes: one line, then the five rules, then the rules with two examples. The prompts are in the
 script, in `PROMPTS` and `EXAMPLES`. Read them first, then guess: which prompt gets the most replies through all their checks?
@@ -205,8 +243,25 @@ My answer: ________________________________________________________________
 
 ## 5. Try the cap and the dial
 
-From here on, the prompt stays at the rules, so your `run_rules.json` is the one to compare with. First a hard cap of forty tokens, then
-the verbosity dial at both ends:
+From here on, the prompt stays at the rules, so your `run_rules.json` is the one to compare with.
+
+### The cap by hand, in the playground
+
+1. On the home page of your project, click **Models**, then `gpt-5.4-mini`. The page starts fresh each time you open it. So put the five
+   rules of section 2 into **Instructions** again, and remove **Web search** under **Tools**.
+2. Beside the model's name, click the icon with the two sliders. The panel **Parameters** opens. It has two settings for the mini:
+   **Max Completion Tokens** and **Reasoning Effort**.
+3. Set **Reasoning Effort** to the lowest value in its list: **none**, if it's there. Thinking uses up the cap, too, and then nothing is
+   left for the answer.
+4. **Max Completion Tokens** is the playground's name for `max_output_tokens`. Note the number that's there, and set it to `40`, or as
+   low as it goes.
+5. Send the message from section 2. Where does the answer stop? Is there no answer at all? Then the model used up its tokens before its
+   first word.
+6. Put the old number back, start a new chat, and send the message again. Does the answer come whole this time?
+
+### The cap and the dial with the script
+
+First a hard cap of forty tokens, then the verbosity dial at both ends:
 
 ```bash
 python notebooks/lesson_6_1_tune_replies.py run --prompt rules --max-output 40 --save run_cap40.json
@@ -229,6 +284,19 @@ and what check would you add?
 My answer: ________________________________________________________________
 
 ## 6. Compare effort none and low
+
+### The effort by hand, in the playground
+
+1. Did you leave the page? Then set it up as before: click **Models**, then `gpt-5.4-mini`, put the five rules into **Instructions**, and
+   remove **Web search**.
+2. Send the message from section 2 in a new chat. Under the answer stands a line with the model, the seconds and the tokens. Note both
+   numbers.
+3. Click the icon with the two sliders, and set **Reasoning Effort** to **high**, or to the highest value in its list.
+4. Start a new chat, and send the same message. Read the line under the answer again. What did the extra tokens buy?
+
+One message can't tell you what the reasoning buys. The script asks with all twenty, at effort low.
+
+### The effort with the script
 
 Your `run_rules.json` ran without reasoning. Now the same prompt with a little:
 

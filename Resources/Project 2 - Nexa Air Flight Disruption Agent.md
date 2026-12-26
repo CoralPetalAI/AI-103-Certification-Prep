@@ -31,7 +31,7 @@ there. Lesson P2.2 explains the approach. There are no results in here, because 
 > [!NOTE]
 > We ran our own solution on December 20 and 21, 2026, on a Mac: the agent, all 80 conversations and the judge. On December 24, 2026, we
 > filled in the starter and ran it on Azure, too, with the first six conversations. For all 80, a stand-in played a saved run, not a live
-> model. We haven't tried this project on a Windows or Linux computer. So your screen may differ from the words here.
+> model. The look into the Foundry portal, in section 6, wasn't part of those runs. We haven't tried this project on a Windows or Linux computer. So your screen may differ from the words here.
 > If a step stops, look in section 13 first, then ask the Petal Agent or your instructor.
 
 ## 1. The request
@@ -236,6 +236,15 @@ Then create your agent:
 ```bash
 python projects/p2/disruption_agent.py build
 ```
+
+### Look at it in the Foundry portal
+
+1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. Click **Agents**, then `nexa-disruption-agent`.
+2. Read its version and its model. Each build adds a version, and Lab 5.1's agent has the same name.
+3. Under **Instructions**, find your rule for a real option.
+4. Under **Tools**, look for the names that your terminal printed. There should be ten.
+
+Look here after every build, before you pay for a run. But don't chat here: most of its tools run only in your script.
 
 **Check yourself:** does the list of tools show ten names? Is `approval_id` missing from all three actions? What does
 `check_compensation` say about a flight that left from the US?

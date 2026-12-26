@@ -25,8 +25,8 @@ task and compare. All our runs together cost less than three cents.
 
 > [!NOTE]
 > We ran every call of this lab with this script between December 19 and 23, 2026, on a Mac, in a project of our own. The numbers
-> below are from those runs. Yours will differ a little, and section 6 shows you how to compare. We've checked the command that deletes
-> the nano, but not run it.
+> below are from those runs. Yours will differ a little, and section 6 shows you how to compare. The steps in the portal weren't part of
+> those runs. We've checked the command that deletes the nano, but not run it.
 
 ## 1. Before you start
 
@@ -137,8 +137,28 @@ My first words came after ________ seconds, and the whole reply after ________ s
 python notebooks/lesson_4_2_model_calls.py board --png board.png --save board.json
 ```
 
-Open `board.png` first, and count the canceled flights yourself. The script prints one line for each detail level, and then the
-canceled flights in the data.
+The script draws the board, `board.png`, and lets the model read it. Don't read its last lines yet, because they give the canceled
+flights away. Open `board.png` first, and count the canceled flights yourself.
+
+### By hand, in the playground
+
+1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click **Models**, in the menu, then
+   `gpt-5.4-mini`.
+2. Further down, under **Tools**, **Web search** is already on. Open the menu at the end of its row, and click **Remove**.
+   Now the answer comes from your picture.
+3. In the message box, click the paper clip, and attach your `board.png`.
+4. Send this message:
+
+   ```text
+   A traveler sent this photo of a departures board. List the flight numbers shown as canceled.
+   ```
+
+5. Compare the answer with your own count. Is it right? The portal can't tell you: you'd have to compare every line by hand.
+
+### With the script
+
+Now look at what the script printed. It asked the same question at both detail levels, and gives you one line for each. Then come the
+canceled flights in the data, so it knows the right answer.
 
 | # | Detail | Tokens in, ours | Tokens in, yours | Did it find every canceled flight? |
 |---|---|---|---|---|

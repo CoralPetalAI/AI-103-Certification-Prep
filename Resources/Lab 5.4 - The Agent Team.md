@@ -15,7 +15,7 @@ status, let a reviewer check a draft, and cut a group chat short. The whole lab 
 | # | Section | Lesson |
 |---|---|---|
 | 1 | [Before you start](#1-before-you-start) | 1.4, 1.5, 4.1 |
-| 2 | [Meet the three agents](#2-meet-the-three-agents) | 5.4.3 |
+| 2 | [Meet the three agents](#2-meet-the-three-agents) | 5.4.3, 5.4.3a |
 | 3 | [Run the handoff on five storm messages](#3-run-the-handoff-on-five-storm-messages) | 5.4.5 |
 | 4 | [Add a fourth agent for flight status](#4-add-a-fourth-agent-for-flight-status) | 5.4.3, 5.4.5 |
 | 5 | [Run the sequential check](#5-run-the-sequential-check) | 5.4.6 |
@@ -25,8 +25,8 @@ status, let a reviewer check a draft, and cut a group chat short. The whole lab 
 
 > [!NOTE]
 > We ran the handoff, the sequential check and the group chat with this script on December 20, 2026, on a Mac, in a project of our own.
-> On December 23, we ran the fourth agent of section 4 and the round limit of section 6 too. We haven't run anything on Windows or
-> Linux.
+> On December 23, we ran the fourth agent of section 4 and the round limit of section 6 too. The step in the portal wasn't part of those
+> runs, and we haven't run anything on Windows or Linux.
 
 ## 1. Before you start
 
@@ -106,6 +106,10 @@ python notebooks/lesson_5_4_multi_agent.py show-agents
 The triage agent's list is empty. Now open the script, and find the function `agents`. Read the three `instructions`.
 
 Which of the two specialists could never offer a new flight by mistake, and why? ________________________________________________
+
+Now look for them in the portal. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click
+**Agents**. Is one of the three in the list? They live in the script, so this list doesn't know them. Do you see `nexa-disruption-agent`,
+`nexa-docs-helper` or `nexa-claim-reader`? Those you made in Foundry, in Labs 5.1 and 5.3.
 
 ## 3. Run the handoff on five storm messages
 

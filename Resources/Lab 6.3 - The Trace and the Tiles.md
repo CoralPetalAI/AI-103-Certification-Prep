@@ -27,7 +27,7 @@ dry run of March 2027, and put it all on four tiles. The model costs about three
 > We ran the scripts of this lab on December 19, 2026, on a Mac, in a project of our own, and the numbers under "ours" come from those runs. The short
 > commands that start with `python -c` are newer. On December 24, we ran sections 2 to 6 again with these commands, and built the four tiles in
 > the portal as section 6 says. We tried the commands on a Mac only, not on Windows or Linux. The steps on the page **Logs**, at the end of section 3,
-> follow Microsoft Learn. We've run that query with the script, but not on the page yet.
+> follow Microsoft Learn. In our runs, the script asked that query.
 
 ## 1. Before you start
 
@@ -172,14 +172,19 @@ change the name in the command:
 python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_6_3_trace_app as app; print(app.parse_kql(app.HERE / 'dashboard.kql')['one_trace'].replace('{service}', app.SERVICE).replace('{run}', 'lab1'))"
 ```
 
-1. In the [Azure portal](https://portal.azure.com), search for your `<name>-insights`, and open it. In the menu, under **Monitoring**, choose **Logs**.
-   Does a window with sample queries open? Close it.
-2. At the top right, switch from **Simple mode** to **KQL mode**. KQL is short for Kusto Query Language. Like SQL, it asks questions of tables.
-3. Paste the query, and click **Run**.
+1. Open the [Azure portal](https://portal.azure.com). On its home page, click into the search box at the top, type your `<name>-insights`,
+   and open it.
+2. In its menu, open **Monitoring**, if it's closed, and click **Logs**. Does a window with example queries open? Close it.
+3. At the top right, switch from **Simple mode** to **KQL mode**. KQL is short for Kusto Query Language. Like SQL, it asks questions of tables.
+4. Paste the query. The time range covers the last 24 hours, and that's right for a run of today. Is yours older? Set its date. Then click
+   **Run**.
 
 You should see the spans of `ONE_TRACE` again, as a table. Which line of the query picks its columns?
 
 My answer: ________________________________________________________________
+
+Foundry has a page of its own for traces, **Traces**, and Lesson 5.6 opened it. It's made for agents. For the steps of this lab, which
+your own code named, you ask in **Logs**.
 
 ## 4. Redo the dry run's analytics
 
@@ -240,12 +245,13 @@ python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_6_3_trace_
 
 You need the first four: `traces`, `tokens`, `latency` and `safety`. Put them on a workbook:
 
-1. In the [Azure portal](https://portal.azure.com), open **Monitor**, then **Workbooks**, and click **New**.
+1. Open the [Azure portal](https://portal.azure.com). On its home page, search for **Monitor**, and open it. In its menu, click
+   **Workbooks**, then **New**.
 2. Click **Add**, then **Add query**. The data source must be **Logs (Analytics)**, not **Logs (Basic)**. As the resource type, choose
    **Application Insights**. In the list beside it, check your `<name>-insights`. Is the list empty? Check **Load all subscriptions** in it, then open the list again.
 3. Paste the query `traces`, set the time range to the last 24 hours, and click **Run Query**. You should see a small table.
-4. For the next tile, click **Clone** under the table. The copy keeps your Application Insights. Replace its query with the next one, and click
-   **Run Query**. Is the table still the old one? Click **Run Query** again. Do this three times: for `tokens`, `latency` and `safety`.
+4. For the next tile, click **Clone** under the table. The copy keeps your Application Insights. Replace its query with the next one. Check
+   that the time range is still the last 24 hours, and click **Run Query**. Is the table still the old one? Click **Run Query** again. Do this three times: for `tokens`, `latency` and `safety`.
 5. With all four tiles in place, click **Done Editing** under each one.
 6. Click the disk in the bar at the top, give the workbook a title, choose the group `rg-ai103-lab`, so that cleanup finds it, and click **Save As**.
 
