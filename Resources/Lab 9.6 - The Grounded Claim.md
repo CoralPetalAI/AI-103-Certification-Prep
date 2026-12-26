@@ -27,8 +27,9 @@ the page. This lab costs less than half a dollar.
 
 > [!NOTE]
 > We ran the policy, the packs, the analyzer and the agent on December 21, 2026, on a Mac, in a project of our own, once each. The numbers under
-> "ours" come from that run. We haven't pushed the chunks into an index with this lab's script yet, or run the cleanup. We tried the commands on a Mac only, not on
-> Windows or Linux.
+> "ours" come from that run. On December 26, we ran the commands of sections 2 to 7 again, this time with section 4, and the cleanup of the
+> analyzers. For section 4, we used a small index made for it, once with vectors and once without, on a Basic search service in place of the
+> Free one. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -222,7 +223,7 @@ python -c "import json, collections; P = json.load(open('cu_claims_run.json', en
 |---|---|---|---|
 | 1 | Files seen as claim forms | 10 | ________ |
 | 2 | Files seen as receipts | 15 | ________ |
-| 3 | PK-001: what a person has to check | the bag tag, and the currency of receipts 1 and 3 | ________________________ |
+| 3 | PK-001: what a person has to check | the bag tag, and the currency of two of the three receipts | ________________________ |
 
 Check row 3 on the pages in `Datasets/documents/claims/PK-001/`. Is something really missing, or could you read it yourself?
 
