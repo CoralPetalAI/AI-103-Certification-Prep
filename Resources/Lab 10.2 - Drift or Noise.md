@@ -270,6 +270,9 @@ Find the same three lines in yours:
 | 2 | Operator | GreaterThan | ________________ |
 | 3 | Threshold | 5 | ________________ |
 
+When no more requests are throttled, Azure closes the alert by itself, and tells you. Ours sent "Azure: Deactivated Severity: 3
+l10-2-throttled-requests" about nine minutes after the burst. You don't have to wait for it.
+
 This counts your requests of the last 24 hours by status code. Does it show more 429s than your email? The email only counts five minutes:
 
 ```bash
