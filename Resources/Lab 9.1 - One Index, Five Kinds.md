@@ -26,8 +26,8 @@ the photos, calls and clips into text.
 
 > [!NOTE]
 > We ran the script commands of sections 2 to 6 on December 21, 2026, on a Mac, with a search service and a storage account of our own. The
-> numbers under "ours" come from those runs. The `az` commands of sections 2 and 3 haven't run in exactly this form, and we haven't tried
-> anything here on Windows or Linux.
+> numbers under "ours" come from those runs. On December 26, we did the portal steps of section 4, too. The `az` commands of sections 2 and 3
+> haven't run in exactly this form, and we haven't tried anything here on Windows or Linux.
 
 ## 1. Before you start
 
@@ -230,8 +230,8 @@ Does your run say something other than `success`? Open `indexer_run.json`: `erro
 1. On the home page of the [Azure portal](https://portal.azure.com), click **Resource groups**, then `rg-ai103-lab`, then your search service.
 2. Close the block **Essentials**, and click the tab **Usage**. How many of your three indexes are taken? ________
 3. In the menu, open **Search management**, and click **Indexers**, then `nexa-ops-docs`.
-4. Every line in the list of runs, the **Execution details**, is one run. Find yours, with 96 documents. Do you still have the service tomorrow?
-   Then come back, and look at the new line on top. How many documents did that run read? ________
+4. The tab **Execution history** shows a chart, and under it a list: every line is one run. Find yours, with 96 under **Docs succeeded**. Do you
+   still have the service tomorrow? Then come back, and look at the new line on top. How many documents did that run read? ________
 
 > [!IMPORTANT]
 > Keep `indexer_run.json` in the root of your fork. It also has a list called `warnings`, and Lab 9.3 opens it.
