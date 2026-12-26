@@ -234,6 +234,9 @@ python labs/lab_env.py cleanup
 It takes a few minutes. Wait for the last line, `nothing left from the labs`. Lab 3.3 needs the same setup, so if you do it in
 the same sitting, clean up once, at the end of Lab 3.3.
 
+If your list of deployments also shows a `text-embedding-3-small` that you didn't make, the portal may have added it when you
+created the agent: it costs nothing while it's idle, and you may delete it or leave it for the cleanup.
+
 ## 8. If something goes wrong
 
 | # | What you see | What to do |
