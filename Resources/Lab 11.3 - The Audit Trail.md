@@ -25,8 +25,9 @@ how long your workspace keeps it, and verify your pictures from Lab 7.1. This la
 
 > [!NOTE]
 > We ran section 4 and the commands of section 6 on December 22, 2026, on a Mac, in a project of our own, with a storage account that we had already. The
-> results under "ours" come from those runs. Three things are newer, and nobody has run them on Azure in this form: the commands and portal steps of section 5, the
-> query in the portal in section 4, and the commands that make the storage account. We tried nothing on Windows or Linux.
+> results under "ours" come from those runs. On December 26, we ran the commands of sections 4 to 6 as they stand here, and made the
+> storage account with them. We sent the query of section 4 from the command line, not in the portal, and we haven't done the portal steps of
+> section 5 yet. We tried nothing on Windows or Linux.
 
 ## 1. Before you start
 
