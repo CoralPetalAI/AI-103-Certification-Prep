@@ -17,7 +17,7 @@ only reads from Azure, so there's nothing to pay for or clean up.
 | 1 | [Before you start](#1-before-you-start) | 1.4, 1.5 |
 | 2 | [Run the architecture map](#2-run-the-architecture-map) | 3.1.4, 3.1.8 |
 | 3 | [Check your regions and your quota](#3-check-your-regions-and-your-quota) | 3.1.4 |
-| 4 | [Add the test environment](#4-add-the-test-environment) | 3.1.3 |
+| 4 | [Add the test environment](#4-add-the-test-environment) | 3.1.4a |
 | 5 | [Draw the diagram](#5-draw-the-diagram) | 3.1.8 |
 | 6 | [If something goes wrong](#6-if-something-goes-wrong) | Any time |
 
