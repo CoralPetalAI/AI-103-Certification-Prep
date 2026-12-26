@@ -11,7 +11,7 @@
 
 The VP Customer Service wants the storm week's calls in writing, with the airline's own terms right. Transcribe ten calls twice, without and
 with the VP's list of terms, and measure what the list changed. Then give the disruption agent a voice, and run one turn of a phone call with
-it. This lab costs about eleven cents, and it needs no model deployment.
+it. This lab costs about twelve cents, and it needs no model deployment.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -107,6 +107,18 @@ Look at the VP's list first, in `Datasets/documents/engagement/airline-terms.md`
 
 My guess: ________________________________________________________________
 
+### By hand, in the portal
+
+First transcribe one call yourself, for about a cent and a half:
+
+1. On your project's home page in the [Foundry portal](https://ai.azure.com), click **Services**, then **Speech**, then **Speech to text**.
+2. Upload `Datasets/media/calls/CALL-01.mp3`, and click **Start**.
+3. Read the call under **Transcript**. Find the booking reference. Is it written as six characters? ________
+4. Open **JSON**: that's what your app would get. Then open **Code**, and compare it with `fast_transcribe` in the script. Is it the same
+   service? ________
+
+### All ten with the script
+
 Each command sends the ten calls, one after the other. The second one sends the 29 terms with every call:
 
 ```bash
@@ -175,6 +187,24 @@ My answer: ________________________________________________________________
 
 ## 4. Speak the agent's reply
 
+### Hear a voice in the portal
+
+Trying a voice costs under a cent:
+
+1. On your project's home page in the [Foundry portal](https://ai.azure.com), click **Services**, then **Speech**, then **Text to speech**.
+2. Paste the agent's reply, the one in `REPLY`:
+
+   ```text
+   I'm sorry your flight was canceled. I can look for the next flight with seats right away. Could you give me your booking reference? An advisor will confirm any refund or voucher.
+   ```
+
+3. Choose a voice, and click **Play**. Ava is the one our script uses. Then try another one. Which one would you want to hear after a canceled
+   flight?
+
+   My answer: ________________________________________________________________
+
+### Speak it with the script
+
 Read `REPLY` and `run_speak` in the script: the reply, wrapped in SSML, with a voice and a speed. One request makes the audio:
 
 ```bash
@@ -209,6 +239,9 @@ costs one cent, and 20 seconds of talking cost more than two:
 The instructions forbid a promise. What else would you put between this agent and a real traveler?
 
 My answer: ________________________________________________________________
+
+The portal has a playground for Voice Live, too, under **Services**. There, you talk to it through your microphone. You pay for that as well, so
+end the session when you're done.
 
 ## 6. Print the custom speech steps
 

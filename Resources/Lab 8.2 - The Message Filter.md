@@ -129,6 +129,26 @@ My answer: ________________________________________________________________
 
 ## 3. Redact, three ways
 
+### By hand, in the portal
+
+First hide the personal data in one message yourself, for under a cent:
+
+1. On your project's home page in the [Foundry portal](https://ai.azure.com), click **Services**, then **Language**, then **Text PII Redaction**.
+2. Paste this message, and never a real traveler's. Everything in it is made up, the passport number, too:
+
+   ```text
+   Cancelaron mi vuelo Nexa Air 137 del 21/12 y me dieron uno dos días después. No me sirve, necesito llegar a Columbus antes. Reserva SHDCLQ. Mi número de pasaporte es ZZ7969211.
+   ```
+
+3. In the configuration, choose Spanish as the language, and an API version without "preview" in its name. Leave every type on. As the policy
+   type, take the entity mask: it puts the type in place of the text.
+4. Click **Detect**. What's hidden, besides the passport number? ________________________________
+
+5. Now choose only the five types that Nexa Air needs: email address, phone number, date of birth, credit card number, and the US and UK
+   passport number. Keep the entity mask, and click **Detect** again. Is the passport number still there? ________
+
+### Forty messages with the script
+
 The sample is forty messages of the storm week, eight with each kind of personal data. First Azure Language, with every category it knows:
 
 ```bash

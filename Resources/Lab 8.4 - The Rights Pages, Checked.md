@@ -11,7 +11,7 @@
 
 The General Counsel wants the passenger-rights pages summarized for advisors, and every answer has to match the page. Summarize them two
 ways, and let a script check amounts, headings, length and what's missing. Then test the model on a route question, pull claims into fields,
-and let the flights table fill what the travelers didn't write. This lab costs about six cents.
+and let the flights table fill what the travelers didn't write. This lab costs about seven cents.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -85,12 +85,41 @@ export FOUNDRY_PROJECT_ENDPOINT="<projectEndpoint>"
 **What it costs, before your first paid call.** `gpt-5.4-mini` costs $0.825 for a million input tokens and $4.95 for a million output
 tokens: Data Zone Standard, East US 2, in Azure's public price list
 ([Azure Retail Prices](https://learn.microsoft.com/rest/api/cost-management/retail-prices/azure-retail-prices)), read on December 23, 2026.
-Our summaries cost 2.9 cents, the four routes 1.6 cents and the claims 1.7 cents. You pay again whenever you run a command that calls the
+Our summaries cost 2.9 cents, the four routes 1.6 cents and the claims 1.7 cents. The two prompts by hand add about a cent. You pay again whenever you run a command that calls the
 model. The checks run on your computer and cost nothing.
 
 Every command in this lab is one line. If you're reading the PDF, copy the long ones from `Resources/Lab 8.4 - The Rights Pages, Checked.md` in your fork.
 
 ## 2. Summarize the pages two ways, and check them
+
+### By hand, in the portal
+
+Try both prompts on one page first, for about a cent:
+
+1. On your project's home page in the [Foundry portal](https://ai.azure.com), click **Models**, then `gpt-5.4-mini`.
+2. Clear the box **Instructions**. Under **Tools**, open the menu at the end of the row **Web search**, and click **Remove**. Now nothing comes
+   in from the web.
+3. Send the plain prompt, with the EU261 page under it. This prints both:
+
+   ```bash
+   python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_8_4_domain_outputs as lab; print(lab.PLAIN, lab.page_text('passenger-rights-eu261'), sep=chr(10)*2)"
+   ```
+
+4. Pick one amount in the answer. Where in the page does it stand? How long did you look? ________
+5. Start a new chat. If web search is back, remove it again. Into the box **Instructions**, paste the domain prompt. The first command prints
+   it. Then send only the page's text, which the second one prints:
+
+   ```bash
+   python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_8_4_domain_outputs as lab; print(lab.DOMAIN)"
+   ```
+
+   ```bash
+   python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_8_4_domain_outputs as lab; print(lab.page_text('passenger-rights-eu261'))"
+   ```
+
+6. Now each rule should come with its heading. Look up the same amount again. How long now? ________
+
+### With the script
 
 Read `PLAIN`, `DOMAIN` and `SUMMARY_SCHEMA` in `notebooks/lesson_8_4_domain_outputs.py`. The same three pages go to both prompts:
 

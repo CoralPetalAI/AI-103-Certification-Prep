@@ -124,7 +124,23 @@ does the work, and what does `allowFallback` do there?
 
 My answer: ________________________________________________________________
 
-Now translate them into English: with Translator's neural model, with Translator and your mini, and with a prompt of your own. It takes about four
+### By hand, in the portal
+
+Translate one of them yourself first, for under a cent:
+
+1. On your project's home page in the [Foundry portal](https://ai.azure.com), click **Services**, then **Translator**, then **Text translation**.
+2. Leave the neural model chosen. Microsoft's name for it is Azure-MT. Then paste this message:
+
+   ```text
+   Reservé dos asientos juntos para mí y mi hija y ahora estamos separadas. Tiene ocho años. Reserva SQ5Z8E.
+   ```
+
+3. Choose **English** as the target, and translate.
+4. Read the last line. What did "Reserva" become, and what should it say? ________________________
+
+### With the script
+
+Now translate all of them into English: with Translator's neural model, with Translator and your mini, and with a prompt of your own. It takes about four
 minutes, because the script waits six seconds after each text that goes to the mini through Translator. That's why this way gets the first eight
 messages of each language only:
 
