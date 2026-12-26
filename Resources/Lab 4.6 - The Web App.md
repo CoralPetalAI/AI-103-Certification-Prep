@@ -28,7 +28,7 @@ your own. Everything runs on your computer, except the model and the project.
 > [!NOTE]
 > We ran the commands of sections 2 to 8 on December 23, 2026, on a Mac, in a new lab, with a search service for `/policy` and the
 > real model for `/sorting`. Still untested: an old workspace that comes back, and the portal steps of section 10.1. The cleanup
-> at the end wasn't part of this run.
+> at the end and the portal steps of sections 3 and 8 weren't part of this run.
 
 ## 1. What it costs
 
@@ -138,6 +138,12 @@ az cognitiveservices account project connection list -g rg-ai103-lab -n <name> -
 
 Look for a line with the category `AppInsights`, and `True` under `Default`. Its name is `app-insights`. If the line isn't there, see row 3
 of section 10.
+
+### See it in the portal
+
+1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click **Manage**, at the top, then
+   **Project details**, then the tab **Connections**. Each line is one resource your project knows how to reach.
+2. Find the line `app-insights`. That's the one your scripts ask for.
 
 ## 4. Run the SDK tour
 
@@ -324,6 +330,13 @@ az storage blob download --account-name <your-storage> --container-name answers 
 
 Open `kept_answer.json`. Which three things in it would you need, if a traveler complained about this answer?
 
+### Find the copy in the Azure portal
+
+1. Open [portal.azure.com](https://portal.azure.com) and sign in with the same account. On its home page, click **Resource groups**,
+   then `rg-ai103-lab`, then your storage account, `<your-storage>`.
+2. In its menu, open **Data storage**, click **Containers**, then open `answers`. There's one folder for each day, by UTC. Open today's.
+3. There's one file for each answer. Open the one that `kept_as` named. Is it the same as your `kept_answer.json`?
+
 ## 9. Clean up
 
 Stop the app with `Ctrl+C`. If you have a search service, delete it today, with section 8 of Lab 4.3.
@@ -360,9 +373,10 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 
 You need this only for row 3. We haven't clicked through these steps yet, so names may differ:
 
-1. In the Foundry portal, open your project, then **Build**, **Agents**, **Traces**.
-2. Click **Connect**, choose `<name>-insights`, and click **Connect**. There's a second way: **Manage**, **Project details**, **Connected
-   resources**, **Add connection**, **Application Insights**.
+1. In the Foundry portal, on your project's home page, click **Traces**, in the menu. A project without a connection tells you there:
+   create or connect an App Insights resource.
+2. Click **Connect**, choose `<name>-insights`, and click **Connect**. There's a second way: **Manage**, **Project details**, the tab
+   **Connections**, **Add connection**, **Application Insights**.
 3. Run the list command of section 3 again, and look for the category `AppInsights`. The connection may have another name now. That's
    fine, because the scripts look for its category.
 4. Still no such line? Then stop here, because sections 4 to 8 need it. Clean up with section 9, and ask the Petal Agent or your

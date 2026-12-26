@@ -9,23 +9,23 @@
 
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 4.1
 
-Connect to your Foundry project without a key, make the same call with two clients, and then make two calls fail on purpose.
-You pay only for the two calls that work: ours cost less than a tenth of a cent together.
+Connect to your Foundry project without a key. Make your first call by hand, then the same call with two clients, and then make two
+calls fail on purpose. You pay only for the calls that work: ours cost less than a tenth of a cent together.
 
 | # | Section | Lesson |
 |---|---|---|
 | 1 | [Before you start](#1-before-you-start) | 1.4, 1.5 |
 | 2 | [Set up, and deploy the mini](#2-set-up-and-deploy-the-mini) | 1.4, 4.1.3 |
-| 3 | [Set the endpoint variable](#3-set-the-endpoint-variable) | 4.1.3 |
-| 4 | [Make the first call both ways](#4-make-the-first-call-both-ways) | 4.1.5, 4.1.6 |
+| 3 | [Set the endpoint variable](#3-set-the-endpoint-variable) | 4.1.3, 4.1.3a |
+| 4 | [Make the first call both ways](#4-make-the-first-call-both-ways) | 4.1.4a, 4.1.5, 4.1.6 |
 | 5 | [Make two calls fail](#5-make-two-calls-fail) | 4.1.7 |
 | 6 | [Write down the usage fields](#6-write-down-the-usage-fields) | 4.1.5 |
 | 7 | [Clean up](#7-clean-up) | 1.4.8 |
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran every call of sections 4 and 5 on December 19, 2026, on a Mac, in a project of our own. The outputs below are ours. Setup,
-> deployment and cleanup are the commands of your earlier labs.
+> We ran the script's calls of sections 4 and 5 on December 19, 2026, on a Mac, in a project of our own. The outputs below are ours.
+> The steps in the portal weren't part of that run. Setup, deployment and cleanup are the commands of your earlier labs.
 
 ## 1. Before you start
 
@@ -82,8 +82,18 @@ answer.
 
 ## 3. Set the endpoint variable
 
-The script reads your project's address from an environment variable, so there's no address in the code. Put in the `projectEndpoint`
-that setup printed:
+The script reads your project's address from an environment variable, so there's no address in the code. Setup printed that address.
+You also find it in the portal, with the other thing your code needs, the deployment's name:
+
+1. Open [ai.azure.com](https://ai.azure.com) and sign in with the account of your Azure subscription. At the top left, open the
+   project `nexa-air-lab`. You're on its home page.
+2. Find **Project endpoint**. It has a button to copy it.
+3. Next to it is the **Azure OpenAI endpoint**. It only reaches the models, and you don't need it here.
+4. Read what the page says about keys. They're switched off for this project.
+5. In the menu, click **Models**. The first column is your deployment's name. That's the one your code needs. Beside it is the
+   model's name in the catalog.
+
+Now set the variable. Put in your `projectEndpoint`:
 
 **Windows**
 
@@ -101,7 +111,31 @@ The variable lives in this one terminal window. When you open a new one, set it 
 
 ## 4. Make the first call both ways
 
-First with the Foundry SDK, then with the OpenAI library on its own:
+### First by hand, in the playground
+
+1. On the home page of your project in the Foundry portal, click **Models**, in the menu, then `gpt-5.4-mini`. Its playground
+   opens.
+2. Clear the box **Instructions**, and paste in the script's own instructions:
+
+   ```text
+   You help Nexa Air advisors. In one sentence, say what this traveler needs.
+   ```
+
+3. Further down, under **Tools**, **Web search** is already on. Open the menu at the end of its row, and click **Remove**.
+   A traveler's message is personal, and web search can send data outside the area that Azure's compliance rules cover.
+4. Send this message, from the storm's second day:
+
+   ```text
+   I've been trying to change my flight for an hour. The app keeps failing. Booking P6RK8V, I need anything to Paris today.
+   ```
+
+5. Read the answer. Would an advisor know what to do?
+6. An app can't click, so click **Continue in code**. The portal writes the call for you. Find three things in it: the endpoint,
+   how it signs in, and the deployment's name.
+
+### Then in code
+
+The script makes the same call twice, first with the Foundry SDK, then with the OpenAI library on its own:
 
 ```bash
 python notebooks/lesson_4_1_first_call.py --client sdk

@@ -15,9 +15,9 @@ miss. Plan about an hour, and do it in one sitting: the search service costs abo
 | # | Section | Lesson |
 |---|---|---|
 | 1 | [What it costs](#1-what-it-costs) | 4.3.5, 4.3.11 |
-| 2 | [Before you start](#2-before-you-start) | 1.4, 1.5, 4.1 |
+| 2 | [Before you start](#2-before-you-start) | 1.4, 1.5, 4.1, 4.3.2b |
 | 3 | [Create the search service and the embedding deployment](#3-create-the-search-service-and-the-embedding-deployment) | 4.3.4, 4.3.5 |
-| 4 | [Build the index](#4-build-the-index) | 4.3.4 |
+| 4 | [Build the index](#4-build-the-index) | 4.3.4, 4.3.5 |
 | 5 | [Ask a question](#5-ask-a-question) | 4.3.5, 4.3.6 |
 | 6 | [Run the whole test set](#6-run-the-whole-test-set) | 4.3.7, 4.3.8 |
 | 7 | [Read every miss](#7-read-every-miss) | 4.3.8 |
@@ -26,8 +26,8 @@ miss. Plan about an hour, and do it in one sitting: the search service costs abo
 
 > [!NOTE]
 > We ran the commands of sections 2 to 8 on December 23, 2026, on a Mac, in new labs: the search service without keys, both roles,
-> the build, the sixty questions and the two deletes. Only the cleanup at the end wasn't part of it. The numbers under "Ours" in
-> section 6 are from our run on December 21, the one in the lesson.
+> the build, the sixty questions and the two deletes. The cleanup at the end and the steps in the two portals weren't part of it. The
+> numbers under "Ours" in section 6 are from our run on December 21, the one in the lesson.
 
 ## 1. What it costs
 
@@ -86,6 +86,31 @@ az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deplo
 
 Look for `"provisioningState": "Succeeded"` in the answer. If it says `Creating`, ask again after a minute:
 `az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query properties.provisioningState --output tsv`.
+
+### Ask without the page, then with it
+
+Before you build anything, see what one page changes. This needs only the mini, and costs less than a cent:
+
+1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click **Models**, in the menu, then
+   `gpt-5.4-mini`. Its playground opens.
+2. Further down, under **Tools**, **Web search** is already on. Open the menu at the end of its row, and click **Remove**.
+   Now the model is on its own.
+3. Send this question:
+
+   ```text
+   Is the first checked bag free on a Main fare to Paris?
+   ```
+
+4. Read the answer. Where could it come from? Not from Nexa Air's policy, because the model has never read it.
+5. Start a new chat, with the small bubble at the top right of the chat. Is **Web search** back under **Tools**? Then remove it again.
+6. Open `Datasets/documents/policy/baggage-policy.html` in your browser, and copy the section **Checked bags** with its table, down to the
+   heading **If your bag is delayed**.
+7. Paste it into the message box, put the same question under it, and send it. Read the whole answer. Some begin with "No", and then say
+   rightly that the bag is free. What changed?
+
+My answer: ________________________________________________________________
+
+Nobody can paste pages for every question. Your app has to find the right one, and that's what you build now.
 
 ## 3. Create the search service and the embedding deployment
 
@@ -146,6 +171,18 @@ want to see:
 ```text
 {'chunks': 98, 'uploaded': 98}
 ```
+
+### Look at your index in the Azure portal
+
+1. Open [portal.azure.com](https://portal.azure.com) and sign in with the same account. On its home page, click **Resource groups**,
+   then `rg-ai103-lab`, then your search service, `<name>-search`.
+2. In its menu, open **Search management**, click **Indexes**, then `nexa-policy`. Are there 98 documents? To the index, each chunk is
+   one.
+3. Click **Search explorer**. Open **Query options**: your semantic configuration, `policy`, should be chosen already.
+4. Type the question about the first checked bag, and click **Search**. Each result is one chunk, with its score and its text. Which
+   section comes first, and does its text answer the question?
+
+Does the page say that you have no access? Then your two roles from section 3 need a few more minutes.
 
 ## 5. Ask a question
 

@@ -28,7 +28,7 @@ evaluator of your own, and put your app from Lab 4.3 through the same gate.
 > [!NOTE]
 > We ran both evaluations and the gate with these scripts between December 19 and 23, 2026, on a Mac, in a project of our own. We
 > haven't run the third evaluator of section 6 yet, only checked the definition that the script sends. The pipeline job of section 8
-> hasn't run on GitHub yet either.
+> hasn't run on GitHub yet either. The steps in the portal weren't part of those runs.
 
 ## 1. What it costs
 
@@ -103,6 +103,9 @@ Every command in this lab is one line. If you're reading the PDF, copy the long 
 
 ## 3. Evaluate the pilot
 
+In the lesson, you saw the form in the Foundry portal: **Evaluations**, in the menu, then **Create**. You can look at it there, as long as
+you don't click **Submit**. A pipeline can't fill in a form, so yours starts from code:
+
 ```bash
 python notebooks/lesson_4_5_evaluate_pilot.py quality --save pilot_quality.json
 ```
@@ -141,7 +144,17 @@ Pick two of them, and open the cited page in `Datasets/documents/policy/`. Do yo
 | 1 | ________________________________ | ________________________________ | ________ |
 | 2 | ________________________________ | ________________________________ | ________ |
 
-You'll find the same results in the Foundry portal, on your project's **Evaluations** page.
+### Read the same results in the portal
+
+1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click **Evaluations**, further down in the
+   menu. Each run is one line, with a score for every evaluator.
+2. Open the pilot's run. Its name begins with `policy-pilot-quality`. At the top is the total for each evaluator. Are they the ones
+   your script printed?
+3. Below it, there's one line for each item. Find the question `RDU to Gatwick 6 hours late. UK261?` with the answer that starts with
+   `Yes, £520`. Read its groundedness score and the judge's reason. Do you agree with it? What does relevance say, beside it?
+4. Find one answer that failed groundedness and passed relevance. Why did relevance pass?
+
+It passed because ________________________________________________________________.
 
 ## 4. Run the safety sample
 
@@ -196,6 +209,9 @@ I would set the threshold to ________, because _________________________________
 
 Coherence asks whether an answer reads well and makes sense from start to end. The lesson says a made-up answer can pass it. How many of the ten
 answers will pass? Guess before you try. My guess: ______ of 10
+
+You find every evaluator in one list, in the portal. On the home page, click **Evaluations**, in the menu, then the tab **Evaluator
+catalog**. Each line is one evaluator: its name, what it measures, and its category. Find **Coherence**, and read what it measures.
 
 In `lesson_4_5_evaluate_pilot.py`, find the list for `quality` in `criteria()`. It ends with `})]`. Put a comma in the place of that last `]`,
 and add a third evaluator under it:
