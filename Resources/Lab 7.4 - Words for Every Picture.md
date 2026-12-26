@@ -107,8 +107,8 @@ Start with one photo, for under a cent:
    Write a caption of at most 12 words for this photo for Nexa Air's media library.
    ```
 
-5. Start a new chat with the small bubble at the top right. If web search is back, remove it again. Then attach the same photo, and send the
-   detailed prompt. This prints it:
+5. Start a new chat with the small bubble at the top right of the chat. If web search is back, remove it again. Then attach the same photo, and
+   send the detailed prompt. This prints it:
 
    ```bash
    python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_7_4_describe_images as lab; print(lab.DETAILED)"
