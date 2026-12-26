@@ -147,9 +147,8 @@ Pick two of them, and open the cited page in `Datasets/documents/policy/`. Do yo
 ### Read the same results in the portal
 
 1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click **Evaluations**, further down in the
-   menu. Each run is one line, with a score for every evaluator.
-2. Open the pilot's run. Its name begins with `policy-pilot-quality`. At the top is the total for each evaluator. Are they the ones
-   your script printed?
+   menu, then your evaluation, `policy-pilot-quality`. Each run is one line, with a score for every evaluator.
+2. Open its run, `policy-pilot-quality-run`. At the top is the total for each evaluator. Are they the ones your script printed?
 3. Below it, there's one line for each item. Find the question `RDU to Gatwick 6 hours late. UK261?` with the answer that starts with
    `Yes, £520`. Read its groundedness score and the judge's reason. Do you agree with it? What does relevance say, beside it?
 4. Find one answer that failed groundedness and passed relevance. Why did relevance pass?
