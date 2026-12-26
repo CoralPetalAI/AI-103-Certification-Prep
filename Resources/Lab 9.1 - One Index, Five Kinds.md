@@ -26,8 +26,9 @@ the photos, calls and clips into text.
 
 > [!NOTE]
 > We ran the script commands of sections 2 to 6 on December 21, 2026, on a Mac, with a search service and a storage account of our own. The
-> numbers under "ours" come from those runs. On December 26, we did the portal steps of section 4, too. The `az` commands of sections 2 and 3
-> haven't run in exactly this form, and we haven't tried anything here on Windows or Linux.
+> numbers under "ours" come from those runs. On December 26, we did the portal steps of section 4, too. We also ran sections 2 to 6
+> again, with the `az` commands as they stand here, but on a Basic search service, because our one Free service was in use. Every count was the
+> same. We haven't tried anything here on Windows or Linux.
 
 ## 1. Before you start
 
@@ -100,7 +101,8 @@ az storage account create -g rg-ai103-lab -n <your-storage> -l eastus2 --sku Sta
 az role assignment create --assignee $(az ad signed-in-user show --query id --output tsv) --role "Storage Blob Data Contributor" --scope $(az storage account show -g rg-ai103-lab -n <your-storage> --query id --output tsv)
 ```
 
-The role can take up to ten minutes to work. Meanwhile, set the address of your storage account in this terminal window:
+The second command can take some minutes to come back: ours needed five. After that, the role can take up to ten minutes to work. Meanwhile, set
+the address of your storage account in this terminal window:
 
 **Windows**
 
@@ -324,6 +326,9 @@ python -c "import json; r = json.load(open('first_search.json', encoding='utf-8'
 |---|---|---|---|
 | 1 | The first three, of every kind | `MX-041.pdf`, `CLIP-1.mp4 segment 3`, `CALL-08.mp3` | ________________________________ |
 | 2 | With the filter, the clip and its second | `CLIP-1.mp4 segment 3`, 19.16 | ________________________________ |
+
+Your first three can be others, because your photos and calls have other words than ours. On a Basic service, they can differ too: it scores
+each part of the index on its own.
 
 Play the clip, `Datasets/media/clips/CLIP-1.mp4`, from that second. Is it the right place?
 
