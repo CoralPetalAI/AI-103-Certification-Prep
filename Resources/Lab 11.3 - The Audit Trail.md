@@ -25,8 +25,9 @@ how long your workspace keeps it, and verify your pictures from Lab 7.1. This la
 
 > [!NOTE]
 > We ran section 4 and the commands of section 6 on December 22, 2026, on a Mac, in a project of our own, with a storage account that we had already. The
-> results under "ours" come from those runs. Three things are newer, and nobody has run them on Azure in this form: the two commands of section 5, the
-> query in the portal in section 4, and the commands that make the storage account. We tried nothing on Windows or Linux.
+> results under "ours" come from those runs. On December 26, we ran the commands of sections 4 to 6 as they stand here, and made the
+> storage account with them. We sent the query of section 4 from the command line, not in the portal, and we haven't done the portal steps of
+> section 5 yet. We tried nothing on Windows or Linux.
 
 ## 1. Before you start
 
@@ -218,15 +219,25 @@ python notebooks/lesson_11_3_audit_trace.py readback --save audit_run.json
 Still nothing after ten minutes, and you created your Application Insights only today? Then the first spans may be lost, as in Lab 6.3, section 3. Do
 `run` again.
 
-An auditor starts from the approval, not from your file. In the [Azure portal](https://portal.azure.com), open `<name>-insights`, then **Logs**. If you see a
-list of ready-made queries, close it. If the editor shows **Simple mode**, change it to **KQL mode**. Run this, with your approval ID in it:
+### Start from the approval, in the Azure portal
 
-```kusto
-dependencies
-| where timestamp > ago(1d)
-| where tostring(customDimensions["nexa.approval_id"]) == "<approval ID>"
-| project timestamp, name, customDimensions["nexa.api.status"], customDimensions["nexa.approval.approver_role"]
-```
+An auditor starts from the approval, not from your file:
+
+1. On the home page of the [Azure portal](https://portal.azure.com), click the search box, type `<name>-insights`, and open it.
+2. In its menu, find the group **Monitoring**, open it if it's closed, and click **Logs**.
+3. If a window with example queries comes up, close it. If the editor shows **Simple mode**, change it to **KQL mode**.
+4. Paste this query:
+
+   ```kusto
+   dependencies
+   | where timestamp > ago(1d)
+   | where tostring(customDimensions["nexa.approval_id"]) == "<approval ID>"
+   | project timestamp, name, customDimensions["nexa.api.status"], customDimensions["nexa.approval.approver_role"]
+   ```
+
+5. It still has a gap. Put your approval ID in the place of `<approval ID>`, between the quotes. The script printed it at the end of its run, under
+   `approval`. With the gap left in, you get no rows.
+6. Click **Run**.
 
 You should see the same two spans. On which of them is the approver's role still empty, and why?
 
@@ -252,6 +263,15 @@ az monitor log-analytics workspace table list -g rg-ai103-lab --workspace-name <
 | 3 | `AppRequests` | 90 and 90 | ________________ |
 | 4 | `AppTraces` | 90 and 90 | ________________ |
 
+### The same in the Azure portal
+
+1. On the portal's home page, search for `<name>-logs`, and open it.
+2. In its menu, click **Tables**. It should be in the group **Settings**, which may be closed. The list is long, so type `AppDependencies` into the
+   box that filters it. Do you see the same two times? ________
+3. Click the three dots at the end of its row, then **Manage table**.
+4. Look at the total retention. Which entry would keep your spans for seven years? ________________
+5. Click **Cancel**, so that nothing changes.
+
 This is the command that would keep your action spans for seven years. **Don't run it here:** the long-term storage is billed, and you delete your lab today anyway.
 
 ```text
@@ -261,6 +281,17 @@ az monitor log-analytics workspace table update -g rg-ai103-lab --workspace-name
 Would you keep the other three tables for seven years, too?
 
 My answer: ________________________________________________________________
+
+### Azure's own records
+
+1. On the portal's home page, search for your `<name>`, and open your Foundry resource.
+2. In its menu, click **Activity log**. Find the deployment of your mini: who made it, and when? If the list is empty, choose a longer time.
+
+   My answer: ________________________________________________________________
+
+3. In the same menu, find the group **Monitoring**, open it if it's closed, and click **Diagnostic settings**, then **Add diagnostic setting**.
+4. Read under **Logs** what it could collect, and under **Destination details** where it could send that. Then close the form without saving,
+   because you pay for what the workspace collects.
 
 ## 6. Verify your pictures
 

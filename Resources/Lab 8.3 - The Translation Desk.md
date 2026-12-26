@@ -25,7 +25,7 @@ booking reference got lost. Then go the other way, with Nexa Air's own glossary,
 | 9 | [If something goes wrong](#9-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran section 3 on December 19, 2026, and section 5 on December 20, on a Mac, in a project of our own, once each. The numbers under "ours"
+> We ran the commands of section 3 on December 19, 2026, and of section 5 on December 20, on a Mac, in a project of our own, once each. The numbers under "ours"
 > come from those runs. On December 24, we ran sections 2 to 7 again with these commands. The second version of the check found every code
 > again, and the terms kept were 19, 32 and 33. Your messages are the same as ours, but translations can differ from run to run. We tried
 > the commands on a Mac only, not on Windows or Linux.
@@ -124,7 +124,23 @@ does the work, and what does `allowFallback` do there?
 
 My answer: ________________________________________________________________
 
-Now translate them into English: with Translator's neural model, with Translator and your mini, and with a prompt of your own. It takes about four
+### By hand, in the portal
+
+Translate one of them yourself first, for under a cent:
+
+1. On your project's home page in the [Foundry portal](https://ai.azure.com), click **Services**, then **Translator**, then **Text translation**.
+2. Leave the neural model chosen. Microsoft's name for it is Azure-MT. Then paste this message:
+
+   ```text
+   Reservé dos asientos juntos para mí y mi hija y ahora estamos separadas. Tiene ocho años. Reserva SQ5Z8E.
+   ```
+
+3. Choose **English** as the target, and translate.
+4. Read the last line. What did "Reserva" become, and what should it say? ________________________
+
+### With the script
+
+Now translate all of them into English: with Translator's neural model, with Translator and your mini, and with a prompt of your own. It takes about four
 minutes, because the script waits six seconds after each text that goes to the mini through Translator. That's why this way gets the first eight
 messages of each language only:
 

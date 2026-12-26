@@ -26,8 +26,9 @@ bags and six clips, and find out where they're wrong. The whole lab costs about 
 
 > [!NOTE]
 > We ran the prebuilt analyzer on December 19, 2026, and the photos and clips on December 20, on a Mac, in a project of our own. The numbers
-> under "ours" come from those runs. We haven't analyzed a rewritten description or a cropped clip, so we can't tell you what they bring. We
-> tried the commands on a Mac only, not on Windows or Linux.
+> under "ours" come from those runs. On December 26, we ran the photos twice more: 41 damaged with the old description, 43
+> with the new one in section 5. We also cropped the clip in two ways, and the fall was found in one of them. We tried the commands on a Mac
+> only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -119,12 +120,41 @@ would you find unclear?
 
 My answer: ________________________________________________________________
 
+### Content Understanding Studio
+
+In sections 3 and 4, you also try one photo by hand. For that, connect your resource to the Studio, once:
+
+1. Open [contentunderstanding.ai.azure.com](https://contentunderstanding.ai.azure.com), and sign in with the account of your Azure
+   subscription. The Studio is a website of its own. The playground in the Foundry portal runs on a preview version, and it can't make
+   analyzers of your own.
+2. Open the settings, and click **+ Add resource**. Choose your lab's resource, then **Next**.
+3. There's a box, **Enable autodeployment for required models if no defaults are available**. Your `defaults` command has set the mini already,
+   so leave the box empty at first, and click **Save**.
+4. Does the Studio later ask for a model that you don't have, for example an embeddings model? Then come back here, and check that box: the
+   Studio deploys what it needs to your resource. You pay for such a model only when it's used, and it goes with the lab's resource when you
+   clean up.
+
+Does the page show a version of the service, and let you choose? Then take `2025-11-01`, the released one.
+
 ## 3. Try the prebuilt analyzer
 
 First look for yourself. Open `BAG-001.jpg` to `BAG-010.jpg` in `Datasets/media/images/bags/`, and write down the bags you'd call damaged. Dirt
 and scratches don't count:
 
 Damaged, I say: ________________________________________________
+
+### One bag by hand
+
+Now one of them in the Studio, for under a cent:
+
+1. On the Studio's home page, open the prebuilt analyzers, and choose image search, `prebuilt-imageSearch`. It describes a picture in words, so
+   a search can find it.
+2. Upload `BAG-004.jpg`, and run it. You get one paragraph.
+3. Which question of the baggage team does it answer? Which one doesn't it?
+
+   My answer: ________________________________________________________________
+
+### Ten bags with the script
 
 Then let `prebuilt-imageSearch` describe the same ten photos, for about two cents, and print its paragraphs in full:
 
@@ -143,6 +173,23 @@ What would your code have to do to get "damaged: yes" out of such a paragraph?
 My answer: ________________________________________________________________
 
 ## 4. Run the damage analyzer on every photo
+
+### The same fields in the Studio
+
+First build it by hand, for one bag. Each run costs under a cent:
+
+1. On the Studio's home page, click **Create project**, and choose **Extract content and fields with a custom schema**. Give the project a
+   name, for example `bag-by-hand`, and create it.
+2. Upload `BAG-004.jpg` again. The Studio may suggest a template or fields. You don't need them: add the five fields of `PHOTO`, with the names,
+   types, methods and descriptions of the script, and save them.
+3. Click **Run analysis**. Now you get five answers instead of a paragraph. Check them against the photo.
+4. Change one description, and run it again. What changes?
+
+   My answer: ________________________________________________________________
+
+5. Delete the project when you're done.
+
+### All the photos with the script
 
 Now your own analyzer, with its five fields, on all 120 photos. It costs about 20 cents, and it took us nineteen minutes. While it runs, watch
 the six clips for section 6:
@@ -248,7 +295,7 @@ python -c "import json; [print(c['clip'], '|', g['start_ms'] / 1000, 'to', g['en
 | 2 | Falls found, of the 3 you saw | 0 | ________ |
 | 3 | Falls reported where nothing falls | 0 | ________ |
 
-What can the baggage team use these segments for, even when no fall was found?
+Say what the baggage team can use these segments for, even when no fall was found:
 
 My answer: ________________________________________________________________
 
@@ -283,7 +330,7 @@ For the lines per segment, run section 6's command again, with `crop.json` in pl
 | # | `CLIP-3` | Fall found, ours | Yours |
 |---|---|---|---|
 | 1 | The whole picture | no | ________ |
-| 2 | Cropped to the loader | not run | ________ |
+| 2 | Cropped to the loader | two boxes: one no, one yes | ________ |
 
 One clip isn't a proof, whatever it says. What would you test next, before the baggage team relies on it?
 

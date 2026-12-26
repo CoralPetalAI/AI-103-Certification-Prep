@@ -44,7 +44,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
-from azure.identity import DefaultAzureCredential
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 
 CU_API = "api-version=2025-11-01"
 CLAIMS = Path("Datasets/documents/claims")
@@ -108,12 +108,12 @@ RECEIPT_SCHEMA = {
 RECEIPT_BODY = {"description": "Nexa Air claim receipt (Lesson 9.5)", "baseAnalyzerId": "prebuilt-document",
                 "models": {"completion": "gpt-5.4-mini"}, "config": CONFIG, "fieldSchema": RECEIPT_SCHEMA}
 
-CREDENTIAL = DefaultAzureCredential()
+CREDENTIAL = DefaultAzureCredential(process_timeout=60)     # give a slow `az` a minute, not ten seconds
+TOKEN = get_bearer_token_provider(CREDENTIAL, "https://cognitiveservices.azure.com/.default")   # keeps the token until it's close to expiring
 
 
 def headers():
-    tok = CREDENTIAL.get_token("https://cognitiveservices.azure.com/.default").token
-    return {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+    return {"Authorization": f"Bearer {TOKEN()}", "Content-Type": "application/json"}
 
 
 def endpoint():

@@ -25,11 +25,11 @@ code checks what the analyzers read, and you compare it with a quick script.
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran sections 2 to 6 on December 21, 2026, on a Mac, in a project of our own, once each and with all the files. The numbers under "ours"
+> We ran the commands of sections 2 to 6 on December 21, 2026, on a Mac, in a project of our own, once each and with all the files. The numbers under "ours"
 > come from that run. On December 24, we ran section 2 again, and the 40 receipts of section 6, with these commands. Every number was the same.
-> We haven't sent the sample to the two analyzers on its own: the prices and times of sections 4 and 5 are counted from the full run. A second
-> run of the same files can read a field differently, or give it another confidence. We tried the commands on a Mac only, not on Windows or
-> Linux.
+> On December 26, we sent the sample to the two analyzers, as you do: the forms took under three minutes, the receipts five. A second run of the
+> same files can give a field another confidence. In ours, 7 fields of the 30 forms went to a person in place of 10, none was wrong, and 3 of
+> the 40 receipts passed in place of 8. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -131,7 +131,7 @@ You pay Content Understanding for each page, and the mini for its tokens:
 
 | # | Step | You send | Price |
 |---|---|---|---|
-| 1 | Section 2: read and layout on one pack | 5 calls | 2 cents |
+| 1 | Section 2: read and layout on one pack, and on one sheet by hand | 7 calls | 3 cents |
 | 2 | Section 4: the claim-form analyzer | 30 forms | 27 to 36 cents |
 | 3 | Section 5: the receipt analyzer | 40 receipts | 35 to 47 cents |
 | 4 | Section 6: read | 40 receipts | 4 cents |
@@ -176,6 +176,22 @@ python notebooks/lesson_9_5_extract.py layers PK-001 --file receipt-3.png --only
 On the page, that word is in "Bag tag number". Our OCR read `Bay tag mumber`. What does yours say, and what did layout add to the text?
 
 My answer: ________________________________________________________________
+
+### The same two layers by hand
+
+Now a page with a table and checkboxes, in Content Understanding Studio. It's a sample sheet, and it isn't one of the claims:
+
+1. Open [contentunderstanding.ai.azure.com](https://contentunderstanding.ai.azure.com), and sign in. Isn't your lab's resource connected yet? Open
+   the settings, click **+ Add resource**, choose it, and click **Next**. Leave the box **Enable autodeployment for required models if no defaults
+   are available** empty, because you make your deployments yourself, and click **Save**.
+2. On the Studio's home page, open the prebuilt analyzers, and choose read, `prebuilt-read`. A sample is already there. Upload
+   `Datasets/samples/itemized-claim-sheet.pdf` instead, and run it. This page and the next one cost less than a cent together.
+3. Go back, choose layout, `prebuilt-layout`, and run it on the same sheet.
+
+| # | Look at | Read | Layout |
+|---|---|---|---|
+| 1 | Is there a table? | ________ | ________ |
+| 2 | Can you tell which box is checked? | ________ | ________ |
 
 ## 3. Map the embedding model, create the two analyzers
 
@@ -244,7 +260,7 @@ python notebooks/lesson_9_5_saved_results.py sample
 
 ## 5. Extract the receipts, with the checks
 
-Now the receipts: 40 go to Azure, and 260 come from our run. This is the longest wait of the lab, about four minutes:
+Now the receipts: 40 go to Azure, and 260 come from our run. This is the longest wait of the lab, about five minutes:
 
 ```bash
 python notebooks/lesson_9_5_extract.py receipts --save receipts_run.json
@@ -366,13 +382,14 @@ Git leaves it out of your commits.
 | 2 | `FileNotFoundError` with `Datasets` in the path, `StopIteration`, or `Datasets/documents/claims isn't here` | You aren't in the root of your fork, or the claim packs aren't there yet. Run `python generate_data.py` in the root |
 | 3 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 4 | `HTTPError: 400` from `defaults` | A deployment isn't there yet, or has another name. The first command needs `gpt-5.4-mini`, the second one `text-embedding-3-small`. See section 1 |
-| 5 | `HTTPError: 400` from `create` | The resource doesn't know both models yet. Run both `defaults` commands of section 3, then `create` |
-| 6 | `HTTPError: 409` from `create`, or `failed` in the place of `ready` | `409`: the analyzer is there already, so go on. `failed`: run `cleanup`, both `defaults` commands, then `create` |
-| 7 | `HTTPError: 404` from `forms`, `receipts` or `layers` | The analyzer isn't in this resource. Run `create`. In a new lab, run both `defaults` commands first |
-| 8 | A run seems to hang, or takes much longer than here | It prints nothing until it's done, and it waits when the service is busy. In a second window, with your environment on, the `fill` command of section 1 says how many files are left to send. If our results weren't in place yet, the run now uses them |
-| 9 | `KeyError: 'result'` from `layers`, all eight fields of one form wrong, or the reason `not analyzed` for a receipt | The service gave no result for that file after six tries. Is the mini called `gpt-5.4-mini`? Then repeat the command: only those files are sent again |
-| 10 | You changed an analyzer, and the results stay the same | They come from `.cu_cache`, and Project 3 needs that folder as it is. Set the variable `CU_CACHE` to another folder name, and try your change on one file, with `layers`: `forms` would send all 240 again |
-| 11 | The mini's or the embedding model's deployment, setup or cleanup stops with an error | See section 8 of the Setup Guide, and rows 1 to 3 of section 7 in Lab 2.2. For the embedding model, 20 units are enough |
+| 5 | `HTTPError: 400` from `forms` or `receipts` | Is your embedding model only minutes old? Then the service may not see it everywhere yet. Wait five minutes, and run the same line again: it goes on where it stopped |
+| 6 | `HTTPError: 400` from `create` | The resource doesn't know both models yet. Run both `defaults` commands of section 3, then `create` |
+| 7 | `HTTPError: 409` from `create`, or `failed` in the place of `ready` | `409`: the analyzer is there already, so go on. `failed`: run `cleanup`, both `defaults` commands, then `create` |
+| 8 | `HTTPError: 404` from `forms`, `receipts` or `layers` | The analyzer isn't in this resource. Run `create`. In a new lab, run both `defaults` commands first |
+| 9 | A run seems to hang, or takes much longer than here | It prints nothing until it's done, and it waits when the service is busy. In a second window, with your environment on, the `fill` command of section 1 says how many files are left to send. If our results weren't in place yet, the run now uses them |
+| 10 | `KeyError: 'result'` from `layers`, all eight fields of one form wrong, or the reason `not analyzed` for a receipt | The service gave no result for that file after six tries. Is the mini called `gpt-5.4-mini`? Then repeat the command: only those files are sent again |
+| 11 | You changed an analyzer, and the results stay the same | They come from `.cu_cache`, and Project 3 needs that folder as it is. Set the variable `CU_CACHE` to another folder name, and try your change on one file, with `layers`: `forms` would send all 240 again |
+| 12 | The mini's or the embedding model's deployment, setup or cleanup stops with an error | See section 8 of the Setup Guide, and rows 1 to 3 of section 7 in Lab 2.2. For the embedding model, 20 units are enough |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

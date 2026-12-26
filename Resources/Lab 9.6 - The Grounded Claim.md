@@ -27,8 +27,9 @@ the page. This lab costs less than half a dollar.
 
 > [!NOTE]
 > We ran the policy, the packs, the analyzer and the agent on December 21, 2026, on a Mac, in a project of our own, once each. The numbers under
-> "ours" come from that run. We haven't pushed the chunks into an index with this lab's script yet, or run the cleanup. We tried the commands on a Mac only, not on
-> Windows or Linux.
+> "ours" come from that run. On December 26, we ran the commands of sections 2 to 7 again, this time with section 4, and the cleanup of the
+> analyzers. For section 4, we used a small index made for it, once with vectors and once without, on a Basic search service in place of the
+> Free one. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -111,18 +112,30 @@ in `.cu_cache`, so a second run doesn't pay again:
 
 | # | Step | Ours, at list price |
 |---|---|---|
-| 1 | Section 2: the policy, three pages, read twice | 4 cents |
+| 1 | Section 2: the policy, three pages, read twice with the script | 4 cents |
 | 2 | Section 3: document search on one pack, four files | 4 cents |
 | 3 | Section 5: ten packs, 25 files | 23 to 31 cents |
 | 4 | The embeddings and the agent's note | Less than a cent |
 
-A Free search service costs nothing. The prices are those of Lab 9.5, for East US 2 in Azure's public price list
+The policy once more by hand, in section 2, adds a few cents at most. A Free search service costs nothing. The prices are those of Lab 9.5, for
+East US 2 in Azure's public price list
 ([Azure Retail Prices](https://learn.microsoft.com/rest/api/cost-management/retail-prices/azure-retail-prices)), read on December 23, 2026.
 
 ## 2. Run document search on the baggage policy
 
-This reads `Datasets/documents/policy/baggage-policy.pdf` twice, as plain text and with document search. Then it cuts the markdown into chunks and
-embeds them:
+### By hand, in the Studio
+
+1. Open [contentunderstanding.ai.azure.com](https://contentunderstanding.ai.azure.com), and sign in. Isn't your lab's resource connected yet? Open
+   the settings, click **+ Add resource**, choose it, and click **Next**. Leave the box **Enable autodeployment for required models if no defaults
+   are available** empty, because you make your deployments yourself, and click **Save**.
+2. On the Studio's home page, open the prebuilt analyzers, and choose document search, `prebuilt-documentSearch`. A sample is already there.
+   Upload `Datasets/documents/policy/baggage-policy.pdf` instead, and run it. Three pages cost a few cents at most.
+3. Find "Carry-on bags". How do you see now that it's a heading? ________________________________
+4. Read the summary. What does it leave out that a traveler would ask for? ________________________________
+
+### With the script
+
+This reads the same policy twice, as plain text and with document search. Then it cuts the markdown into chunks and embeds them:
 
 ```bash
 python notebooks/lesson_9_6_cu_rag.py rag --save cu_rag_run.json
@@ -210,7 +223,7 @@ python -c "import json, collections; P = json.load(open('cu_claims_run.json', en
 |---|---|---|---|
 | 1 | Files seen as claim forms | 10 | ________ |
 | 2 | Files seen as receipts | 15 | ________ |
-| 3 | PK-001: what a person has to check | the bag tag, and the currency of receipts 1 and 3 | ________________________ |
+| 3 | PK-001: what a person has to check | the bag tag, and the currency of two of the three receipts | ________________________ |
 
 Check row 3 on the pages in `Datasets/documents/claims/PK-001/`. Is something really missing, or could you read it yourself?
 

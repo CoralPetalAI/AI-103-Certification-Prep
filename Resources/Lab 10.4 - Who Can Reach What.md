@@ -17,7 +17,7 @@ which key opens it, and from where it can be reached. Then ask your own Foundry 
 | 1 | [Before you start](#1-before-you-start) | 1.4, 1.5 |
 | 2 | [Audit the search service: roles, key, network](#2-audit-the-search-service-roles-key-network) | 10.4.3, 10.4.4, 10.4.5, 10.4.7 |
 | 3 | [See who reads Key Vault](#3-see-who-reads-key-vault) | 10.4.6 |
-| 4 | [Read your own Foundry resource](#4-read-your-own-foundry-resource) | 10.4.5, 10.4.7 |
+| 4 | [Read your own Foundry resource](#4-read-your-own-foundry-resource) | 10.4.2a, 10.4.5, 10.4.7 |
 | 5 | [Clean up](#5-clean-up) | 1.4.8 |
 | 6 | [If something goes wrong](#6-if-something-goes-wrong) | Any time |
 
@@ -177,6 +177,22 @@ python notebooks/lesson_10_4_own_resource.py read
 | 5 | Your own roles, and the level of each | Foundry User on the resource, from setup, and Owner on the subscription. Ours has Foundry User on the subscription, too | ________________________________ |
 
 Your project's identity may be in the list as well, if a lab has given it a role. Your lab has no Key Vault, so that line says `none`.
+
+### The same in the Azure portal
+
+Only look here, and change nothing:
+
+1. On the home page of the [Azure portal](https://portal.azure.com), click **Resource groups**, then `rg-ai103-lab`, then your Foundry resource. That's
+   the line with the type **Foundry**, not **Foundry project**.
+2. Click **Access control (IAM)**, then the tab **Role assignments**. Find your own two roles. Which scope does each one show?
+
+   Foundry User: ________________________ Owner: ________________________
+
+3. In the menu, open **Resource Management**, and click **Networking**. Which networks can reach your resource? ________________
+4. Click the tab **Private endpoint connections**. How many are there? ________
+5. What would stop working if you turned public access off right now? ________________________________
+
+### Your verdict
 
 Your resource is open to public networks, just like Nexa Air's search service. What stops a stranger who knows its address? And which of your own roles
 would you give up first, if this were production?

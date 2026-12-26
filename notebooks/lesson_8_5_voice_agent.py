@@ -26,7 +26,7 @@ hosts a model you pay for by the hour, so it is named here, not run (measure fir
 You sign in with `az login`, no key in the code: fast transcription, text to speech and Voice Live take a Microsoft
 Entra token. Voice Live models are managed by the service: no model deployment is needed. ffmpeg converts the MP3
 calls to the 24 kHz PCM audio Voice Live expects. It loads lesson_8_1_extract_messages.py from this folder for its
-sign-in. Cost of the whole lab at list prices: about eleven cents, most of it the two transcription runs.
+sign-in. Cost of the calls here at list prices: about eleven cents, most of it the two transcription runs.
 """
 import argparse
 import asyncio

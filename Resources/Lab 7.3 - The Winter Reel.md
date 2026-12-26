@@ -152,6 +152,24 @@ az login
 python labs/lab_env.py setup
 ```
 
+Two steps are left: switch the preview on, and deploy the model. Click through both portals, as in the lesson, or run the commands. Both ways change
+your subscription, and with the deployment you accept fal's terms for your organization. So take them only if you agree.
+
+### In the portals
+
+1. Open [portal.azure.com](https://portal.azure.com). In the search box at the top, type `subscriptions`, and open **Subscriptions**.
+2. Click your subscription. In its menu, open **Settings**, then **Preview features**.
+3. Find `Fal.EnableDeploy`, which the page may also call "fal on Foundry", and open it. Read the terms in its description. If you agree, click
+   **Register**, then **OK**. If not, click **Close**, and take the way without a video model.
+4. Refresh the page now and then, until the feature's state is **Registered**. That can take up to 30 minutes.
+5. Open [ai.azure.com](https://ai.azure.com), and your project `nexa-air-lab`. Click **Catalog**, then the tab **Models**. Search for `fal`, and
+   open `Fal-LTX-2.5-Fast`.
+6. Look at **Hosted on**: that's fal, not Azure. Read fal's terms before you click **Deploy**.
+7. Click **Deploy**. If the portal offers you a choice, take **Custom settings**. Change the deployment name to `LTX-2.5-Fast`, because that's the
+   name our script calls, choose **Global Standard**, and click **Deploy**. That can take up to 30 minutes, too.
+
+### Or with commands
+
 Switch the preview on, and ask for its state until it says `Registered`:
 
 ```bash
@@ -166,7 +184,9 @@ az provider register -n Microsoft.CognitiveServices
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name LTX-2.5-Fast --model-name Fal-LTX-2.5-Fast --model-version 2026-11-02 --model-format fal.ai --sku-name GlobalStandard --sku-capacity 1
 ```
 
-Set the endpoint variable in this terminal window, with the `projectEndpoint` from setup:
+### Then the endpoint variable
+
+Set it in this terminal window, with the `projectEndpoint` from setup:
 
 **Windows**
 

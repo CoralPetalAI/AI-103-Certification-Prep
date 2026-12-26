@@ -18,7 +18,7 @@ This lab costs less than a cent.
 | 1 | [Before you start](#1-before-you-start) | 1.4, 1.5 |
 | 2 | [Measure the pilot's throttling and its tokens](#2-measure-the-pilots-throttling-and-its-tokens) | 10.1.3, 10.1.4, 10.1.7 |
 | 3 | [Provoke a 429, and read its headers](#3-provoke-a-429-and-read-its-headers) | 10.1.4 |
-| 4 | [Retry it, with backoff](#4-retry-it-with-backoff) | 10.1.5 |
+| 4 | [Retry it, with backoff](#4-retry-it-with-backoff) | 10.1.5, 10.1.6 |
 | 5 | [Price a thousand conversations](#5-price-a-thousand-conversations) | 10.1.7 |
 | 6 | [Open cost analysis, and set your first cost control](#6-open-cost-analysis-and-set-your-first-cost-control) | 10.1.8 |
 | 7 | [Clean up](#7-clean-up) | 1.4.8 |
@@ -192,6 +192,15 @@ got 53 with 201 attempts. With a minute's rest before each burst, all sixty got 
 what do both of them still not give you?
 
 My answer: ________________________________________________________________
+
+### The quota behind it
+
+1. On the home page of your project in the [Foundry portal](https://ai.azure.com), click **Manage**, then **Quota**. Stay on the tab **Token per
+   minute**.
+2. Find the line of your mini with **Data Zone Standard**, the type you deployed. How much is in use, and what's the limit? ________ of ________
+3. Click the line. Which deployments share this quota? ________________________________
+4. Find the pencil beside your deployment, and don't click it. With it, you could move quota over. If a second deployment stood there idle, which
+   of the two would you change first? ________________
 
 ## 5. Price a thousand conversations
 

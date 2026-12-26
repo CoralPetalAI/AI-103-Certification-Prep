@@ -24,7 +24,7 @@ go. Test a detector for each, one after the other, and let a script tell you wha
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran sections 3 and 4 on December 19, 2026, and section 5 on December 22, on a Mac, in a project of our own, once each. The numbers under
+> We ran the commands of sections 3 and 4 on December 19, 2026, and of section 5 on December 22, on a Mac, in a project of our own, once each. The numbers under
 > "ours" come from those runs. On December 24, we ran sections 2 to 6 again with these commands, and every number in the tables came out the
 > same. Your messages are the same as ours, but answers can differ from run to run, a model's above all. We tried the commands on a Mac
 > only, not on Windows or Linux.
@@ -128,6 +128,26 @@ Look at `PATTERNS` in the script. Name one piece of personal data that no patter
 My answer: ________________________________________________________________
 
 ## 3. Redact, three ways
+
+### By hand, in the portal
+
+First hide the personal data in one message yourself, for under a cent:
+
+1. On your project's home page in the [Foundry portal](https://ai.azure.com), click **Services**, then **Language**, then **Text PII Redaction**.
+2. Paste this message, and never a real traveler's. Everything in it is made up, the passport number, too:
+
+   ```text
+   Cancelaron mi vuelo Nexa Air 137 del 21/12 y me dieron uno dos días después. No me sirve, necesito llegar a Columbus antes. Reserva SHDCLQ. Mi número de pasaporte es ZZ7969211.
+   ```
+
+3. In the configuration, choose Spanish as the language, and an API version without "preview" in its name. Leave every type on. As the policy
+   type, take the entity mask: it puts the type in place of the text.
+4. Click **Detect**. What's hidden, besides the passport number? ________________________________
+
+5. Now choose only the five types that Nexa Air needs: email address, phone number, date of birth, credit card number, and the US and UK
+   passport number. Keep the entity mask, and click **Detect** again. Is the passport number still there? ________
+
+### Forty messages with the script
 
 The sample is forty messages of the storm week, eight with each kind of personal data. First Azure Language, with every category it knows:
 

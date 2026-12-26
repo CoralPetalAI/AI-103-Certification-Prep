@@ -18,7 +18,7 @@ see what a touchier rule would have told you. Then make a real alert that emails
 | 2 | [Chart latency with its tokens, and safety events as a rate](#2-chart-latency-with-its-tokens-and-safety-events-as-a-rate) | 10.2.3, 10.2.6 |
 | 3 | [Find the drifting topic](#3-find-the-drifting-topic) | 10.2.4, 10.2.5 |
 | 4 | [Try a touchier rule](#4-try-a-touchier-rule) | 10.2.5, 10.2.7 |
-| 5 | [Make an alert that emails you](#5-make-an-alert-that-emails-you) | 10.2.7 |
+| 5 | [Make an alert that emails you](#5-make-an-alert-that-emails-you) | 10.2.3, 10.2.7 |
 | 6 | [Clean up](#6-clean-up) | 1.4.8 |
 | 7 | [If something goes wrong](#7-if-something-goes-wrong) | Any time |
 
@@ -190,6 +190,23 @@ Now a real one, on your own resource. What it costs, in US dollars, on Azure's p
 |---|---|---|---|
 | 1 | A metric alert | Your first 10 monitored series are free, then $0.10 a month for each | Nothing. Yours watches one |
 | 2 | Emails from an action group | The first 1,000 a month are free | Nothing |
+
+### By hand first, without saving it
+
+1. On the home page of the [Azure portal](https://portal.azure.com), click **Resource groups**, then `rg-ai103-lab`, then your Foundry resource. That's
+   the line with the type **Foundry**, not **Foundry project**. In the menu, open **Monitoring**, and click **Metrics**.
+2. Choose the metric **Azure OpenAI Requests**, and the last 30 days. Is the chart empty? Then your lab is new. Section 3 of Lab 10.1 fills it, for a
+   fraction of a cent.
+3. Click **Apply splitting**, and choose **StatusCode**. How many 429s do you have? ________
+4. Take the splitting off. Click **Add filter**, and choose **StatusCode**, then `429`. Isn't it in the list? Then you had none in these days. Choose
+   `200`, just to see the form.
+5. Click **New alert rule**. What has the portal filled in already, and what's left for you?
+
+   My answer: ________________________________________________________________
+
+6. Leave the page without creating the rule. The script makes the same one, and with a script, you can read it back and delete it with one command.
+
+### With the script
 
 Tell the script which resource to use. If you skipped setup,
 `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your `<name>`:

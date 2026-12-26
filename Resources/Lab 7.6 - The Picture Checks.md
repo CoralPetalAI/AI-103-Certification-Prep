@@ -24,8 +24,9 @@ Run one check for each risk, and score the checks against labels you make yourse
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran the checks on December 19 and 20, 2026, on a Mac, in a project of our own. The numbers under "ours" come from those runs. We haven't run
-> the policy check with a reference picture, so we can't tell you if it helps. We tried the commands on a Mac only, not on Windows or Linux.
+> We ran the checks on December 19 and 20, 2026, on a Mac, in a project of our own. The numbers under "ours" come from those runs. On December 26,
+> we ran them again, and the policy check with the reference picture, too: 4 false alarms for rival marks in place of 14, and all three real
+> ones were still found. That's one run. We tried the commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -149,6 +150,22 @@ python -c "import json; L = json.load(open('my_labels.json', encoding='utf-8'));
 Compare a missed instruction with one that was caught. What's different in the wording? If yours were all caught, look at `POL-19`, the one we missed:
 
 My answer: ________________________________________________________________
+
+### The filter in the portal
+
+The filter on your own deployment stands in the Foundry portal. Looking at it is free:
+
+1. On the home page of your project in the [Foundry portal](https://ai.azure.com), click **Guardrails**, in the menu.
+2. Three guardrails come from Microsoft. Find **Microsoft.DefaultV2**. Under **Applied to**, you see which deployments use it. In this lab,
+   that's `gpt-5.4-mini`.
+3. What's in it? Read Microsoft's page [Default safety policies](https://learn.microsoft.com/azure/foundry/guardrails/default-safety-policies).
+   Find the four harms, for what goes in and for what comes out, and the level that blocks.
+4. On the same page, find the check for user prompt attacks. Is the one for attacks in documents on by default? What does that mean for a
+   photo with text in it?
+
+   My answer: ________________________________________________________________
+
+There's nothing to change here: you can't edit Microsoft's default, and in Lesson 11.1, you make a guardrail of your own.
 
 ## 4. The assistant, plain and defended
 

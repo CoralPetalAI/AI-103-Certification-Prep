@@ -37,7 +37,7 @@ def show(title, identity):
 
 
 def read(project):
-    agents = list(project.agents.list())
+    agents = [project.agents.get(agent_name=a.name) for a in project.agents.list()]   # the list leaves the identities out
     for a in agents:
         print(a.name)
         show("identity", a.instance_identity)

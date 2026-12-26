@@ -36,7 +36,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
-from azure.identity import DefaultAzureCredential
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 
 CU_API = "api-version=2025-11-01"
 POLICY = Path("Datasets/documents/policy/baggage-policy.pdf")
@@ -64,12 +64,12 @@ FORM_FIELDS = ("ClaimNumber", "BagTag", "Flight", "FlightDate", "KindOfClaim", "
                "ReceiptsAttached", "BankDetailsPresent")
 RECEIPT_FIELDS = ("MerchantName", "CurrencyCode", "TotalAmount")
 
-CREDENTIAL = DefaultAzureCredential()
+CREDENTIAL = DefaultAzureCredential(process_timeout=60)     # give a slow `az` a minute, not ten seconds
+TOKEN = get_bearer_token_provider(CREDENTIAL, "https://cognitiveservices.azure.com/.default")   # keeps the token until it's close to expiring
 
 
 def headers():
-    tok = CREDENTIAL.get_token("https://cognitiveservices.azure.com/.default").token
-    return {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+    return {"Authorization": f"Bearer {TOKEN()}", "Content-Type": "application/json"}
 
 
 def endpoint():

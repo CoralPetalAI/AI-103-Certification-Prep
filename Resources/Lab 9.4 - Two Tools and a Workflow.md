@@ -25,7 +25,7 @@ for each hour that a Basic search service is running.
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran sections 2 to 6 on December 21, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come from that run. The
+> We ran the commands of sections 2 to 6 on December 21, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come from that run. The
 > connection files of this lab hold the same settings as ours, but we haven't sent these files yet, and we haven't run the cleanup. We tried
 > the commands on a Mac only, not on Windows or Linux.
 
@@ -204,6 +204,16 @@ python notebooks/lesson_9_4_retrieval_tools.py tool --save tool_run.json
 It makes the agent `l94-mx-search-agent`, and prints a line for each question: the documents that the agent cited, the best one, and the time.
 Ours cited the best document five times out of five.
 
+**The same agent in the Foundry portal.** Your command made it, so now you can look at it and ask it something yourself:
+
+1. On the home page of your project in the [Foundry portal](https://ai.azure.com), click **Agents**, then `l94-mx-search-agent`.
+2. Under **Tools**, find **Azure AI Search**. The page may also call it **Foundry IQ**, Microsoft's new name for the service. You don't see a
+   connection and an index there? Then open the tool. Which index does it use? ________________
+3. At the top right of the chat, open **Metrics**, and clear every evaluator. They're on by default, and their scores cost tokens.
+4. Ask in the chat: `lavatory restock every turn`. One question costs a fraction of a cent.
+5. Which document does the answer name as its source? ________________ Look for it in `Datasets/documents/maintenance/`.
+   Is it a scanned page? ________
+
 ### 3.3 Check one citation
 
 Read the answer to the fourth question, and what it cites:
@@ -229,7 +239,8 @@ python notebooks/lesson_9_4_retrieval_tools.py kb
 ```
 
 The knowledge source `l94-ops-ks` wraps the index `l94-ops`, with the same filter as your tool. The knowledge base `l94-ops-kb` sits on top of
-it. Look at both in the script, `KNOWLEDGE_SOURCE` and `KNOWLEDGE_BASE`. `baseFilter` is a preview setting, so it can still change.
+it. Look at both in the script, `KNOWLEDGE_SOURCE` and `KNOWLEDGE_BASE`. `baseFilter` is a preview setting, so it can still change. Both portals have
+pages for knowledge sources and knowledge bases, too. They're still in preview, so this lab uses the script.
 
 ### 4.2 One call, without an agent
 

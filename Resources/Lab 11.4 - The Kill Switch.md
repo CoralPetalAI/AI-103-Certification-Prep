@@ -25,7 +25,7 @@ the kill switch, and read the identities of your own agents. This lab costs noth
 
 > [!NOTE]
 > We ran sections 2 to 5 on a Mac, on December 24, 2026. They call no model, and your data is the same as ours, so your results must be the same, too.
-> Nobody has run section 6 on Azure in this form yet: its script is new. We tried nothing on Windows or Linux.
+> On December 26, we ran the commands of section 6 on Azure, too. We tried nothing on Windows or Linux.
 
 ## 1. Before you start
 
@@ -230,7 +230,8 @@ A kill switch that nobody has tested isn't one. Write the line for Nexa Air's ru
 
 My answer: ________________________________________________________________
 
-Stop both APIs with `Ctrl+C`. You don't need them any more.
+Stop both APIs with `Ctrl+C`. You don't need them any more. The real switch stands in the Microsoft Entra admin center, on the page of the agent's
+identity. You'll see it in section 6.
 
 ## 6. Read your agents' identities
 
@@ -275,7 +276,7 @@ python notebooks/lesson_11_4_read_identities.py make
 python notebooks/lesson_11_4_read_identities.py read
 ```
 
-Do the two agents share an identity, or a blueprint? And what's the status of each identity?
+Do the two agents share an identity, or a blueprint? The status can say `no status` for a new agent: then the service sent none.
 
 My answer: ________________________________________________________________
 
@@ -290,6 +291,22 @@ Here, `scope` is a place again: where the role counts, as in Lesson 10.4. It isn
 An empty answer means that nobody has given it a role. Is that what you'd want for a new agent?
 
 My answer: ________________________________________________________________
+
+### The same in the Microsoft Entra admin center
+
+Looking is free, and needs no admin role:
+
+1. Open [entra.microsoft.com](https://entra.microsoft.com), with the account of your Azure subscription.
+2. In the menu, open **Entra ID**, then **Agents**, and click **Agent identities**.
+3. Click one of your two agents. What's its status, and which blueprint does it come from?
+
+   My answer: ________________________________________________________________
+
+4. Open **Access**. That's where you'd see the permissions that Entra has granted it. Are there any? ________
+5. Look at **Disable**, but don't click it: this lab has pulled the switch of the mock API instead. In a company, a named role pulls this one.
+6. In the menu, click **Agent blueprints**, and open the blueprint of your agent. The same button stands here. Whom would it stop?
+
+   My answer: ________________________________________________________________
 
 ## 7. Clean up
 

@@ -139,9 +139,43 @@ python -c "import json; r = json.load(open('embed_run.json', encoding='utf-8'));
 
 The numbers are now in `embeddings_cache.json`, too. Section 6 uses that file again. It's a few megabytes, and Git leaves it out of your commits.
 
+### Look at it in the Azure portal
+
+1. On the home page of the [Azure portal](https://portal.azure.com), click **Resource groups**, then `rg-ai103-lab`, then your search service. In the
+   menu, open **Search management**, and click **Indexes**, then `nexa-ops`.
+2. Click the tab **Fields**, and find `content_vector`, further down. How many dimensions does it have? ________
+3. Click the tab **Vector profiles**, and open `vec-profile`. Is there a vectorizer? ________
+
 ## 4. Run the four modes and the filters
 
-First by hand, with one question at a time. Save this as `notebooks/my_four_ways.py`:
+### First in the Azure portal
+
+1. On the page of `nexa-ops`, click the tab **Search explorer**, then **Query options**, and switch the **Semantic ranker** off. Since section 2, it's
+   on by itself. Close the options again.
+2. Click **View**, then **JSON view**. Clear the box, paste this keyword query, and click **Search**:
+
+   ```json
+   {
+     "search": "damaged bag photo requirements",
+     "select": "title, source_type",
+     "top": 5
+   }
+   ```
+
+3. Now the same question with the semantic ranker. Add these lines right under the `{`, and search again:
+
+   ```json
+     "queryType": "semantic",
+     "semanticConfiguration": "ops-semantic",
+     "captions": "extractive",
+   ```
+
+4. Now there's a `@search.score` and a `@search.rerankerScore`. Which one sets the order? ________________
+5. Read the caption of the first result. Does it answer the question? ________
+
+### All four ways, in code
+
+Without a vectorizer, that page can't search by vectors. Your code can. Save this as `notebooks/my_four_ways.py`:
 
 ```python
 """Lab 9.2: one question in four ways, then a filter before and after the search."""

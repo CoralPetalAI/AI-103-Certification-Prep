@@ -129,6 +129,32 @@ mode holds the answers to the schema. What can still be wrong in them?
 
 My answer: ________________________________________________________________
 
+### By hand, in the portal
+
+Read one message yourself first, for under a cent:
+
+1. On your project's home page in the [Foundry portal](https://ai.azure.com), click **Models**, then `gpt-5.4-mini`.
+2. Clear the box **Instructions**. Under **Tools**, open the menu at the end of the row **Web search**, and click **Remove**. The script has
+   instructions of its own, and no web search.
+3. Into the box **Instructions**, paste what this prints:
+
+   ```bash
+   python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_8_1_extract_messages as lab; print(lab.INSTRUCTIONS)"
+   ```
+
+4. Send this message:
+
+   ```text
+   Cancelaron mi vuelo Nexa Air 350 del 21/12 y me dieron uno dos días después. No me sirve, necesito llegar a Des Moines antes. Reserva 4V6N3T.
+   ```
+
+5. Start a new chat, and send it again. Does the topic have the same name, and the JSON the same shape, both times? Your app would have to
+   rely on it. That's what `SCHEMA` in the script is for.
+
+   My answer: ________________________________________________________________
+
+### With the script
+
 Now the model reads the 32 messages, one call each. It takes about a minute:
 
 ```bash

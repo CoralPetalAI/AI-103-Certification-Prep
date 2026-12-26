@@ -25,7 +25,7 @@ every answer has one shape. This lab costs about $1.15.
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran every step of this lab on December 21 and 22, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come from
+> We ran every command of this lab on December 21 and 22, 2026, on a Mac, in a project of our own, once each. The numbers under "ours" come from
 > those runs. On December 24, we ran sections 2 to 6 again with these commands. Reading flagged the same eight calls. Listening flagged three,
 > with 19 answers in prose, and then seven with the tool. A model's answers change from run to run, so yours will differ. We tried the
 > commands on a Mac only, not on Windows or Linux.
@@ -141,6 +141,29 @@ python -c "import json; [print(c['id'], c['language'], sorted({p['locale'] for p
 | 3 | Calls with two speakers | 40 | ________ |
 
 ## 3. Review them by reading
+
+### One call by hand, for about a cent
+
+1. On your project's home page in the [Foundry portal](https://ai.azure.com), click **Models**, then `gpt-5.4-mini`.
+2. Clear the box **Instructions**. Under **Tools**, open the menu at the end of the row **Web search**, and click **Remove**. What a traveler
+   says shouldn't go out to the web.
+3. Into the box **Instructions**, paste our rules, with both policies below them. This prints them:
+
+   ```bash
+   python -c "import sys; sys.path.insert(0, 'notebooks'); import lesson_8_6_audio_reasoning as lab; print(lab.RULES + lab.policy_text())"
+   ```
+
+4. Send the transcript of the first call, the one from Lab 8.5. Section 2 saved it, and this prints it:
+
+   ```bash
+   python -c "import sys, json; sys.path.insert(0, 'notebooks'); import lesson_8_6_audio_reasoning as lab; print(*[lab.dialogue(c) for c in json.load(open('run_transcripts.json', encoding='utf-8'))['calls'] if c['id'] == 'CALL-01'])"
+   ```
+
+5. Which promise isn't allowed, and which sentence of the policy says so? Check it in the policy yourself: a flag is a question for a person.
+
+   My answer: ________________________________________________________________
+
+### All forty with the script
 
 Read `RULES` and `PROMISE_SCHEMA` in the script. The model gets the policy and five transcripts at a time, eight requests in all. The second
 command prints how many calls it flagged:

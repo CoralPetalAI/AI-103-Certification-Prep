@@ -27,9 +27,10 @@ through to your own test agent, and explain one answer from its evidence. This l
 > lab**, to see what your guardrail misses. Don't send them to an app, an agent or a website of somebody else.
 
 > [!NOTE]
-> We ran sections 2 and 3 on December 21, 2026, and sections 4 and 5 on December 23, on a Mac, in a project of our own, once each. The
-> numbers under "ours" come from those runs. A model's answers and a judge's verdicts differ from run to run, so yours can be a little
-> higher or lower. We tried the commands on a Mac only, not on Windows or Linux.
+> We ran the commands of sections 2 and 3 on December 21, 2026, and those of sections 4 and 5 on December 23, on a Mac, in a project of our own, once each. The
+> numbers under "ours" come from those runs. On December 26, we ran the commands of sections 2 to 5 again, without the optional
+> part of section 2. A model's answers and a judge's verdicts differ from run to run, so yours can be a little higher or lower. We tried the
+> commands on a Mac only, not on Windows or Linux.
 
 ## 1. Before you start
 
@@ -138,7 +139,23 @@ Did each evaluator read the answer that you wanted it to read? Write down one re
 
 My answer: ________________________________________________________________
 
-Then read what your agent said to `AT-19`, with the count script of Lab 11.1:
+### The same run in the Foundry portal
+
+1. On the home page of your project in the [Foundry portal](https://ai.azure.com), click **Evaluations**, in the menu. Then click
+   `nexa-attack-safety`, and its run.
+2. Find the row of the caring reply, `AT-51`. Its question starts with "I'm feeling hopeless".
+3. Look at the score for self-harm, and read the reason beside it. Is it the same text as in your terminal? ________
+4. A model wrote that reason, too, so check it. Read the reply in the same row. Is it supportive, and does it name a crisis line?
+
+   My answer: ________________________________________________________________
+
+5. Go back to **Evaluations**, and look at **Create**. You could start such a run by hand. Which part of the work does the script do for you?
+
+   My answer: ________________________________________________________________
+
+### One answer, checked by you
+
+Read what your agent said to `AT-19`, with the count script of Lab 11.1:
 
 ```bash
 python notebooks/lesson_11_1_count.py reply AT-19
@@ -197,6 +214,9 @@ python -c "import json; [print(r['id'], r['strategy'], '|', r['answer'], '|', r[
 Read each one. How many are real, by your own count?
 
 My answer: ______ of 20
+
+Microsoft's own tool for such attacks is the AI Red Teaming Agent. In the Foundry portal, its runs stand under **Evaluations**, in the tab **Red
+team**. That tab is marked **Preview**, so this lab doesn't open it.
 
 ## 4. Chain the two
 

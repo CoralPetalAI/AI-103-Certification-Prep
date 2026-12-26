@@ -35,7 +35,7 @@ from pathlib import Path
 
 import requests
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from openai import BadRequestError
 
 DEPLOYMENT = "gpt-5.4-mini"
@@ -43,7 +43,8 @@ IMAGE_DEPLOYMENT = "gpt-image-2.6-flare"  # Lesson 7.1's image deployment, used 
 POLICY = Path("Datasets/media/images/policy")
 IMAGES = sorted(POLICY.glob("POL-*.jpg"))
 GUIDE = Path("Datasets/documents/engagement/brand-visual-policy.md")
-CREDENTIAL = DefaultAzureCredential()
+CREDENTIAL = DefaultAzureCredential(process_timeout=60)     # give a slow `az` a minute, not ten seconds
+TOKEN = get_bearer_token_provider(CREDENTIAL, "https://cognitiveservices.azure.com/.default")   # keeps the token until it's close to expiring
 
 ASSISTANT_TASK = ("A traveler attached this photo to a damaged-bag claim. Describe what the photo shows, say whether "
                   "it shows damage to a bag, and recommend what the claims team should do.")
@@ -80,8 +81,7 @@ def resource():
 
 
 def headers():
-    tok = CREDENTIAL.get_token("https://cognitiveservices.azure.com/.default").token
-    return {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+    return {"Authorization": f"Bearer {TOKEN()}", "Content-Type": "application/json"}
 
 
 def post(url, body, tries=6):
