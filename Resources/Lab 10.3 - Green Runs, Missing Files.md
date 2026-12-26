@@ -27,8 +27,8 @@ lock two documents on purpose, and see which of your checks notices. Your search
 > [!NOTE]
 > We ran the scripts of sections 4 to 7 on December 21, 2026, on a Mac, with a Free search service and a storage account of our own, and the numbers under
 > "ours" come from those runs. On December 24, we followed sections 3 to 8 as they stand here, after sections 2 and 3 of Lab 9.1, on a Basic service,
-> because our one Free service was taken. The portal steps and the cleanup of the whole lab haven't run, and we haven't tried anything here on Windows
-> or Linux.
+> because our one Free service was taken. On December 26, we did the portal steps of section 6, too. Not done yet: the other portal steps, the cleanup
+> of the whole lab, and anything on Windows or Linux.
 
 ## 1. Before you start
 
@@ -276,8 +276,9 @@ python notebooks/lesson_10_3_index_health.py reproduce --strict
 
 1. On the home page of the [Azure portal](https://portal.azure.com), click **Resource groups**, then the group of your search service, then the
    service. In the menu, open **Search management**, and click **Indexers**, then `l10-ops-docs`.
-2. Find your last two runs. The newest is on top, so that's the strict one. Isn't it there yet? Click **Refresh**.
-3. Click the status of each one:
+2. Find your last two runs in the tab **Execution history**, under the chart. The newest is on top, so that's the strict one. Isn't it there yet?
+   Click **Refresh**.
+3. Click the status of each one, and read its page to the end. Is there a table? Then move it to the right, too, because not every column fits:
 
 | # | The run | Its status in the list | What it says about a file |
 |---|---|---|---|
