@@ -88,7 +88,7 @@ You also find it in the portal, with the other thing your code needs, the deploy
 1. Open [ai.azure.com](https://ai.azure.com) and sign in with the account of your Azure subscription. At the top left, open the
    project `nexa-air-lab`. You're on its home page.
 2. Find **Project endpoint**. It has a button to copy it.
-3. Next to it is the **Azure OpenAI endpoint**. It only reaches the models, and you don't need it here.
+3. There's also an **Azure OpenAI endpoint**. It only reaches the models, and you don't need it here.
 4. Read what the page says about keys. They're switched off for this project.
 5. In the menu, click **Models**. The first column is your deployment's name. That's the one your code needs. Beside it is the
    model's name in the catalog.
@@ -130,8 +130,8 @@ The variable lives in this one terminal window. When you open a new one, set it 
    ```
 
 5. Read the answer. Would an advisor know what to do?
-6. An app can't click, so click **Continue in code**. The portal writes the call for you. Find three things in it: the endpoint,
-   how it signs in, and the deployment's name.
+6. An app can't click, so click **Continue in code**. The portal writes a sample call for you, with a question of its own.
+   Find three things in it: the endpoint, how it signs in, and the deployment's name.
 
 ### Then in code
 
