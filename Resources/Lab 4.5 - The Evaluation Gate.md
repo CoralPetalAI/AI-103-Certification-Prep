@@ -117,7 +117,7 @@ waiting with `Ctrl+C`, and read the results later without paying again:
 python notebooks/lesson_4_5_evaluate_pilot.py quality --fetch <eval_id> <run_id> --save pilot_quality.json
 ```
 
-Our judge had 10 units, and the run took 43 minutes. Yours has 50. The run needs about 450,000 tokens, so it still takes nine minutes at
+Our judge had 10 units, and the run took 45 minutes. Yours has 50. The run needs about 450,000 tokens, so it still takes nine minutes at
 least.
 
 When it's done, the script prints a summary. `rows` and `distinct` come from the data, so they should be 3,000 and 99. The rest is your
@@ -148,9 +148,10 @@ Pick two of them, and open the cited page in `Datasets/documents/policy/`. Do yo
 
 1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click **Evaluations**, further down in the
    menu, then your evaluation, `policy-pilot-quality`. Each run is one line, with a score for every evaluator.
-2. Open its run, `policy-pilot-quality-run`. At the top is the total for each evaluator. Are they the ones your script printed?
+2. Open its run, `policy-pilot-quality-run`. Scroll down to the total for each evaluator. Are they the ones your script printed?
 3. Below it, there's one line for each item. Find the question `RDU to Gatwick 6 hours late. UK261?` with the answer that starts with
-   `Yes, £520`. Read its groundedness score and the judge's reason. Do you agree with it? What does relevance say, beside it?
+   `Yes, £520`. The table shows ten items a page and has no search, so click **Next** until you see it. Read its groundedness score
+   and the judge's reason. Do you agree with it? What does relevance say, beside it?
 4. Find one answer that failed groundedness and passed relevance. Why did relevance pass?
 
 It passed because ________________________________________________________________.
