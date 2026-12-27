@@ -188,7 +188,8 @@ python notebooks/lesson_5_3_tool_catalog.py local-time --store store.json --save
 ```
 
 Give it a few minutes. Then click **Traces** in the menu of the Foundry portal, and find a trace of `nexa-disruption-agent`. The service
-writes one trace for each call to the model, so your one question made several. Select its **Conversation ID** to see them together.
+writes one trace for each call to the model, so your one question made several. Open the trace, and copy the **Conversation ID** at the
+top. Close it, and paste the ID into the search box over the list. Now you see all the traces of your question.
 
 | # | What to check | The script's agent | Your Lesson 5.3 agent |
 |---|---|---|---|

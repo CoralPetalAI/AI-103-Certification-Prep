@@ -251,12 +251,11 @@ From here on, the prompt stays at the rules, so your `run_rules.json` is the one
    rules of section 2 into **Instructions** again, and remove **Web search** under **Tools**.
 2. Beside the model's name, click the icon with the two sliders. The panel **Parameters** opens. It has two settings for the mini:
    **Max Completion Tokens** and **Reasoning Effort**.
-3. Set **Reasoning Effort** to the lowest value in its list: **none**, if it's there. Thinking uses up the cap, too, and then nothing is
-   left for the answer.
-4. **Max Completion Tokens** is the playground's name for `max_output_tokens`. Note the number that's there, and set it to `40`, or as
-   low as it goes.
-5. Send the message from section 2. Where does the answer stop? Is there no answer at all? Then the model used up its tokens before its
-   first word.
+3. Leave **Reasoning Effort** on **low**. Thinking uses up the cap, too, so less is left for the answer.
+4. **Max Completion Tokens** is the playground's name for `max_output_tokens`. Note the number that's there, and set it to `100`, the
+   lowest it takes.
+5. Send the message from section 2. The page says "Token limit reached". Where does the answer stop? Is there no answer at all? Then the
+   model used up its tokens before its first word.
 6. Put the old number back, start a new chat, and send the message again. Does the answer come whole this time?
 
 ### The cap and the dial with the script
