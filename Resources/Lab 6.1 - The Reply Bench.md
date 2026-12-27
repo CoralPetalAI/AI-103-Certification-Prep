@@ -260,7 +260,7 @@ From here on, the prompt stays at the rules, so your `run_rules.json` is the one
 
 ### The cap and the dial with the script
 
-First a hard cap of forty tokens, then the verbosity dial at both ends:
+The script can go lower than the page. First a hard cap of forty tokens, then the verbosity dial at both ends:
 
 ```bash
 python notebooks/lesson_6_1_tune_replies.py run --prompt rules --max-output 40 --save run_cap40.json
