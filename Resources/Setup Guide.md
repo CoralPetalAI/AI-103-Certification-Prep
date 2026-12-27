@@ -19,7 +19,7 @@ differ, follow the steps with your system's label.
 | 3 | [Fork and clone](#3-fork-and-clone) | 1.4.7 |
 | 4 | [Sign in and check your tools](#4-sign-in-and-check-your-tools) | 1.4.5, 1.4.6 |
 | 5 | [Create your budget](#5-create-your-budget) | 1.4.3 |
-| 6 | [Run setup, then find your project](#6-run-setup-then-find-your-project) | 1.4.4, 1.4.4a, 1.4.5 |
+| 6 | [Run setup, then find your project](#6-run-setup-then-find-your-project) | 1.4.3d, 1.4.4, 1.4.5 |
 | 7 | [Clean up](#7-clean-up) | 1.4.8 |
 | 8 | [If something goes wrong](#8-if-something-goes-wrong) | Any time |
 
@@ -224,6 +224,10 @@ python labs/lab_env.py budget --amount 50 --email you@example.com
 ```
 
 The budget emails you at 80% and at 100% of the amount, and when the forecast says you'll pass it.
+
+**See it in the portal.** In the [Azure portal](https://portal.azure.com), click **Subscriptions**, then your own. In its
+menu, open **Cost Management**, and click **Budgets**. Your budget is there: `ai103-labs`. You can change it here later.
+Don't add a second one with the same alerts: you'd get every email twice.
 
 How much should you set? Do every lab and every project once, clean up every time, and it all comes to less than $30, at
 Microsoft's prices of December 2026. So we use $50 a month. If that budget ever writes to you, something is probably
