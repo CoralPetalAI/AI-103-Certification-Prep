@@ -231,7 +231,7 @@ What do most of them complain about? ___________________________________________
 
 1. On the home page of your project, click **Evaluations**, then `lesson-5-6-agent-behavior`, then its run.
 2. Compare the three scores with the ones in your terminal.
-3. Below them, there's one line for each of the ten answers. Open one that failed, and read its reason there.
+3. Below them, there's one line for each of the ten answers. Find one that failed, and read its reason beside it.
 
 Later, after the second scoring, there are two evaluations with the same name. The newer one is the one with the passages.
 
