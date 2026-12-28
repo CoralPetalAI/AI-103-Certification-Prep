@@ -313,7 +313,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, a sign-in error, or `Connection error` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `ConnectionError` with `port=8050` in it | The API isn't running. See section 2, and look at the API's window for an error |
 | 3 | The API stops with `address already in use`, or on Windows with `only one usage of each socket address` | It's already running in another window. Use that one, or stop it with `Ctrl+C` |
-| 4 | The API stops with `StopIteration` | It can't find `notebooks/rebooking_tools.py`. Sync your fork, as in section 1 |
+| 4 | The API stops with `StopIteration` | It can't find `notebooks/rebooking_tools.py`. Never had it? Sync your fork, as in section 1. Renamed or deleted it? Run `git restore` with this path |
 | 5 | Section 5's list still has five names, and no error | The name in `API_OPERATIONS` isn't exactly `find_flights`. A name the API doesn't know is left out without a word |
 | 6 | `SyntaxError` | A comma or a quote is missing. Compare your lines with the lab's. The Markdown file in your fork is easier to copy from than the PDF |
 | 7 | `NotFoundError` with code 404, or an error that names the deployment | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |

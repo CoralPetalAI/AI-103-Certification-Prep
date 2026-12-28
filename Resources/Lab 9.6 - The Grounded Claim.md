@@ -10,8 +10,8 @@
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 9.6
 
 Get documents ready for two readers. For search, turn the baggage policy into markdown, cut it into chunks and push them into your index. For an
-agent, turn ten claim packs into ten claims, each value with the place it was read from. Then let the agent write a note, and check it against
-the page. This lab costs less than half a dollar.
+agent, turn ten claim packs into ten claims, with the place on the page for every field that has a single value. Then let the agent write a note,
+and check it against the page. This lab costs less than half a dollar.
 
 | # | Section | Lesson |
 |---|---|---|

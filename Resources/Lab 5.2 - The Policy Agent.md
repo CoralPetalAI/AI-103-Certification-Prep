@@ -296,7 +296,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `ConnectionError` with `port=8050` in it | The booking API isn't running. Start it, as in section 1 |
-| 3 | `StopIteration` as soon as the script starts | A file it loads is missing from `notebooks/`: `lesson_5_1_disruption_agent.py` or `lesson_4_3_rag_app.py`. Sync your fork |
+| 3 | `StopIteration` as soon as the script starts | A file it loads is missing from `notebooks/`: `lesson_5_1_disruption_agent.py` or `lesson_4_3_rag_app.py`. Never had it? Sync your fork, as in section 1. Renamed or deleted it? Run `git restore notebooks/<script>.py`, with its name |
 | 4 | `FileNotFoundError` with `store.json` | Build the store first, as in section 2 |
 | 5 | `NotFoundError` with code 404 that names a vector store | The store in `store.json` is deleted. Build it again, as in section 2 |
 | 6 | `NotFoundError` with code 404 that names a deployment | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |

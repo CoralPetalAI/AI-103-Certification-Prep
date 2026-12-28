@@ -123,10 +123,14 @@ def analyze(_=None):
 
 
 def documents(run):
-    """One search document per photo, per call and per clip segment."""
+    """One search document per photo, per call and per clip segment. A file whose analysis failed is named and left out."""
     built = manifest()["built"] + "T00:00:00Z"
     docs = []
     for it in run["items"]:
+        if not it.get("contents"):
+            e = it.get("error")
+            print("not pushed:", it["file"], "|", (e.get("message") if isinstance(e, dict) else e) or it["status"])
+            continue
         c0 = it["contents"]
         base = {"source_type": it["kind"], "source_path": f"Datasets/media/{it['file']}", "last_modified": built}
         if it["kind"] == "photo":
