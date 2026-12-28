@@ -28,7 +28,7 @@ it, costs less than seven cents more.
 | 11 | [If something goes wrong](#11-if-something-goes-wrong) | Any time |
 
 > [!NOTE]
-> We ran `route`, `door` and `hybrid` on December 19, 2026, on a Mac, in a project of our own, and the numbers under "ours" come from those runs.
+> We ran `route`, `door` and `hybrid` on December 21, 2026, on a Mac, in a project of our own, and the numbers under "ours" come from those runs.
 > On December 24, we ran sections 2 to 7 again with these commands, and tried two changed lines in section 3: what they did is at the end of that
 > section. Section 8 ran on December 23. We tried the commands on a Mac only, not on Windows or Linux.
 

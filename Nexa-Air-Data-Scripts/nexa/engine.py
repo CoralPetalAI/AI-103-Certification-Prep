@@ -23,8 +23,8 @@ def load_engine():
     blob = ENGINE_DIR / f"engine-cp{major}{minor}.bin"
     if not blob.exists():
         builds = sorted(p.stem.replace("engine-cp3", "3.") for p in ENGINE_DIR.glob("engine-cp3*.bin"))
-        sys.exit(f"Python {major}.{minor} is not supported by the data generator. Use Python 3.12, "
-                 f"as in Lesson 1.3 (supported: {', '.join(builds)}).")
+        sys.exit(f"Python {major}.{minor} is not supported by the data generator. Use Python 3.13, "
+                 f"as in Lesson 1.4 (supported: {', '.join(builds)}).")
     codes = marshal.loads(zlib.decompress(blob.read_bytes()))
     package = types.ModuleType(PACKAGE)
     package.__path__ = []

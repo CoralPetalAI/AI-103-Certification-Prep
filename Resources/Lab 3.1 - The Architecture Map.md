@@ -125,8 +125,8 @@ python notebooks/lesson_3_1_architecture_map.py --diagram architecture.md
 The last line says `wrote architecture.md`. Open that file in VS Code, and then its preview: press **Ctrl+Shift+V** on Windows and
 Linux, or **Cmd+Shift+V** on a Mac. You see one large box for each row of `RESOURCES`, so with one test row there are three.
 
-Now check it against the requirements. Do all the boxes share one tenant, one pipeline and one place to monitor? Do UK and
-EU travelers have a resource in Europe? And what would go wrong if the test environment sat in the production subscription?
+Now check it against the requirements. Do all the boxes share one tenant and one pipeline? Does each data zone have its own
+place to monitor? Do UK and EU travelers have a resource in Europe? And what would go wrong if the test environment sat in the production subscription?
 
 Keep the script and `architecture.md`. The first project asks for the platform's layout again.
 

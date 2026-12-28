@@ -118,7 +118,8 @@ def paced(create, expect=6000, **request):
     """One model call that keeps to TOKENS_PER_MINUTE: it waits first if the minute is full, and tries again after a 429. The
     answer's .seconds holds the time of the call that worked, without the waits: paced(openai.responses.create, input=...)."""
     from openai import RateLimitError
-    for attempt in range(12):
+    tries = 0
+    while tries < 12:
         while _WINDOW and time.time() - _WINDOW[0][0] > 60:
             _WINDOW.pop(0)
         if _WINDOW and sum(t for _, t in _WINDOW) + expect > TOKENS_PER_MINUTE * 0.9:
@@ -128,6 +129,7 @@ def paced(create, expect=6000, **request):
         try:
             r = create(**request)
         except RateLimitError as e:
+            tries += 1
             _WINDOW.append((time.time(), TOKENS_PER_MINUTE))
             time.sleep(float(e.response.headers.get("retry-after") or 20) + 5)
             continue
@@ -312,6 +314,8 @@ def run_turn(openai, conversation_id, text, api_tools, identity):
 def run(project, agent, path, limit):
     """Every test conversation, end to end. It saves after each one, and picks up where it left off."""
     # TODO: read the saved run if there is one, and skip its cases. Stop after `limit` new ones, if there's a limit
+    # TODO: open the client with project.get_openai_client(agent_name=agent["name"]), then openai = client.with_options(max_retries=0):
+    #       paced() handles every 429, so "seconds" leaves out the waits
     # TODO: for each case: openai.conversations.create(), then run_turn() for each of the traveler's messages, in order
     # TODO: write(path, {"agent": agent, "cases": [{"case_id", "outcome", "conversation_id", "turns"}, ...]}) after every conversation
     todo("5, run")

@@ -20,7 +20,8 @@ from azure.identity import DefaultAzureCredential
 
 
 def tour(project):
-    groups = sorted(m for m in dir(project) if not m.startswith("_") and m not in ("close", "send_request", "beta"))
+    not_groups = ("close", "send_request", "beta", "get_openai_client")  # methods, and the preview client
+    groups = sorted(m for m in dir(project) if not m.startswith("_") and m not in not_groups)
     deployments = [{"name": d.name, "model": d.model_name, "version": d.model_version, "sku": d.sku.name}
                    for d in project.deployments.list()]
     connections = [{"name": c.name, "type": str(c.type.value if hasattr(c.type, "value") else c.type),

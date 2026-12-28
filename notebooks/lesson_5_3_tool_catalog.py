@@ -254,7 +254,8 @@ def run_agent(openai, conversation_id, text, local, api_tools, identity, api):
         for c in fcs:
             args = json.loads(c.arguments)
             if c.name in local:
-                status, result = 200, local[c.name](**args)
+                out = local[c.name](**args)
+                status, result = out if isinstance(out, tuple) else (200, out)
             else:
                 status, result = agent_tools.call(api_tools, c.name, args, identity, api)
             calls.append({"function": c.name, "arguments": args, "status": status, "result": result})

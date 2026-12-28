@@ -109,7 +109,8 @@ def booking_tools(api):
         if status in (429, 503):  # the retries ran out: never guess, hand it to a person with what we know
             handoff = {"to": "Customer Service advisor queue", "booking_reference": args.get("booking_reference"),
                        "summary": f"{name} still failed after {len(attempts)} tries ({status}: {result.get('error')}). "
-                                  f"Approval {args.get('approval_id')} is approved; please complete it.",
+                                  + (f"Approval {args['approval_id']} is approved; please complete it."
+                                     if args.get("approval_id") else "This call has no approval; please take over."),
                        "arguments": args}
             LOG["handoffs"].append(handoff)
             return json.dumps({"error": result.get("error"), "a_person_is_taking_over": True})

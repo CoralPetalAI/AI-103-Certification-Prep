@@ -182,8 +182,8 @@ You can type into the fields of the PDF:
 The model may word its replies differently, or look something up that ours didn't. The answers of the API must be ours, because they come
 from the same data. Now look closer:
 
-- **The approval.** Open `agent_run.json`, and find `request_approval`. Its `result` says who asked, and its `status` says where the
-  request stands. Has the booking changed?
+- **The approval.** Open `agent_run.json`, and find `request_approval`. Look inside its `result`: `requested_by` says who asked, and
+  `status` says where the request stands. The other `status`, just above `result`, is only the API's HTTP code. Has the booking changed?
 - **The API's own record.** `nexa_air_api_audit.jsonl`, in the root of your fork, has one line for each request the API got. Yours are at the end.
 - **The replies.** Read them like a stranded traveler. Does the agent say anything it has no tool for?
 

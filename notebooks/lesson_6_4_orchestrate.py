@@ -35,8 +35,9 @@ Compensation and Goodwill Policy page and no look-up, asked for the same decisio
 an advisor's approval (core rule: nothing is granted by the agent).
 
 One deployment (gpt-5.4-mini) stands in for a small and a larger model here: reasoning off for simple requests,
-reasoning medium where the router asks for it. With two deployments, set SMALL and LARGE to their names and pick()
-sends each request to its model with the same code. With the Foundry model router (Auto, or a model-router
+reasoning medium where the router asks for it. In this script, only the rebooking door uses pick(): with two
+deployments, set SMALL and LARGE to their names, and it sends each rebooking request to its model. The rules and policy
+doors keep their own model and effort, whatever needs_reasoning says. With the Foundry model router (Auto, or a model-router
 deployment), the same code sends the request with model set to "auto" or to the router's deployment name. Keyless (Lesson 4.1); a few cents a run.
 """
 import argparse

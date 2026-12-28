@@ -363,6 +363,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 10 | An error with code 404, 401 or 403 | Your mini or your role is only minutes old. Wait up to ten minutes, even if the deployment said `Succeeded`, and try again. Still 404? Then check that the deployment is called `gpt-5.4-mini` |
 | 11 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 12 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+| 13 | `ChatClientException` with `rate limit` in it, during the handoff | Your mini reached its limit in the middle of an answer. Wait a minute, and run the command again |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

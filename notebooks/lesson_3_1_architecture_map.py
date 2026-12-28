@@ -42,7 +42,7 @@ DESIGN = {
     4: ["Private endpoints for Foundry, search, storage and Cosmos DB",
         "Agent subnet delegated to Microsoft.App/environments"],
     5: ["One Microsoft Entra agent identity per agent"],
-    6: ["Application Insights and Log Analytics, connected to every project"],
+    6: ["Application Insights and Log Analytics in each data zone, connected to its projects"],
     7: ["Bicep and the Azure Developer CLI, run by a pipeline (Lesson 3.3)"],
     8: ["Deployment sizes and monthly cost (Lesson 3.2, Project 1)"],
 }
@@ -126,10 +126,12 @@ def quota(regions, model=MODEL):
 
 
 def mermaid(rows):
-    """The design as a Mermaid flowchart: the Foundry resources, their projects, and the shared parts around them."""
+    """The design as a Mermaid flowchart: the Foundry resources, their projects, and the parts around them."""
     lines = ["flowchart LR", '  tenant["One Microsoft Entra ID tenant"]',
-             '  pipeline["Pipeline: Bicep + Azure Developer CLI"]',
-             '  monitor["Application Insights + Log Analytics"]']
+             '  pipeline["Pipeline: Bicep + Azure Developer CLI"]']
+    # one place to monitor per data zone, because traces can hold a traveler's words (requirement 1)
+    monitors = {zone: f"monitor{i}" for i, zone in enumerate(dict.fromkeys(r[2] for r in RESOURCES))}
+    lines += [f'  {node}["Data zone {zone}: Application Insights + Log Analytics"]' for zone, node in monitors.items()]
     for name, environment, zone, region in RESOURCES:
         lines.append(f'  subgraph {name}["{environment} subscription: Foundry {zone}, {region}"]')
         lines.append(f'    {name}_dep["Data Zone {zone} deployments: {MODEL}"]')
@@ -140,7 +142,7 @@ def mermaid(rows):
             lines.append(f'    {name}_d{i}["{d}"]')
         lines.append(f'    {name}_pe["Private endpoints + agent subnet"]')
         lines.append("  end")
-        lines += [f"  tenant --> {name}", f"  pipeline --> {name}", f"  {name} --> monitor"]
+        lines += [f"  tenant --> {name}", f"  pipeline --> {name}", f"  {name} --> {monitors[zone]}"]
     return "\n".join(lines) + "\n"
 
 

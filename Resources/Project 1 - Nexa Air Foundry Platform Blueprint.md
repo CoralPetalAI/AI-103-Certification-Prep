@@ -157,7 +157,8 @@ again. Then run the probe, once:
 python projects/p1/blueprint.py probe --endpoint https://<name>.openai.azure.com/
 ```
 
-With 10 units, Azure lets through about ten calls a minute. The starter waits and tries again by itself.
+With 10 units, Azure lets through ten requests or 10,000 tokens a minute, whichever runs out first. Each call counts for its prompt
+plus the 800 output tokens it may use, so expect fewer than ten calls a minute. The starter waits and tries again by itself.
 
 **Check yourself:** is the call bigger than your triage call from Lab 2.2? If not, a part is missing. Did the model answer, or did it
 ask for a tool first? What does that say about the number of calls in a conversation?
@@ -325,8 +326,9 @@ git push
 ```
 
 Open **Actions** on GitHub, then your workflow, then the run. Read the preview step before the provision step. The job can take
-two minutes, or more than ten. Leave your lab alone until it's done. If the provision step says `Skipped: Didn't find new changes.`,
-that's fine: azd deployed the same files in section 8.3.
+two minutes, or more than ten. Leave your lab alone until it's done. The first run deploys again, even after section 8.3, because the
+pipeline uses its own azd environment, `ci`. If a later run says `Skipped: Didn't find new changes.`, that's fine: an earlier run of this
+pipeline already deployed the same files and values.
 
 Last, go to Lesson P1.2 and check the box **I've pushed my notebook**. That opens the solution and the story for the Chief Technology
 Officer. Projects aren't graded. This one is yours, for your portfolio.

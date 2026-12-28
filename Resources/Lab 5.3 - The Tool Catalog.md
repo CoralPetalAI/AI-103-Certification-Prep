@@ -201,8 +201,8 @@ internet. Microsoft Learn has a public MCP server for its documentation. It's fr
 
 It asked for the tool ________________________________, with ________________________________.
 
-Your question goes to the server, so never send anything private to one that isn't yours. And keep this helper: you need it once more, in
-Lab 5.5.
+Your question goes to the server, so never send anything private to one that isn't yours. Lab 5.5 uses this helper once more. If you
+clean up before then, the cleanup deletes it: build it again with steps 1 to 7.
 
 ## 5. Read a claim form
 

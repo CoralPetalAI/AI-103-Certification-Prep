@@ -141,9 +141,10 @@ Our look-up was the first one since the API had started. Now do both commands on
 
 It's ____________________, because ________________________________________________.
 
-The travelers' messages stay out of the trace, because of `enable_sensitive_data=False` in the script. One detail still gets through.
-Look at the request to the booking API. Your terminal shows only its path, but the span holds the whole address, and that one ends with
-`?last_name=Wolf`. What would you change before real travelers come?
+The travelers' messages stay out of the trace, because of `enable_sensitive_data=False` in the script. Two details still get through.
+The booking reference is in the name of our own first span, `traveler_chat A27XBX`. And look at the request to the booking API: your
+terminal shows only its path, but the span holds the whole address, and that one ends with `?last_name=Wolf`. Together, they're what the
+agent needs to look up a booking. What would you change before real travelers come?
 
 I would ________________________________________________________________.
 

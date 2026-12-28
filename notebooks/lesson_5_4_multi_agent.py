@@ -70,7 +70,9 @@ def count_tokens(agent):
 
     @chat_middleware
     async def middleware(context, call_next):
-        for attempt in range(6):  # the deployment's rate limit can arrive mid-stream: wait, then try again
+        # retries a rate limit on calls that aren't streamed (sequential, group); a streamed call (handoff) is read
+        # after this loop, so an error in mid-stream isn't retried here
+        for attempt in range(6):
             try:
                 await asyncio.sleep(PACE_SECONDS)
                 await call_next()
