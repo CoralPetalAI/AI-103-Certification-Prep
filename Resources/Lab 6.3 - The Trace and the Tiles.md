@@ -291,7 +291,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `ResourceNotFoundError: No Application Insights connection found` | Your project has no Application Insights connection yet. See section 3 of Lab 4.6 |
 | 3 | `KeyError: 'APPINSIGHTS_RESOURCE_ID'`, or the check in section 1 prints an empty line | The variable isn't set in this window, or your `<name>` is wrong. Set it again, with the `name` from setup |
-| 4 | `StopIteration` from `trace` or `attack` | A script of Lab 6.1 or 6.2 is missing. `lesson_6_1_tune_replies.py` and `lesson_6_2_reflect.py` must be in `notebooks/`, under these names |
+| 4 | `StopIteration` from `trace` or `attack` | `lesson_6_1_tune_replies.py` or `lesson_6_2_reflect.py` is missing in `notebooks/`, or it has another name. Never had it? Sync your fork, as in section 1. Renamed or deleted it? `git status` names it. Run `git restore` with that path, in the root of your fork |
 | 5 | `readback` or a tile stays empty, or an earlier step is missing | The run's name must be the same as in section 2. Spans can take five minutes, and the first ones of a new Application Insights can get lost: see section 3. `readback` looks at the last four hours: for a whole day, add `--minutes 1440`. In the workbook, check the time range too |
 | 6 | Your numbers are twice as high as they should be | Two runs have the same name. Do sections 2, 3 and 5 again with a new one |
 | 7 | `NotFoundError` with code 404 | Check that your deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |

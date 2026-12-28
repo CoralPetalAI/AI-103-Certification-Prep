@@ -404,7 +404,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | `FileNotFoundError` that names `run_rules.json` or `run_effort_medium.json` | You aren't in the root of your fork, or that run isn't saved yet. See section 2 |
-| 3 | `StopIteration` | A script of Lab 4.3, 4.4, 6.1 or 6.2 is missing in `notebooks/`, or it has another name |
+| 3 | `StopIteration` | A script of Lab 4.3, 4.4, 6.1 or 6.2 is missing in `notebooks/`, or it has another name. Never had it? Sync your fork, as in section 1. Renamed or deleted it? `git status` names it. Run `git restore` with that path, in the root of your fork |
 | 4 | An error behind the policy door, and `SEARCH_ENDPOINT` is still set | Your search service is gone. Run `door` in a new terminal window, with the environment on and only the variable of section 1 set |
 | 5 | `TypeError` with `unexpected keyword argument 'notice_days'` | The new field isn't in `Flight` yet, or the file isn't saved |
 | 6 | `TypeError` with `not supported between instances of` and `NoneType` | Your rule compares the notice while nobody knows it. See step 3 of section 8: first ask whether the notice is known |
