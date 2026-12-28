@@ -419,7 +419,7 @@ Wait for the last line, `nothing left from the labs`. Your code, your run and yo
 | # | What you see | What to do |
 |---|---|---|
 | 1 | `Step ... isn't written yet` | That's the starter. Write the parts marked `TODO` for that step |
-| 2 | `... isn't in your fork yet` | A script of an earlier lab is missing. Sync your fork, as in section 3 |
+| 2 | `... isn't in your fork yet` | A script of an earlier lab is missing. Never had it? Sync your fork, as in section 3. Renamed or deleted it on your computer? Run `git restore` with its path, in the root of your fork |
 | 3 | `... isn't there yet. An earlier step writes it` | Run the step that writes the file: `build-store`, `build` or `run` |
 | 4 | `FOUNDRY_PROJECT_ENDPOINT isn't set` | A new terminal window doesn't know it. Set it again, as in section 3 |
 | 5 | `Connection refused` on port 8050 | The booking API isn't running. Start it in its own window |

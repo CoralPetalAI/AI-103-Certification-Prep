@@ -366,7 +366,7 @@ python labs/lab_env.py cleanup
 | 5 | `HTTPError: 400` from `create`, or `HTTPError: 404` from `photos` or `clips` | Check that your deployment is called `gpt-5.4-mini`. Then run `defaults` and `create`, in this order |
 | 6 | A run seems to hang | Your mini or the service is at its limit. The script waits, and tries the photo again, up to eight times |
 | 7 | `FAILED` in the line of a photo or a clip | It didn't work after eight tries, and the run went on without it. Project 3 needs all 120 in `photos.json`, so run the command of section 4 again, and do it before section 5 changes the description |
-| 8 | `UnboundLocalError` with the variable `s` | The service was busy eight times in a row, and nothing was saved. Wait a few minutes, then run the command again |
+| 8 | `throttled on every try` after `FAILED` | The service was busy eight times in a row. Wait a few minutes before you run the command again |
 | 9 | The second run says the same as the first about everything | You didn't save the script, or you didn't run `create` after the change |
 | 10 | `FileNotFoundError` from `crop`, or `ffmpeg` isn't found | ffmpeg isn't installed, or your terminal window is older than the installation. See section 1 |
 | 11 | `CalledProcessError` from `crop` | The box is wider than 1,280 or higher than 720, or it isn't four numbers with colons |

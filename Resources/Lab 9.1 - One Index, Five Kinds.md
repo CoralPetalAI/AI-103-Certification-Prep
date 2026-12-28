@@ -282,7 +282,7 @@ python -c "import json; print(sum(i['status'] == 'Succeeded' for i in json.load(
 ```
 
 ```bash
-python -c "import json; M = {i['id']: i['contents'] for i in json.load(open('media_run.json', encoding='utf-8'))['items']}; [print(k, '|', M[k][0]['summary']) for k in ('SCN-006', 'CALL-08')]; [print('CLIP-1 from', c['startTimeMs'] / 1000, 's |', c['summary']) for c in M['CLIP-1'] if c['startTimeMs'] is not None and c['summary']]"
+python -c "import json; M = {i['id']: i.get('contents') for i in json.load(open('media_run.json', encoding='utf-8'))['items']}; [print(k, '|', M[k][0]['summary']) for k in ('SCN-006', 'CALL-08')]; [print('CLIP-1 from', c['startTimeMs'] / 1000, 's |', c['summary']) for c in M['CLIP-1'] if c['startTimeMs'] is not None and c['summary']]"
 ```
 
 Open the photo, `Datasets/media/images/scenes/SCN-006.jpg`, next to its paragraph. Which word would a ramp worker type to find this photo, and is it
@@ -389,8 +389,8 @@ your three objects in it are gone.
 | 8 | `Credentials provided in the connection string are invalid or have expired` | Make a new signature with the end of section 3, run `cleanup`, and then `create`. That empties the index, so if you had already done the `push` of section 5, do it again |
 | 9 | `HTTPError: 401` or `403` from `analyze` | Your **Foundry User** role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 10 | `HTTPError: 400` or `404` from `analyze`, or `Failed` in the line of every file | Check that your deployment is called `gpt-5.4-mini`, and run `defaults` again |
-| 11 | `KeyError: 'contents'` from `push`, or fewer than 52 succeeded | A file didn't make it. Run `analyze` once more, for another 20 cents |
-| 12 | `UnboundLocalError` with the variable `s` from `analyze` | The service was busy six times in a row, and nothing was saved. Wait a few minutes, then run `analyze` again |
+| 11 | `not pushed` from `push`, or fewer than 52 succeeded | A file didn't make it. `push` names it and sends the rest. To get this file in, too, run `analyze` once more, for another 20 cents, and then `push` |
+| 12 | `throttled on every try` after `not pushed` | The service was busy six times in a row. Wait a few minutes before you run `analyze` again |
 | 13 | `'http': 404` and `'ok': 0` in the lines of `push` | The index isn't there. Run `create`, then `push` again |
 | 14 | `400` with `/indexes/nexa-ops` in the line, from `create`, after Lab 9.2 | The index already has the vectors of Lab 9.2, and `create` doesn't know them. You don't need `create` then. To start over, run `cleanup` first |
 | 15 | Setup, the mini's deployment or cleanup stops with an error | See section 8 of the Setup Guide, and rows 1 to 3 of section 7 in Lab 2.2 |

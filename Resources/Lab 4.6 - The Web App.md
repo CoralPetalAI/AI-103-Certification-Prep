@@ -360,7 +360,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 2 | `ValueError: No default connection found` | Your project has no Application Insights connection yet. See section 3 |
 | 3 | The long command of section 3 fails, or the list shows no `AppInsights` | Check your `<name>` in both halves, and run it again. If the first half finds no resource, the second has nothing to send. Still no such line in the list? Use the portal: section 10.1 |
 | 4 | `name is already in use`, from the workspace command | For 14 days after a cleanup, the name comes back only in the region it had. Use `-l eastus2`, as printed. Or take a new name, such as `<name>-logs2`, in this command and the next one |
-| 5 | `StopIteration` when the app starts | The script of Lab 4.3 or Lab 4.4 isn't in `notebooks/`. Sync your fork |
+| 5 | `StopIteration` when the app starts | The script of Lab 4.3 or Lab 4.4 isn't in `notebooks/`. Never had it? Sync your fork, as in section 2. Renamed or deleted it? `git status` names it. Run `git restore` with that path, in the root of your fork |
 | 6 | `address already in use`, or error 10048 on Windows | Stop the other program on port 8040, perhaps an older app. Or use `--port 8041`, here and in the calls |
 | 7 | `ConnectionError` in the second window | The app isn't running. Look at its window |
 | 8 | `500 Internal Server Error` | The real error is in the app's window, in its last lines. 404: the deployment is missing or only minutes old. 401 or 403: a role isn't active yet |
