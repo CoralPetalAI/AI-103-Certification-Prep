@@ -205,7 +205,8 @@ print(result("forms")["forms"][0]["fields"])
 print(result("receipts")["receipts"][0]["fields"])
 ```
 
-Every field has a `value` and a `confidence`. Then write `merge()` and `packs()`:
+Every field has a `value` and a `confidence`. Only a receipt's `LineItems` has `None` as its confidence, so leave it out of your confidence check.
+Then write `merge()` and `packs()`:
 
 1. Make one claim from each pack, as in Lesson 9.6: the form's fields, and each receipt's total in US dollars. `to_usd()` in your script of
    Lab 9.5 has Nexa Air's planning rates.

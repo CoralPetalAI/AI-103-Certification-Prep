@@ -43,6 +43,7 @@ SCRIPTS = {"pilot_calls": Path("notebooks/lesson_10_1_pilot_calls.py"),
            "approval_audit": Path("notebooks/lesson_11_3_approval_audit.py"),
            "agent_grants": Path("notebooks/lesson_11_4_agent_grants.py"),
            "tool_gate": Path("notebooks/lesson_11_4_tool_gate.py")}
+FORK_HINT = "(never had it? Sync your fork. Renamed or deleted it? Run git restore with its path)"
 
 # Your saved results, each with the lab or project that wrote it: result("strategies"), for example
 RESULTS = {"payload_screen": (Path("payload_screen.json"), "Lab 11.1"),
@@ -238,10 +239,10 @@ def inventory():
     e = estate()
     print(f"the estate export: {e['exported_at']}, {len(e['agents'])} agents: {', '.join(a['name'] for a in e['agents'])}")
     print("the briefs:", ", ".join(f.name for f in sorted(ENGAGEMENT.glob("agent-brief-*.md"))))
-    missing = [f"{p} (your fork needs a sync)" for p in SCRIPTS.values() if not p.exists()]
+    missing = [f"{p} {FORK_HINT}" for p in SCRIPTS.values() if not p.exists()]
     missing += [f"{p} (from {lab})" for p, lab in RESULTS.values() if not p.exists()]
     if not Path("nexa_air_api/governance.py").exists():
-        missing.append("nexa_air_api/governance.py (your fork needs a sync)")
+        missing.append(f"nexa_air_api/governance.py {FORK_HINT}")
     print(f"your scripts: {sum(p.exists() for p in SCRIPTS.values())} of {len(SCRIPTS)} are there")
     print(f"your saved results: {sum(p.exists() for p, _ in RESULTS.values())} of {len(RESULTS)} are there")
     for m in missing:

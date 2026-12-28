@@ -67,7 +67,7 @@ INSTRUCTIONS = (
     "Reply in the traveler's language.")
 LOG = {"calls": [], "usage": [], "handoffs": []}
 APPROVED = {}  # (tool, its arguments) -> the approval_id a person approved for that exact call
-PACE_SECONDS = 7  # our deployment allows 10 requests a minute: space the model calls out
+PACE_SECONDS = 7  # at most 9 model calls a minute: our build allowed 10, and the lab's mini allows 50
 
 
 def count_tokens():

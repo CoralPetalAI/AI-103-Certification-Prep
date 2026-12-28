@@ -142,7 +142,7 @@ def checks(r=None, library=LIBRARY):
             "failed_documents_alerts": len(by_items),
             "failed_documents_first": by_items["started_utc"].min(),
             "missing_from_index": len(fresh["missing_from_index"]) if isinstance(fresh["missing_from_index"], list) else None,
-            "relevance": "rerun the labeled queries after the run: relevance_check.py compare"}
+            "relevance": "rerun the labeled queries after the run: lesson_10_3_relevance_check.py compare"}
 
 
 STEPS = {f.__name__: f for f in (load, snapshot, status_by_day, failed_by_run, errors, freshness, two_dates, checks)}

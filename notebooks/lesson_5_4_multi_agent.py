@@ -55,7 +55,7 @@ REPLIES = {  # the traveler's side, in the traveler's language: the last name, t
     "es": ("Mi apellido es {}.", {"rebook": "El primero, por favor.", "refund": "Sí, adelante."}),
 }
 LOG = {"calls": [], "usage": [], "said": []}
-PACE_SECONDS = 7  # our deployment allows 10 requests a minute: space the model calls out
+PACE_SECONDS = 7  # at most 9 model calls a minute: our build allowed 10, and the lab's mini allows 50
 
 
 def count_tokens(agent):

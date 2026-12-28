@@ -137,7 +137,7 @@ def changed_share(before, after, where):
 
 
 def composite(e, before, after, inside):
-    """Paste the original back outside the mask, so only the masked area can differ."""
+    """Paste the original back outside the mask. Saving it as a JPEG again still moves a few pixels there."""
     out = np.where(inside[:, :, None], after, before).astype(np.uint8)
     Image.fromarray(out).save(OUT / f"{e['name']}-composited.jpg", quality=90)
     return np.asarray(Image.open(OUT / f"{e['name']}-composited.jpg").convert("RGB"))
