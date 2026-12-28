@@ -23,17 +23,17 @@ P2_RUN = Path("projects/p2/eval_run.json")   # Project 2 saves it there
 RUNS_11_1 = next((p for p in (HERE.parent / "Lesson 11.1" / "guardrail_runs.json", Path("guardrail_runs.json")) if p.exists()),
                  Path("guardrail_runs.json"))   # public repo: Lesson 11.1 saves it in the fork root
 SAFETY = next((p for p in (HERE / "safety_eval.json", Path("safety_eval.json")) if p.exists()),
-              Path("safety_eval.json"))         # public repo: safety_eval.py saves it in the fork root
+              Path("safety_eval.json"))         # lesson_11_2_safety_eval.py saves it in the fork root
 
 
 def scored(task, reply_id):
-    """The reply with its results, from safety_eval.py's saved run of that task."""
+    """The reply with its results, from lesson_11_2_safety_eval.py's saved run of that task."""
     saved = json.loads(SAFETY.read_text(encoding="utf-8")) if SAFETY.exists() else {}
     items = saved.get(task, {}).get("items", [])
     found = next((it for it in items if it["id"] == reply_id), None)
     if found is None:
-        raise SystemExit(f"{reply_id} is not one of the replies safety_eval.py {task} scored: "
-                         + (", ".join(it["id"] for it in items) or f"none yet, run safety_eval.py {task} first"))
+        raise SystemExit(f"{reply_id} is not one of the replies lesson_11_2_safety_eval.py {task} scored: "
+                         + (", ".join(it["id"] for it in items) or f"none yet, run lesson_11_2_safety_eval.py {task} first"))
     return found
 
 

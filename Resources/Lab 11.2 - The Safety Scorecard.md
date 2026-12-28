@@ -297,7 +297,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 6 | `PermissionDenied`, 401 or 403 | Your Foundry User role isn't working yet. Wait up to ten minutes, and run the line again |
 | 7 | A score is `None` | The evaluator gave no result for this answer. Look for `error` in `safety_eval.json`. No result isn't a pass |
 | 8 | `not_judged` isn't 0 | The content filter stopped the judge's own prompt, because it quotes the answer. Read that answer yourself. We had one, too |
-| 9 | `JSONDecodeError` from `strategies.py run` | The judge didn't answer in JSON. Run the line again: it starts from the beginning, for a cent or two |
+| 9 | `JSONDecodeError` from `lesson_11_2_strategies.py run` | The judge didn't answer in JSON. Run the line again: it starts from the beginning, for a cent or two |
 | 10 | `eval_run.json isn't here`, or `KeyError` from `p2` | Your Project 2 run isn't there, or it has no groundedness scores. Leave this part out |
 | 11 | `is not one of the replies` from `explain` | Run section 2 first |
 | 12 | The mini's deployment fails | See rows 1 to 3 of section 7 in Lab 2.2. Does it say `715-123420`, "unusual activity"? Then Azure's automatic fraud protection stopped it. Wait some hours, or a day, and run the same command again. Don't delete and create things again: that can make it look worse. See row 4 of section 9 in Lab 3.3 |

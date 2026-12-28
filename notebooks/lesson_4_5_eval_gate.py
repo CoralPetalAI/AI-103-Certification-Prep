@@ -58,8 +58,8 @@ def from_answers(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     src = ap.add_mutually_exclusive_group(required=True)
-    src.add_argument("--answers", help="the app's saved test-set run (Lesson 4.3 rag_app.py test-set --save)")
-    src.add_argument("--results", help="a saved evaluation run (evaluate_pilot.py quality --save)")
+    src.add_argument("--answers", help="the app's saved test-set run (lesson_4_3_rag_app.py test-set --save)")
+    src.add_argument("--results", help="a saved evaluation run (lesson_4_5_evaluate_pilot.py quality --save)")
     ap.add_argument("--threshold", type=float, default=0.9, help="the lowest groundedness pass rate allowed")
     ap.add_argument("--max-refused", type=float, default=0.1, help="the highest share of answerable questions refused")
     ap.add_argument("--save")

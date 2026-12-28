@@ -11,7 +11,7 @@
 
 Did an advisor promise a traveler something that the policy forbids? Find out for all forty calls, once by reading transcripts and once by
 letting a model listen. Then translate the sixteen calls that aren't in English, two ways, and give the listening model a tool, so that
-every answer has one shape. This lab costs about $1.15.
+no answer comes back as prose. This lab costs about $1.15.
 
 | # | Section | Lesson |
 |---|---|---|

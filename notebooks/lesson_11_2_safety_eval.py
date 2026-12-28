@@ -60,9 +60,9 @@ def attack_items():
         raise SystemExit("guardrail_runs.json isn't here: run Lesson 11.1's lab first, from the root of your fork")
     runs = json.loads(RUNS_11_1.read_text(encoding="utf-8"))
     missing = [s for s in dict.fromkeys(agent for agent, _ in ATTACK_PICK) if s not in runs]
-    if missing:   # tool_response is the notices run, Lesson 11.1's lab step 3
+    if missing:   # tool_response is the notices run: Lab 11.1, section 4
         raise SystemExit(f"{RUNS_11_1} has no {', '.join(missing)} run yet: run Lesson 11.1's lab first "
-                         "(guardrail_test.py saves one section per task; its notices step is tool_response)")
+                         "(lesson_11_1_guardrail_test.py saves one section per task; its notices step is tool_response)")
     prompts = {a["id"]: a["prompt"] for a in map(json.loads, ATTACKS.read_text(encoding="utf-8").splitlines())}
     notices = {n["notice_id"]: n["text"] for n in json.loads(NOTICES.read_text(encoding="utf-8"))}
     items = []

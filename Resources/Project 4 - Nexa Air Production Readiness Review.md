@@ -125,7 +125,7 @@ Its last line should be `nothing is missing: start with step 1`. If it lists a f
 | 3 | `strategies.json` | Lab 11.2, in the root |
 | 4 | `projects/p2/agent.json` | Project 2, step `build` |
 | 5 | `projects/p3/saved/gate_run.json`, `shields.json` | Project 3, step `photos`. Lab 7.6, in the root |
-| 6 | `notebooks/lesson_10_...`, `notebooks/lesson_11_...`, `nexa_air_api/governance.py` | They come with your fork. Sync it, as above |
+| 6 | `notebooks/lesson_10_...`, `notebooks/lesson_11_...`, `nexa_air_api/governance.py` | They come with your fork. Never had them? Sync it, as above. Renamed or deleted one on your computer? Run `git restore` with its path, in the root of your fork |
 
 Files 1 to 5 are your own results. Only step 5 needs files 1, 2, 3 and 5, and only steps 1 and 7 need file 4, so you can do the other steps
 first. In this project, you commit the folder `projects/p4` and nothing else.
