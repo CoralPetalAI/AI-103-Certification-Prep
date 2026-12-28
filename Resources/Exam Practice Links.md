@@ -26,8 +26,8 @@ Two free places from Microsoft to practice in, and when each one helps. Both lin
 | 2 | Multiple answer | Choose as many as the question asks for, even if you're sure of only one |
 | 3 | Drag and drop | Read the small print: once each, or more than once? |
 | 4 | Build list | Ask which step needs the others |
-| 5 | Hot area | Read every label before you choose |
-| 6 | Active screen | Fill in the part you're sure of first |
+| 5 | Active screen | Read every label before you choose |
+| 6 | Hot area | Fill in the part you're sure of first |
 | 7 | Case study | Read a question first, then find its part of the scenario |
 | 8 | Yes or no | Check each part of the goal by itself |
 

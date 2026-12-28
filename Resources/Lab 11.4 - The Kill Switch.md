@@ -330,7 +330,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | # | What you see | What to do |
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
-| 2 | `No module named 'nexa_air_api.governance'` | The file `nexa_air_api/governance.py` is missing. **Sync fork** brings it back |
+| 2 | `No module named 'nexa_air_api.governance'` | The file `nexa_air_api/governance.py` is missing. Never had it? Sync your fork, as in section 1. Renamed or deleted it? Run `git restore` with this path |
 | 3 | `nothing answers at http://127.0.0.1:` and a port | The API for this port isn't running. See the section for the command that starts it |
 | 4 | `issues no tokens: start it with --with governance` | The API runs without its new part. Stop it with `Ctrl+C`, and start it as in section 3 |
 | 5 | `address already in use`, or on Windows `only one usage of each socket address` | An API from before still has this port. Find its window, and stop it with `Ctrl+C` |

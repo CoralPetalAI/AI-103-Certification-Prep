@@ -70,8 +70,9 @@ Look at the library first. This part runs on your computer:
 python notebooks/lesson_4_3_rag_app.py chunks
 ```
 
-It should say 11 pages and 98 chunks. Now set up your lab in Azure. If it's still there from Lab 4.2, with the mini in it, go to
-section 3. Setup can take 15 minutes or more when Azure is slow:
+It should say 11 pages and 98 chunks. Now set up your lab in Azure. If it's still there from Lab 4.2, with the mini in it, run only
+`az login`, skip the setup and deploy commands, and go on with **Ask without the page, then with it** below. Setup can take 15
+minutes or more when Azure is slow:
 
 ```bash
 az login

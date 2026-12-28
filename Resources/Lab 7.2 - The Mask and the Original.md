@@ -170,6 +170,9 @@ python -c "import json; runs = {r['name']: r for r in json.load(open('edits.json
 | 1 | `ref01-snow-masked` | 0.0002 | ________ | ________ | ________ |
 | 2 | `ref03-cart-masked` | 0.0 | ________ | ________ | ________ |
 
+The paste itself copies the original's pixels exactly. The few that still differ come from saving the composite as a JPEG again. Where pixels
+must stay identical, save it as a PNG.
+
 Open both composites, and follow the edge of the box with your eyes. Which of the two would you show the brand team, and what do you tell
 them about its credentials?
 

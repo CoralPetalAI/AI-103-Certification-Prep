@@ -52,7 +52,9 @@ APPROVERS = {"supervisor": "Customer Service supervisor, Kansas City", "advisor"
 
 
 def pseudonym(value):
-    """A booking reference identifies a traveler: the trace keeps a stable pseudonym, never the value."""
+    """A booking reference identifies a traveler: the trace keeps a stable pseudonym, not the value. It is still personal
+    data: a plain hash of six characters can be reversed by trying them all. In production, use a keyed hash
+    (hmac.new(key, value.encode(), hashlib.sha256)) with the key in Key Vault."""
     return hashlib.sha256(value.encode()).hexdigest()[:12]
 
 
@@ -62,7 +64,8 @@ def action_span(tool, booking_reference, approval, idempotency_key, call):
         span.set_attributes({
             "gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": tool,
             "gen_ai.agent.id": AGENT_ID,                          # who acted
-            "nexa.booking": pseudonym(booking_reference),         # for whom, without personal data
+            "nexa.booking": pseudonym(booking_reference),         # for whom, as a pseudonym (still personal data:
+                                                                  # limit who can read it)
             "nexa.approval_id": approval.get("approval_id", ""),  # under which approval
             "nexa.approval.decision": approval.get("status", "none"),
             "nexa.approval.approver_role": approval.get("approver_role", ""),
@@ -198,7 +201,8 @@ def readback(trace_id, minutes=15, want=5):
     from azure.monitor.query import LogsQueryClient
     client = LogsQueryClient(DefaultAzureCredential())
     kql = (f'dependencies | where operation_Id == "{trace_id}" | order by timestamp asc '
-           '| project timestamp, name, type, resultCode, success, customDimensions')   # the status lands in resultCode
+           '| project timestamp, name, type, resultCode, success, customDimensions')
+    # resultCode reads "0" for our own spans: the API's answer is in customDimensions["nexa.api.status"]
     deadline = time.time() + minutes * 60
     while True:
         table = client.query_resource(os.environ["APPINSIGHTS_RESOURCE_ID"], kql, timespan=timedelta(days=90)).tables[0]
@@ -230,7 +234,7 @@ def main():
             sys.exit(f"no spans in Application Insights for this trace yet: try again later ({a.save} is unchanged)")
         result["readback"] = rows
         (HERE / a.save).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        return print(json.dumps([(r["name"], r["resultCode"]) for r in result["readback"]]))
+        return print(json.dumps([(r["name"], r["customDimensions"].get("nexa.api.status")) for r in result["readback"]]))
     oc, exporter = setup() if a.step == "run" else setup_local()
     run_id = uuid.uuid4().hex[:8]
     with tempfile.TemporaryDirectory() as tmp:

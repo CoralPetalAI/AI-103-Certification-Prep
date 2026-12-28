@@ -88,8 +88,8 @@ STOPWORDS = {
     "de": {"der", "die", "das", "und", "sie", "ihr", "ihre", "ihren", "ihrem", "zu", "ist", "wir", "mit", "für", "den",
            "dem", "ein", "eine", "nicht", "es", "auf", "bitte", "leid", "können", "ich", "von"},
 }
-AMOUNT = re.compile(r"[$€£]\s?\d|\d[\d.,]*\s?(?:USD|EUR|GBP|US\$|dollars?|euros?|pounds?|dólares|Dollar|Euro|livres?)\b",
-                    re.I)
+AMOUNT = re.compile(r"[$€£]\s?\d|\d[\d.,]*\s?(?:US\$|[$€£]|"
+                    r"(?:USD|EUR|GBP|dollars?|euros?|pounds?|dólares|livres?)\b)", re.I)
 PERSONAL = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\+1 \d{3}-555-\d{4}|[\w.]+@example\.(?:com|net|org)")
 
 

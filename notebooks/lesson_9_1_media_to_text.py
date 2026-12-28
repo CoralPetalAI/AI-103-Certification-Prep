@@ -73,6 +73,7 @@ def cu_endpoint():
 def analyze_one(analyzer, path, mime, tries=6):
     """One file, inline, through one analyzer; waits for the result. Retries when the model is throttled."""
     body = {"inputs": [{"data": base64.b64encode(Path(path).read_bytes()).decode(), "mimeType": mime}]}
+    s = {"status": "Failed", "error": "throttled on every try (HTTP 429)"}
     for attempt in range(tries):
         r = requests.post(f"{cu_endpoint()}/analyzers/{analyzer}:analyze?{CU_API}", headers=cu_headers(), json=body)
         if r.status_code == 429:

@@ -132,13 +132,17 @@ def stream(client, deployment):
         if event.type == "response.output_text.delta":
             first = first or time.perf_counter()
             parts.append(event.delta)
-        elif event.type == "response.completed":
-            final = event.response
+        elif event.type in ("response.completed", "response.incomplete"):
+            final = event.response  # both carry the usage
+            if event.type == "response.incomplete":  # cut off by the content filter or the token limit
+                print(f"incomplete: {event.response.incomplete_details.reason}")
+        elif event.type == "response.failed":
+            raise RuntimeError(event.response.error)
         elif event.type == "error":
             raise RuntimeError(event)  # a mid-stream error arrives as an event, with HTTP 200
     done = time.perf_counter()
     return {"deployment": deployment, "message_id": message_id, "text": "".join(parts), "deltas": len(parts),
-            "first_text_s": round(first - start, 3), "total_s": round(done - start, 3), **usage(final)}
+            "first_text_s": round(first - start, 3) if first else None, "total_s": round(done - start, 3), **usage(final)}
 
 
 def board_png():

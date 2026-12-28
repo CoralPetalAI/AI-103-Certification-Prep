@@ -102,6 +102,11 @@ text-embedding-3-small   deployable: yes  embeddings  version 1
 Your versions can be different. If one of your lines says `NO`, find the request that needs this model, and choose
 another one for it.
 
+A `yes` means that Azure offers this model to your Foundry resource, with the capability we need. It doesn't check your
+quota, the share of a model's capacity that your subscription can use in a region. To deploy the model, you need free quota
+too. To see yours, run `az cognitiveservices usage list -l eastus2`, which also only reads: for each model and deployment
+type, compare `currentValue` with `limit`.
+
 ## 5. Try Language Detection in the portal
 
 Your lab from section 4 is still there, so use it for this, too. One message costs less than a cent.

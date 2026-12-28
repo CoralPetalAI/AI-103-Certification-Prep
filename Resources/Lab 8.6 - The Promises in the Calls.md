@@ -110,7 +110,7 @@ project. The two together cost about 57 cents.
 | # | Section | What you pay for | US dollars |
 |---|---|---|---|
 | 1 | 2 | Fast transcription, 25.7 minutes of audio at 0.36 an hour | 0.15 |
-| 2 | 3 | `gpt-5.4-mini`, 0.825 and 4.95 for a million tokens in and out | 0.04 |
+| 2 | 3 | `gpt-5.4-mini`, 0.825 and 4.95 for a million tokens in and out, less for cached input (about 0.055 without that discount) | 0.04 |
 | 3 | 4 | Voice Live, Standard: 40 recordings, and the policy text with each | 0.27 |
 | 4 | 5 | Speech translation, 9.6 minutes of audio at 2.50 an hour, and the mini | 0.41 |
 | 5 | 6 | Voice Live again, 40 recordings | 0.27 |
@@ -305,7 +305,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | # | What you see | What to do |
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, code 401, 403 or 404 from the mini, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See section 8 of Lab 4.1. If the name is `azure.ai.voicelive` or `azure.cognitiveservices`, run the `pip install` line of section 1 |
-| 2 | `FileNotFoundError` or `No module named`, with a name that starts with `lesson_8_` | A script of Lab 8.1, 8.3 or 8.5 is missing. Sync your fork, then `git pull` (section 1) |
+| 2 | `FileNotFoundError` or `No module named`, with a name that starts with `lesson_8_` | A script of Lab 8.1, 8.3 or 8.5 is missing, or it has another name. Never had it? Click **Sync fork**, then **Update branch** on GitHub, and run `git pull`. Renamed or deleted it on your computer? Run `git restore notebooks/<script>.py` in the root of your fork, with the name from the error |
 | 3 | `FileNotFoundError` with `Datasets/media/calls`, with `ffmpeg`, or `The system cannot find the file specified` | See rows 3 and 5 of section 8 in Lab 8.5 |
 | 4 | `retry` and a number after a call | The session dropped, and the script tries that call again, up to three times. You have nothing to do |
 | 5 | `Voice Live failed three times` | The run stops there, and nothing is saved. Read the reason in the `retry` lines above it. Code 401 or 403: see row 7 of section 8 in Lab 8.5. Otherwise, wait ten minutes and run it again: you pay for the calls again |

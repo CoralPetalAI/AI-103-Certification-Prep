@@ -314,7 +314,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 1 | `No module named`, `can't open file`, `No CSV files in`, or a sign-in error | See rows 1, 2 and 4 of section 8 in Lab 4.1 |
 | 2 | `--sd and --days only change` | The two options only work with `overall`, `by_topic` and `drift_rule` |
 | 3 | `set AZ_RG and AZ_FOUNDRY first` | The variables live in one terminal window. Set them again in this one |
-| 4 | `az cognitiveservices account show failed` | Copy the name again from the end of setup, and check that you're signed in: `az login` |
+| 4 | `az cognitiveservices account show -g failed` | Copy the name again from the end of setup, and check that you're signed in: `az login` |
 | 5 | `MissingSubscriptionRegistration` | Your subscription hasn't used Azure Monitor before. Run the command under this table, then try again |
 | 6 | `ResourceNotFound` with `ag-lab-10-2` in the line, from `create` | The action group isn't there. Run `group` first |
 | 7 | `ResourceNotFound` with `l10-2-throttled-requests` in the line, from `show` | The alert isn't there. Run `create` first |

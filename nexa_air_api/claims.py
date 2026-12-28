@@ -15,8 +15,8 @@ def add_claims(app):
         if claim.get("status", "draft") != "draft":
             raise HTTPException(422, "drafts only: a person approves or pays a claim")
         if idempotency_key not in drafts:
-            drafts[idempotency_key] = {"draft": f"DRAFT-{len(drafts) + 1:04d}", "status": "draft"}
-        return drafts[idempotency_key]
+            drafts[idempotency_key] = {"draft": f"DRAFT-{len(drafts) + 1:04d}", "status": "draft", "claim": claim}
+        return {k: drafts[idempotency_key][k] for k in ("draft", "status")}
 
     app.state.drafts = drafts
     return app

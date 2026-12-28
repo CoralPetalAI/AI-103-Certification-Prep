@@ -14,7 +14,9 @@ and the four agent briefs in Datasets/documents/engagement/ (each brief's Tools,
   unexpected       the scopes that serve nothing in the brief, with the brief's Never line they meet
   activity         the export's count for that identity and API over ninety days. A missing row is NOT a zero: only
                    a counted zero says the grant was never used
-  needed           the write scopes the brief does need, each an action that waits for a person (Lessons 5.5, 11.3)
+  needed           the write scopes the brief does need. after_approval names the actions that wait for a person
+                   (Lessons 5.5, 11.3); it is empty for approvals.write, which only asks, and for claims.write, which
+                   only stores a draft
   oversight        each agent's actions by mode, from its brief: on its own, after a person's approval, never
   fix              the grants to remove, as identity:api:scope (the mock API's --revoke takes the same strings)
 """
@@ -102,7 +104,7 @@ def activity(estate, identity):
 
 
 def needed(rows, briefs):
-    """The write scopes that serve an action the brief puts behind a person's approval, or the request itself."""
+    """The write scopes that serve something in the brief; after_approval lists the actions that wait for a person, if any."""
     out = []
     for r in rows:
         if r["scope"].endswith(".write") and r["serves"]:

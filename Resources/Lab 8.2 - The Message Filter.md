@@ -114,7 +114,7 @@ My guess: ______ of 100
 python notebooks/lesson_8_2_detect_sensitive.py scan
 ```
 
-This reads all 24,000 messages of the year, and calls nothing in Azure. Your numbers must be the same as ours, because the data is the same.
+This reads all 24,000 messages in our 2026 sample, and calls nothing in Azure. Your numbers must be the same as ours, because the data is the same.
 
 | # | What to look up or work out | Yours |
 |---|---|---|
@@ -149,7 +149,8 @@ First hide the personal data in one message yourself, for under a cent:
 
 ### Forty messages with the script
 
-The sample is forty messages of the storm week, eight with each kind of personal data. First Azure Language, with every category it knows:
+The sample is forty messages of the storm week, eight with each kind of personal data. First Azure Language, with its default
+categories for the language of the message:
 
 ```bash
 python notebooks/lesson_8_2_detect_sensitive.py pii --save run_pii.json
@@ -270,11 +271,12 @@ beyond the forty:
 
 | # | Way | Removed, of 40, ours | Yours | Bookings kept, of 26, ours | Yours | Extra, ours | Yours |
 |---|---|---|---|---|---|---|---|
-| 1 | Every category | 40 | ______ | 20 | ______ | 50 | ______ |
+| 1 | Default categories | 40 | ______ | 20 | ______ | 50 | ______ |
 | 2 | Five categories | 32 | ______ | 26 | ______ | 0 | ______ |
 | 3 | The model | 40 | ______ | 26 | ______ | 0 | ______ |
 
-**Tone.** `agree` counts the messages with the advisor's label, and `negative_found` how many of the 20 negative ones were found:
+**Tone.** `agree` counts the messages with the advisor's label, and `negative_found` how many of the 20 negative ones were found. The script
+counts Azure Language's `mixed` as negative, because a mixed message holds a negative part:
 
 | # | Way | Agrees, of 32, ours | Yours | Negative found, of 20, ours | Yours |
 |---|---|---|---|---|---|
@@ -317,12 +319,16 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | An error with code 401, 403, 404 or 429, or `TypeError: 'NoneType' object is not subscriptable` | See rows 2 to 5 of section 8 in Lab 8.1 |
-| 3 | `FileNotFoundError` with `lesson_8_1_extract_messages.py` | The script of Lab 8.1 is missing, or it has another name. **Sync fork** brings it back |
+| 3 | `FileNotFoundError` with `lesson_8_1_extract_messages.py` | The script of Lab 8.1 is missing, or it has another name. Never had it? Click **Sync fork**, then **Update branch** on GitHub, and run `git pull`. Renamed or deleted it on your computer? Run the command under this table, in the root of your fork |
 | 4 | `FileNotFoundError` with a file that starts with `run_` | You ran a step without `--save`, or you aren't in the root of your fork |
 | 5 | `score` stops with `AssertionError` and a message's number | The run belongs to other data. Run `python generate_data.py`, then the step again |
 | 6 | `blocklist_hits` is 0 after `safety-line` | The service didn't use the new blocklist in time. Run `safety-line` again |
 | 7 | Sentiment is refused after March 31, 2029 | Microsoft retires sentiment analysis and opinion mining from Azure Language on that day |
 | 8 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+
+```bash
+git restore notebooks/lesson_8_1_extract_messages.py
+```
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

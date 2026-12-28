@@ -64,7 +64,7 @@ agent51 = policy_agent.agent51
 AGENT_NAME = agent51.AGENT_NAME
 JUDGE = "gpt-5.4-mini"
 EVALUATORS = ["intent_resolution", "tool_call_accuracy", "task_adherence"]
-PACE_SECONDS = 20  # about 7,000 tokens a question against 10,000 tokens a minute
+PACE_SECONDS = 20  # about 7,000 tokens a question: at most 21,000 a minute, and the lab's mini allows 50,000
 warnings.filterwarnings("ignore", message="The Evals API is deprecated", category=DeprecationWarning)
 
 

@@ -148,7 +148,7 @@ def run_promises(transcripts):
 # ---------------------------------------------------------------- listen: an audio-capable model, audio in
 LISTEN_SCHEMA_HINT = ('Answer only with JSON: {"promises": [{"quote": "...", "allowed": true or false}], '
                       '"flag": true or false}.')
-REVIEW_TOOL = {"type": "function", "name": "report_review",       # step 4: the review as a tool the session must call
+REVIEW_TOOL = {"type": "function", "name": "report_review",  # lab section 6: the review as a tool the session must call
                "description": "Report your review of this call: every promise, whether the policy allows it, the flag.",
                "parameters": PROMISE_SCHEMA}
 
@@ -307,7 +307,7 @@ def main():
     ap.add_argument("what", choices=["transcribe", "promises", "listen", "translate", "score"])
     ap.add_argument("files", nargs="*")
     ap.add_argument("--save")
-    ap.add_argument("--tool", action="store_true", help="listen: the review as a required function tool (step 4)")
+    ap.add_argument("--tool", action="store_true", help="listen: the review as a required function tool (section 6 of the lab)")
     a = ap.parse_args()
     if a.what == "score":
         for f in a.files:

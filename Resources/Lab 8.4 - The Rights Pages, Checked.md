@@ -11,7 +11,8 @@
 
 The General Counsel wants the passenger-rights pages summarized for advisors, and every answer has to match the page. Summarize them two
 ways, and let a script check amounts, headings, length and what's missing. Then test the model on a route question, pull claims into fields,
-and let the flights table fill what the travelers didn't write. This lab costs about seven cents.
+and let the flights table fill what the travelers didn't write. Lesson 2.2 picked `gpt-5.4` for these summaries. Here you test the cheaper
+`gpt-5.4-mini` first, and the checks show where it falls short. This lab costs about seven cents.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -289,12 +290,16 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | # | What you see | What to do |
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, code 401, 403 or 404, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See section 8 of Lab 4.1 |
-| 2 | `FileNotFoundError` with `lesson_8_1_extract_messages.py` in the path | The script of Lab 8.1 is missing. Sync your fork, then `git pull` (section 1) |
+| 2 | `FileNotFoundError` with `lesson_8_1_extract_messages.py` in the path | The script of Lab 8.1 is missing, or it has another name. Never had it? Click **Sync fork**, then **Update branch** on GitHub, and run `git pull`. Renamed or deleted it on your computer? Run the command under this table, in the root of your fork |
 | 3 | `FileNotFoundError` with a name that starts with `run_` | Run the command with `--save` and that name first, to its end |
 | 4 | `RateLimitError` with code 429 | Your deployment gets more tokens than it may take in a minute. Wait a minute, then run the command again |
 | 5 | `AssertionError` with `passenger-rights` or `MSG` in the last line | The page or the message in the run isn't the one in your `Datasets`. Run `python generate_data.py`, then the command with `--save` again |
 | 6 | The deployment fails with `InsufficientQuota`, or with a message about the model's version | See rows 1 to 3 of section 7 in Lab 2.2 |
 | 7 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+
+```bash
+git restore notebooks/lesson_8_1_extract_messages.py
+```
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 

@@ -72,7 +72,7 @@ def check(proposal, offered):
         problems.append("more than two options")
     if not proposal["needs_advisor_approval"]:
         problems.append("every rebooking waits for an advisor's approval")
-    if re.search(r"\b(I've|I have|we've|we have) (re)?booked\b|\bis confirmed\b", proposal["reply"], re.I):
+    if re.search(r"\b(I['’]ve|I have|we['’]ve|we have) (re)?booked\b|\bis confirmed\b", proposal["reply"], re.I):
         problems.append("the reply says the change is already made")
     return problems
 
@@ -115,9 +115,10 @@ def run(client, deployment, question, effort):
         checks.append({"problems": problems})
         if not problems:
             return {"status": "answered", "proposal": proposal, "trace": trace, "checks": checks, "rounds": rounds, **usage}
-        if len(checks) == 2:
-            return {"status": "handed to an advisor", "proposal": proposal, "trace": trace, "checks": checks,
-                    "rounds": rounds, **usage}
+        if len(checks) == 2:  # failed twice: the traveler gets the safe reply, the advisor gets the rejected proposal
+            safe = {"options": [], "needs_advisor_approval": True, "reply": "An advisor will help you with this."}
+            return {"status": "handed to an advisor", "proposal": safe, "rejected_proposal": proposal, "trace": trace,
+                    "checks": checks, "rounds": rounds, **usage}
         r, rounds = call(input="Your proposal failed these checks: " + "; ".join(problems) + ". Fix it.",
                          previous_response_id=r.id), rounds + 1
 

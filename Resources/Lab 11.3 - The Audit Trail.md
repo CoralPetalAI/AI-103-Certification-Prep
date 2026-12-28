@@ -374,7 +374,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'`, or `NotFoundError` with code 404 | See rows 1 to 6 of section 8 in Lab 4.1 |
 | 2 | `ResourceNotFoundError: No Application Insights connection found` | Your project has no Application Insights connection yet. See section 3 of Lab 4.6 |
 | 3 | `KeyError: 'APPINSIGHTS_RESOURCE_ID'`, or the check prints an empty line | The variable isn't set in this window, or your `<name>` is wrong. Set it again, and do `run` again |
-| 4 | `script isn't beside this one` | `lesson_6_3_trace_app.py` is missing in `notebooks/`. **Sync fork** brings it back |
+| 4 | `script isn't beside this one` | `notebooks/lesson_6_3_trace_app.py` is missing. Never had it? Sync your fork, as in section 1. Renamed or deleted it? Run `git restore` with this path |
 | 5 | `quality.json not found`, or the name of a picture | The files of Lab 7.1 aren't there. See section 1 |
 | 6 | `You do not have the required permissions`, or `AuthorizationPermissionMismatch`, from `az storage` | Your storage role isn't active yet. Wait up to ten minutes |
 | 7 | `StorageAccountAlreadyTaken` | Somebody else has this name. Choose another one |

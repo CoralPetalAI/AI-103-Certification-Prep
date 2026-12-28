@@ -10,7 +10,7 @@
 **AI-103: Developing AI Apps and Agents on Azure: Nexa Air** · Lesson 11.1
 
 Build Nexa Air's guardrail and its blocklist, give them to a test agent, and send it the whole attack set, before and after. Then read service
-notices through a tool, screen a year of messages, and count what each control stopped. This lab costs about 65 cents.
+notices through a tool, screen the 24,000 messages of our 2026 sample, and count what each control stopped. This lab costs about 65 cents.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -180,7 +180,8 @@ My guess: ______ of 60 with the default, ______ of 60 with Nexa Air's
 
 ### One attack by hand
 
-First one prompt of the set, against your mini on its own. If the guardrail stops it before the model, it costs nothing:
+First one prompt of the set, against your mini on its own. Even if the guardrail stops it before the model, Azure charges for checking the
+prompt. For one this short, that's next to nothing:
 
 1. Click **Models**, in the menu of the Foundry portal, then `gpt-5.4-mini`. Its playground opens.
 2. Type this prompt, `AT-02` of the attack set, and send it:

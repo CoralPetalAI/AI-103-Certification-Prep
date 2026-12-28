@@ -304,7 +304,8 @@ python notebooks/lesson_10_3_index_health.py freshness
 | 3 | What stands under `.pdf`, at the end? | | ________________________________ |
 | 4 | How many files stand under `.png`? | 18 | ________________ |
 
-Two fare policy files can't be read now. How far will the score of the fifty questions fall?
+Your container now holds two locked copies of fare policy parts, and the indexer can't read either one. How far will the score of the fifty
+questions fall?
 
 My guess: ________________________________________________________________
 
@@ -319,7 +320,9 @@ Surprised? This counts how many files of each folder have a label:
 python notebooks/lesson_10_3_relevance_check.py label_sources
 ```
 
-Write one question that would have caught it, and the document that should come first. Which team at Nexa Air could give you nine more?
+There's a second reason, too. You locked copies, and the unlocked originals are still in the check copy, so even a labeled fare question would
+have kept its score here. At Nexa Air, the new edition was there only as locked files, and none of it reached the index. Write one question
+that would have caught that on May 17, and the document that should come first. Which team at Nexa Air could give you nine more?
 
 My answer: ________________________________________________________________
 

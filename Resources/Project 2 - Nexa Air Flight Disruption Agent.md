@@ -40,7 +40,7 @@ there. Lesson P2.2 explains the approach. There are no results in here, because 
 > its own? Show me by Friday, April 9: grounded policy answers, booking look-ups, rebooking only after an advisor approves, and an
 > evaluation on the 80 test conversations with groundedness of 4.5 or more.
 >
-> *VP Customer Service, March 1, 2027*
+> *VP Customer Service*
 
 The memo is in your data: `Datasets/documents/engagement/memo-p2.md`. The agent's own brief is in the same folder:
 `agent-brief-disruption.md`.
@@ -297,8 +297,9 @@ python projects/p2/disruption_agent.py run --limit 2
 
 Open `projects/p2/eval_run.json` and read both, message by message. These two ask about a policy, so look for the replies, the searches,
 the citations and the seconds. Then run the same command once more. It adds a rebooking case and a voucher case: now look for the calls
-with their results, and for every action that the agent asked for. If your script leaves something out, repair it, delete
-`eval_run.json` and start again.
+with their results, and for every action that the agent asked for. If your script leaves something out, repair it and delete
+`eval_run.json`. Stop the booking API with `Ctrl+C` in its window and start it again with `python -m nexa_air_api`, so that no earlier
+rebooking or voucher is left. Then run the first conversations again.
 
 ### 8.3 All of them
 

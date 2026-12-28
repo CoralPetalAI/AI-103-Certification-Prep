@@ -45,7 +45,8 @@ def enrich(request):
     return {"values": out}
 
 
-# ---- the skill as the indexer would call it (add it to both skillsets, and map /document/equipment in PROJECTIONS)
+# ---- the skill as the indexer would call it (add it to both skillsets, and map /document/equipment in PROJECTIONS).
+# This input is for the OCR skillset. In the text skillset, use "/document/content": nothing makes merged_content there
 WEBAPI_SKILL = {"@odata.type": "#Microsoft.Skills.Custom.WebApiSkill", "name": "nexa-equipment",
                 "description": "The Nexa Air equipment a maintenance document covers",
                 "uri": "https://<your-endpoint>/api/equipment", "httpMethod": "POST",

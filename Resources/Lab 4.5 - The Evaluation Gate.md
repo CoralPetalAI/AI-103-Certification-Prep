@@ -326,7 +326,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 2 | Nothing happens for a long time after the line with the IDs | That's normal. The judge can only read as many tokens a minute as you gave it. Check that your mini has 50 units. This prints the number: `az cognitiveservices account deployment show -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --query sku.capacity` |
 | 3 | `evaluation run ended failed` | The rest of the line says why. Check that the deployment is called `gpt-5.4-mini`. If your role is new, wait up to ten minutes, and start again |
 | 4 | `AuthenticationError` with code 401, or `PermissionDeniedError` with code 403 | Your role isn't active yet. Wait up to ten minutes after setup has given it to you |
-| 5 | `KeyError` with a question and an answer in it, after `--fetch` | The IDs belong to another run. Use the same word, `quality` or `safety`, and the same `--limit` as when you started it |
+| 5 | `KeyError: 'results'`, or a `KeyError` with a question and an answer in it, after `--fetch` | The command didn't load the same answers as the run. `'results'` means it loaded more: you left out `--limit`, or gave a larger one. A question and an answer mean that the run holds others: your `--limit` is smaller, or the IDs belong to another run, like the gate's. Use the same word, `quality` or `safety`, and the same `--limit` as when you started it. Fetching again costs nothing |
 | 6 | `gate: fail` | That's a result, not an error |
 | 7 | One answer has no verdict | The judge gave none for it. The gate counts it as not passed |
 | 8 | `FileNotFoundError` from the gate | It needs a file you saved: section 3 of this lab, or section 6 of Lab 4.3 |
