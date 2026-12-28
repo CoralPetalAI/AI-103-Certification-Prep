@@ -64,7 +64,7 @@ def save_runs(status, store):
            if h.get("startTime") not in seen and h.get("status") != "inProgress"]
     with store.open("a") as f:
         for h in sorted(new, key=lambda h: h["startTime"]):
-            keep = ("status", "startTime", "endTime", "itemsProcessed", "itemsFailed", "errorMessage", "errors")
+            keep = ("status", "startTime", "endTime", "itemsProcessed", "itemsFailed", "errorMessage", "errors", "warnings")
             f.write(json.dumps({k: h.get(k) for k in keep}) + "\n")
     return len(new)
 

@@ -74,7 +74,7 @@ INDEX = {
         {"name": "chunk_vector", "type": "Collection(Edm.Single)", "searchable": True, "retrievable": False,
          "dimensions": 1536, "vectorSearchProfile": "chunk-profile"},
         {"name": "equipment", "type": "Collection(Edm.String)", "searchable": False, "filterable": True,
-         "facetable": True},                                             # filled by the custom skill (custom_skill.py)
+         "facetable": True},                                   # filled by the custom skill (lesson_9_3_custom_skill.py)
     ],
     "vectorSearch": {
         "algorithms": [{"name": "hnsw-cosine", "kind": "hnsw", "hnswParameters": {"metric": "cosine"}}],

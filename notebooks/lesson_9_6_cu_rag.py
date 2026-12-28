@@ -18,8 +18,9 @@ marked page headers, plus a one-paragraph summary), and what each one gives a RA
 the markdown is cut at its headings, each chunk with its heading path, page numbers and source, and embedded with
 text-embedding-3-small. lesson_9_6_push_chunks.py puts these chunks into your operations index.
 create: one analyzer that classifies a file (claim form, receipt, other) and routes it to l95_claim_form or l95_receipt.
-claims: each file of a pack in its own analyze call, then merged into one claim in code (merge). Every field keeps its
-confidence and its grounding: the file, the page and the region it came from.
+claims: each file of a pack in its own analyze call, then merged into one claim in code (merge). Every field with a
+single value keeps its confidence and its grounding: the file, the page and the region it came from. The list Items keeps its
+values only.
 
 You sign in with `az login`, no key in the code. Every analyze result and the agent's answer are kept in .cu_cache/, so a
 second run doesn't pay again. All steps together cost less than half a dollar at list prices.
@@ -133,7 +134,7 @@ def grounding(source):
     """'D(page,x1,y1,...,x4,y4)' -> the page and the region (a polygon on that page); several regions split by ';'."""
     out = []
     for m in re.finditer(r"D\((\d+),([^)]*)\)", source or ""):
-        out.append({"page": int(m[1]), "region": [round(float(x), 1) for x in m[2].split(",")]})
+        out.append({"page": int(m[1]), "region": [round(float(x), 4) for x in m[2].split(",")]})
     return out
 
 
@@ -242,9 +243,9 @@ def classify(path):
 
 
 def merge(pack_name, parts):
-    """One claim from the files of a pack: the form's fields, then one entry per receipt. Every value keeps its
-    confidence and its grounding (file, page, region); an empty field, or one under REVIEW_BELOW, is listed for a
-    person to check."""
+    """One claim from the files of a pack: the form's fields, then one entry per receipt. Every field with a
+    single value keeps its confidence and its grounding (file, page, region), the list Items only its values. An empty
+    field, or one under REVIEW_BELOW, is listed for a person to check."""
     form = next((p for p in parts if p["category"] == "claim_form"), None)
     claim = {"pack": pack_name, "files": [p["file"] for p in parts], "claim": {}, "receipts": [], "to_check": []}
     if form:

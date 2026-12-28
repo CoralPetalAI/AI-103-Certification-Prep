@@ -231,8 +231,9 @@ My answer: ________________________________________________________________
 
 ## 6. Check the grounding
 
-Every value carries the file, the page and the region it was read from. Let's see if that's true for the amount on the form of PK-001. This cuts the
-region out of the scan, and saves it as `grounding.png`:
+Every field with a single value carries the file, the page and the region it was read from. The list `Items` is the exception: our script keeps
+its values, but not the confidence and region of each item, so check the items on the form yourself. Let's see if the grounding is right for the
+amount on the form of PK-001. This cuts the region out of the scan, and saves it as `grounding.png`:
 
 ```bash
 python -c "import json; from PIL import Image; f = json.load(open('cu_claims_run.json', encoding='utf-8'))['packs'][0]['merged']['claim']['AmountClaimed']; g = f['grounding'][0]['region']; print(f['value'], f['confidence'], f['file'], g); Image.open('Datasets/documents/claims/' + f['file']).crop((g[0] - 40, g[1] - 10, g[4] + 40, g[5] + 10)).resize((620, 156)).save('grounding.png')"
@@ -276,7 +277,8 @@ python notebooks/lesson_9_5_extract.py cleanup
 
 A `status` of `204` means that it's gone. An analyzer that was never there gives `204`, too.
 
-**Step 2, your index.** You can leave the chunks where they are. If you'd rather have the index of Lab 9.1 back, without them:
+**Step 2, your index.** You can leave the chunks where they are. If you'd rather take them out again, run this. Only the field `pages`
+stays in the index, empty:
 
 ```bash
 python notebooks/lesson_9_6_push_chunks.py remove

@@ -131,6 +131,7 @@ def analyze(analyzer, path, mime, model_key, tries=8):
     """One file, inline, with our model deployment named in the request. Retries when the model is throttled."""
     body = {"inputs": [{"data": base64.b64encode(Path(path).read_bytes()).decode(), "mimeType": mime}],
             "modelDeployments": {model_key: DEPLOYMENT}}
+    s = {"status": "Failed", "error": "throttled on every try (HTTP 429)"}
     for attempt in range(tries):
         t0 = time.time()
         r = requests.post(f"{endpoint()}/analyzers/{analyzer}:analyze?{API}", headers=headers(), json=body)
@@ -162,6 +163,9 @@ def prebuilt(_=None):
         bid = f"BAG-{i:03d}"
         s = analyze("prebuilt-imageSearch", MEDIA / "images/bags" / f"{bid}.jpg", "image/jpeg",
                     "prebuilt-analyzer-completion-mini")
+        if s.get("status") != "Succeeded":
+            print(bid, "FAILED", s.get("error"))
+            continue
         c = s["result"]["contents"][0]
         rows.append({"image": bid, "summary": value(c["fields"].get("Summary")), "usage": s.get("usage")})
         print(bid, rows[-1]["summary"][:90])

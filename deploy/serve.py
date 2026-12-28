@@ -1,6 +1,8 @@
 """Lesson 5.3: the mock booking API and its MCP server behind one address and one key, for a container.
 
-    NEXA_AIR_KEY=<your key> [NEXA_AIR_NOTICES=on] python deploy/serve.py [--port 80]
+Run it from the repository root:
+
+    PYTHONPATH=. NEXA_AIR_KEY=<your key> [NEXA_AIR_NOTICES=on] python deploy/serve.py [--port 80]
 
 /mcp is the MCP server (nexa_air_mcp), every other path is the API (nexa_air_api): the same code as on your computer.
 Every request needs the key in the x-api-key header, except /health. The MCP server reaches the API inside the
@@ -20,7 +22,9 @@ from nexa_air_api import create_app
 from nexa_air_api.notices import add_notices
 from nexa_air_mcp import server
 
-KEY = os.environ["NEXA_AIR_KEY"]
+KEY = os.environ.get("NEXA_AIR_KEY")
+if not KEY:
+    raise SystemExit("Set NEXA_AIR_KEY: no key, no start")
 api = create_app(audit=None)
 if os.environ.get("NEXA_AIR_NOTICES", "off") == "on":
     add_notices(api)

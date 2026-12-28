@@ -384,13 +384,13 @@ There's nothing to clean up. If a lab of Module 11 is still running on Azure, it
 |---|---|---|
 | 1 | `Step ... isn't written yet` | That's the starter. Write the parts marked `TODO` for that step. `verdict` and `fixes` run the steps before them, so they stop at the first one that's missing |
 | 2 | `... isn't in your fork. Lab ... writes it` | One of your saved results is missing. Section 3 names its lab |
-| 3 | `... isn't in your fork yet` | A script of an earlier lab is missing. Sync your fork, as in section 3 |
+| 3 | `... isn't in your fork yet` | A script of an earlier lab is missing. Never had it? Sync your fork, as in section 3. Renamed or deleted it on your computer? Run `git restore` with its path, in the root of your fork |
 | 4 | `The step ... returns nothing` | Your function prints but doesn't return. End it with `return row(...)`, or with your list in steps 1, 8 and 9 |
 | 5 | `the source is one of (...)` | Every item needs one of the two tags of section 3, letter for letter. Take it from the list: `SOURCES[0]` or `SOURCES[1]` |
 | 6 | `No module named 'nexa'`, or `Datasets/... No such file` | You aren't in the root of your fork, or your data isn't there. Run `python generate_data.py` in the root |
 | 7 | `revoke: no agent holds ...` | The grant isn't written as `identity:API:scope`, or there's a typing mistake in it |
 | 8 | `401` from the mock API | No token, or an identity that's switched off. In the drill, that's what you want to see |
-| 9 | `403` from the mock API | The token is fine, but the call isn't allowed. The answer says why: print `reason(r)` |
+| 9 | `403` from the mock API | The call isn't allowed. The answer says why: print `reason(r)`. The `/ops/` routes answer `403` to everyone, even with no token: in step 7, that's what you want to see |
 | 10 | The check says `expected one row for each checklist area, in order` | `verdict()` has to return the six rows from 1 to 6, each as `row()` made it, with its verdict added as `verdict` |
 | 11 | The check finds a data file or a key | Move the file out of the fork, or take the key out of your code. This project needs no key |
 

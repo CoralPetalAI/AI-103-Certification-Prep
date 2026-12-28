@@ -318,7 +318,7 @@ def forms(_=None, workers=3):
             "review": [{"pack": p, "field": k} for p, k in review]}
 
 
-# ---- receipts: OCR text for the naive extractor, and prebuilt-receipt for the pipeline
+# ---- receipts: OCR text for the naive extractor, and our own receipt analyzer for the pipeline
 def receipt_files():
     return sorted(p for p in CLAIMS.glob("PK-*/receipt-*.*"))
 

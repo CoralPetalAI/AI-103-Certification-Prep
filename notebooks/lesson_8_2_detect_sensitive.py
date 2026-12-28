@@ -7,7 +7,7 @@ Run it from the root of your fork, after `python generate_data.py`, with your la
 Resources/ goes through it step by step:
 
     python notebooks/lesson_8_2_detect_sensitive.py scan                                   # no Azure call: every message
-    python notebooks/lesson_8_2_detect_sensitive.py pii --save run_pii.json                # 40 messages, every category
+    python notebooks/lesson_8_2_detect_sensitive.py pii --save run_pii.json                # 40 messages, default categories
     python notebooks/lesson_8_2_detect_sensitive.py pii --categories --save run_pii_categories.json  # only CATEGORIES
     python notebooks/lesson_8_2_detect_sensitive.py pii-llm --save run_pii_llm.json        # the same 40, a model
     python notebooks/lesson_8_2_detect_sensitive.py tone --save run_tone.json              # 32 messages, Language sentiment
@@ -110,7 +110,7 @@ CATEGORIES = ["Email", "PhoneNumber", "DateOfBirth", "CreditCardNumber", "USUKPa
 
 
 def run_pii(categories=None):
-    """Every category the service knows (the default), or only the ones you name (--categories)."""
+    """The service's default categories for the message's language, or only the ones you name (--categories)."""
     tools, rows = l81.Tools(), pii_sample()
     calls = []
     params = {"redactionPolicy": {"policyKind": "entityMask"}}

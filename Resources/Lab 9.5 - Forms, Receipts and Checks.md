@@ -343,7 +343,8 @@ pipeline paid:
 python -c "import json; [print(r['id'], r['total'], r['currency'], r['total_usd']) for r in json.load(open('receipts_run.json', encoding='utf-8'))['receipts'] if not r['to_person']]"
 ```
 
-Take three from your own packs, `PK-001` to `PK-018`, and compare each one with its page:
+Take three, and start with your own packs, `PK-001` to `PK-018`. Did fewer than three of yours pass? Then take the rest from other packs on the
+list. Compare each one with its page:
 
 | # | Receipt | On the page | Paid, in US dollars |
 |---|---|---|---|
@@ -384,7 +385,7 @@ Git leaves it out of your commits.
 | 4 | `HTTPError: 400` from `defaults` | A deployment isn't there yet, or has another name. The first command needs `gpt-5.4-mini`, the second one `text-embedding-3-small`. See section 1 |
 | 5 | `HTTPError: 400` from `forms` or `receipts` | Is your embedding model only minutes old? Then the service may not see it everywhere yet. Wait five minutes, and run the same line again: it goes on where it stopped |
 | 6 | `HTTPError: 400` from `create` | The resource doesn't know both models yet. Run both `defaults` commands of section 3, then `create` |
-| 7 | `HTTPError: 409` from `create`, or `failed` in the place of `ready` | `409`: the analyzer is there already, so go on. `failed`: run `cleanup`, both `defaults` commands, then `create` |
+| 7 | `HTTPError: 409` from `create`, or `failed` in the place of `ready` | `409`: an analyzer is there already, and `create` stopped at it, so the other one may be missing. For `409` and for `failed`: run `cleanup`, both `defaults` commands, then `create`. This is free, and your results stay in `.cu_cache` |
 | 8 | `HTTPError: 404` from `forms`, `receipts` or `layers` | The analyzer isn't in this resource. Run `create`. In a new lab, run both `defaults` commands first |
 | 9 | A run seems to hang, or takes much longer than here | It prints nothing until it's done, and it waits when the service is busy. In a second window, with your environment on, the `fill` command of section 1 says how many files are left to send. If our results weren't in place yet, the run now uses them |
 | 10 | `KeyError: 'result'` from `layers`, all eight fields of one form wrong, or the reason `not analyzed` for a receipt | The service gave no result for that file after six tries. Is the mini called `gpt-5.4-mini`? Then repeat the command: only those files are sent again |

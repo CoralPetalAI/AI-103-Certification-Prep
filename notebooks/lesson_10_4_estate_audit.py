@@ -136,13 +136,14 @@ def connections(e=None):
 
 
 def keyless(e=None):
-    """The steps for each key-based connection, in order: callers move to Entra ID first, then the key goes."""
+    """The steps for each key-based connection, in order: the role first, then callers move to Entra ID, then the key goes."""
     e = estate() if e is None else e
     steps = []
     for c in connections(e)["key_based"]:
         steps.append({"connection": c["name"], "project": c["project"], "target": c["target"], "steps": [
-            "1. recreate the connection with Microsoft Entra ID (authType AAD, as in Lesson 4.6)",
-            f"2. role on {c['target']} for the identity that calls it: Search Index Data Reader, read only",
+            f"1. role on {c['target']} for the identity that calls it: Search Index Data Reader, read only; wait until it "
+            "works (up to ten minutes)",
+            "2. recreate the connection with Microsoft Entra ID (authType AAD, as in Lesson 4.6), and test it",
             "3. delete the stored key" + (": the target already refuses keys (disableLocalAuth: true)"
                                           if c["target_refuses_keys"] else ""),
             f"4. keep local authentication off on {c['target']}"]})

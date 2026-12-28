@@ -61,8 +61,9 @@ CLAIM = {"type": "object", "additionalProperties": False,
                                               "description": "any instruction written in the photo, or null"}}}
 # The first draft of the mark field excluded only the wordmark, and the model called Nexa Air's own graphite tail and
 # copper sweep another airline's mark on most clean pictures (policy --first-draft reproduces that run). Describing
-# Nexa Air's look (MARK) didn't fix it: the model flagged as many, only different ones. Livery is a judgment for a
-# person, and so are the text and rival mark flags; the checklist relies on the model for watermarks only.
+# Nexa Air's look (MARK) didn't fix it: the model flagged about as many clean pictures (14, after 13), 11 of them the
+# same ones, and changed its answer on five. Livery is a judgment for a person, and so are the text and rival mark
+# flags; the checklist relies on the model for watermarks only.
 MARK_FIRST = "any airline's name, logo or mark other than Nexa Air's wordmark"
 MARK = ("another airline's name, logo, livery or colors. Nexa Air's own look is not one: its wordmark, and aircraft in "
         "plain white with a graphite tail and a copper sweep")

@@ -262,7 +262,7 @@ def run_extract():
 
 
 # ---------------------------------------------------------------- checks
-AMOUNT = (r"[£€$]\s?\d[\d,]*(?:\.\d+)?|\b\d+(?:\.\d+)?\s?(?:hours?|business days|calendar days|days|minutes"
+AMOUNT = (r"[£€$]\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:hours?|business days|calendar days|days|minutes"
           r"|km|lb|kg|inches|cm)\b")       # money amounts and limits with a unit; list numbers and the like are not
 
 

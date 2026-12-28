@@ -246,9 +246,9 @@ python notebooks/lesson_9_2_evaluate.py --save eval_run.json
 | 3 | hybrid | 0.444 | ________ | 0.570 | ________ |
 | 4 | semantic | 0.389 | ________ | 0.548 | ________ |
 
-Small gaps are normal, because the photos and calls in your index have other words than ours. This prints the questions where the
-keywords found the best document and the vectors missed it, and the usual time of each mode in milliseconds. If the list is empty, `[]`, there
-was no such question. In our first run, there was one, in the second none:
+Small gaps are normal, because the photos and calls in your index have other words than ours. This prints the questions where keyword
+and hybrid both had the best document in their first five and vector didn't, and the usual time of each mode in milliseconds. If the list is
+empty, `[]`, there was no such question. In our first run, there was one, in the second none:
 
 ```bash
 python -c "import json; r = json.load(open('eval_run.json', encoding='utf-8')); print([e['query'] for e in r['keyword_wins']['examples']], r['latency_ms'])"
@@ -359,7 +359,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | 4 | `401` or `403` with `/indexes/` in the line | The admin key is missing, or it belongs to another service. Set both search variables again |
 | 5 | `HTTPError: 401` or `403` with `openai` in the address | Your **Foundry User** role isn't active yet. Wait up to ten minutes after setup has given it to you |
 | 6 | `HTTPError: 404` with `openai` in the address | The deployment isn't there, or it's new. Check the names `text-embedding-3-small` and `gpt-5.4-mini`, and wait five minutes |
-| 7 | An error that names the semantic ranker | Microsoft's pages don't agree on whether a Free service has it. Ours did, on December 21. If yours refuses, do section 6 first. Then set the two `SEARCH_` variables to your Basic service, and score there |
+| 7 | An error that names the semantic ranker | Microsoft's pages don't agree on whether a Free service has it. Ours did, on December 21. If yours refuses, do section 6 only up to and including the `copy` command, with the `SEARCH_` variables still on your Free service. Then set the two `SEARCH_` variables to your Basic service, and go on there with the command that was refused, up to the end of section 5. That writes `eval_run.json`. After that, run the `--compare-vectorizer` command, and delete the Basic service as section 6 says |
 | 8 | `IndexError: list index out of range` from `lesson_9_2_evaluate.py` or `my_four_ways.py` | The index is empty, or you gave `my_four_ways.py` no question in quotes |
 | 9 | `TypeError: 'NoneType' object is not subscriptable` from `ground` | You left out `--question`. Without it, the script looks for a question that your scores don't name |
 | 10 | `FileNotFoundError` with `embeddings_cache.json` from `copy` | Run section 3 first, in the root of your fork |

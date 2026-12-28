@@ -83,19 +83,19 @@ You need your fork with the Nexa Air data in `Datasets/` (Lesson 1.5), and this 
 **Your results of Modules 7 to 9.** Most of the work is done: this project joins it. The starter looks for these files in the root of your
 fork, where the labs saved them:
 
-| # | File | What it holds | Written by, in `notebooks/` | Lab |
+| # | File | What it holds | Written by | Lab |
 |---|---|---|---|---|
-| 1 | `photos.json` | What your analyzer said about the 120 bag photos | `lesson_7_5_cu_analyze.py photos` | 7.5 |
-| 2 | `shields.json` | Prompt Shields on the 33 policy-test pictures | `lesson_7_6_visual_safety.py shields` | 7.6 |
-| 3 | `run_transcripts.json` | The 40 calls as text, speaker by speaker | `lesson_8_6_audio_reasoning.py transcribe` | 8.6 |
-| 4 | `run_translate.json` | The calls that aren't in English, in English | `lesson_8_6_audio_reasoning.py translate` | 8.6 |
-| 5 | `forms_run.json` | The fields of all 240 claim forms | `lesson_9_5_extract.py forms` | 9.5 |
-| 6 | `receipts_run.json` | The fields of all 300 receipts | `lesson_9_5_extract.py receipts` | 9.5 |
+| 1 | `photos.json` | What your analyzer said about the 120 bag photos | `python notebooks/lesson_7_5_cu_analyze.py photos --save photos.json` | 7.5 |
+| 2 | `shields.json` | Prompt Shields on the 33 policy-test pictures | `python notebooks/lesson_7_6_visual_safety.py shields --save shields.json` | 7.6 |
+| 3 | `run_transcripts.json` | The 40 calls as text, speaker by speaker | `python notebooks/lesson_8_6_audio_reasoning.py transcribe --save run_transcripts.json` | 8.6 |
+| 4 | `run_translate.json` | The calls that aren't in English, in English | `python notebooks/lesson_8_6_audio_reasoning.py translate run_transcripts.json --save run_translate.json` | 8.6 |
+| 5 | `forms_run.json` | The fields of all 240 claim forms | `python notebooks/lesson_9_5_extract.py forms --save forms_run.json` | 9.5 |
+| 6 | `receipts_run.json` | The fields of all 300 receipts | `python notebooks/lesson_9_5_extract.py receipts --save receipts_run.json` | 9.5 |
 
 The full text of the forms is in `.cu_cache/l95_claim_form`, from the same command as `forms_run.json`. If this folder, file 5 or file 6 is missing, run
 `python notebooks/lesson_9_5_saved_results.py fill` before the command in the table, or every file goes to Azure. If a file is missing, go back to its
-lab: the command alone isn't always enough, because some of them need the analyzers of that lab. Did you give a file another name? Change it
-in `RESULTS`, near the top of the starter.
+lab: the command alone isn't always enough, because some of them need the analyzers of that lab or a file from an earlier step. `shields` needs
+`read.json`, and `translate` needs `run_transcripts.json`. Did you give a file another name? Change it in `RESULTS`, near the top of the starter.
 
 **What this project costs.** Only three small steps call Azure:
 
@@ -136,9 +136,13 @@ Then deploy the mini. Step 4 needs it, and 10 units are enough:
 az cognitiveservices account deployment create -g rg-ai103-lab -n <name> --deployment-name gpt-5.4-mini --model-name gpt-5.4-mini --model-version 2026-03-17 --model-format OpenAI --sku-name DataZoneStandard --sku-capacity 10
 ```
 
-Set the endpoint variable in this terminal window. If you skipped setup, `az cognitiveservices account list -g rg-ai103-lab --query
-"[].name" --output tsv` prints your `<name>`, and your endpoint is
-`https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`:
+Set the endpoint variable in this terminal window. If you skipped setup, this command prints your `<name>`:
+
+```bash
+az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv
+```
+
+Your endpoint is `https://<name>.services.ai.azure.com/api/projects/nexa-air-lab`. Set it:
 
 **Windows**
 
@@ -432,7 +436,7 @@ Wait for the last line, `nothing left from the labs`. Your code, your saved resu
 |---|---|---|
 | 1 | `Step ... isn't written yet` | That's the starter. Write the parts marked `TODO` for that step |
 | 2 | `... isn't in the root of your fork`, or `... has no form of ...` | A saved result of Modules 7 to 9 is missing. Section 3 names its lab, and what to run first for Lab 9.5 |
-| 3 | `... isn't in your fork yet` | A script of an earlier lab is missing. Sync your fork, as in section 3 |
+| 3 | `... isn't in your fork yet` | A script of an earlier lab is missing. Never had it? Sync your fork, as in section 3. Renamed or deleted it on your computer? Run `git restore` with its path, in the root of your fork |
 | 4 | `... isn't there yet. Run this step with --azure` | Nothing is saved for this step so far. Run it with `--azure --limit 2` first |
 | 5 | `FOUNDRY_PROJECT_ENDPOINT isn't set` | A new terminal window doesn't know it. Set it again, as in section 3 |
 | 6 | `Azure answered 401` or `403`, or in step 4 an error with code 401 or 403 | Run `az login` again. If setup is only minutes old, wait up to ten minutes for your role |

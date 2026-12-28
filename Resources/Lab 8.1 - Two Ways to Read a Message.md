@@ -110,7 +110,7 @@ My guess: ________________________________________________________________
 python notebooks/lesson_8_1_extract_messages.py mix
 ```
 
-This reads all 24,000 messages of the year, and calls nothing in Azure. Your shares must be the same as ours, because the data is the same.
+This reads all 24,000 messages in our 2026 sample, and calls nothing in Azure. Your shares must be the same as ours, because the data is the same.
 
 | # | Topic | Share |
 |---|---|---|

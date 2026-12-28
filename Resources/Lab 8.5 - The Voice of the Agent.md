@@ -11,7 +11,7 @@
 
 The VP Customer Service wants the storm week's calls in writing, with the airline's own terms right. Transcribe ten calls twice, without and
 with the VP's list of terms, and measure what the list changed. Then give the disruption agent a voice, and run one turn of a phone call with
-it. This lab costs about twelve cents, and it needs no model deployment.
+it. This lab costs about 15 to 20 cents, with the portal steps and three Voice Live turns, and it needs no model deployment.
 
 | # | Section | Lesson |
 |---|---|---|
@@ -95,7 +95,9 @@ export FOUNDRY_PROJECT_ENDPOINT="<projectEndpoint>"
 |---|---|---|---|
 | 1 | Fast transcription | 0.36 for an hour of audio | 9.2 cents, for 7.7 minutes twice |
 | 2 | Text to speech, neural voice | 15.00 for a million characters | Half a cent |
-| 3 | Voice Live, Standard, with Azure speech in and out | At most 0.026 in and 0.048 out for a thousand tokens | One to three cents a turn |
+| 3 | Voice Live, Standard, with Azure speech in and out | At most 0.026 in and 0.048 out for a thousand tokens | One to three cents a turn, and section 5 runs three |
+
+The portal steps in sections 2 and 4 add about two cents.
 
 You pay again whenever you run one of these commands. Nothing costs money while it's idle.
 
@@ -275,14 +277,18 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 | # | What you see | What to do |
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See section 8 of Lab 4.1. If the name is `azure.ai.voicelive`, run the `pip install` line of section 1 |
-| 2 | `FileNotFoundError` with `lesson_8_1_extract_messages.py` in the path | The script of Lab 8.1 is missing. Sync your fork, then `git pull` (section 1) |
+| 2 | `FileNotFoundError` with `lesson_8_1_extract_messages.py` in the path | The script of Lab 8.1 is missing, or it has another name. Never had it? Click **Sync fork**, then **Update branch** on GitHub, and run `git pull`. Renamed or deleted it on your computer? Run the first command under this table, in the root of your fork |
 | 3 | `FileNotFoundError` with `Datasets/media/calls` in the path | The calls are missing. Run `python generate_data.py --extras-only` in the root of your fork |
 | 4 | `FileNotFoundError` with `run_transcribe.json` or `run_transcribe_phrases.json` | Run both commands of section 2 first. If `notebooks` is in the path, your command needs `--transcripts` and `--phrase-run`, as printed |
 | 5 | `FileNotFoundError` with `ffmpeg`, or `The system cannot find the file specified` | ffmpeg isn't installed, or this terminal was open before you installed it. Open a new one |
 | 6 | `HTTPError: 401` or `HTTPError: 403` | Your role isn't active yet. Wait up to ten minutes after setup, then run the command again |
-| 7 | Only `voice` stops with code 401 or 403 | **Foundry User** was enough for us on December 24. If it still isn't for you ten minutes after setup: Microsoft's page on Voice Live names a second role, **Cognitive Services User**. The command under this table gives it to you. Then wait up to ten minutes again |
+| 7 | Only `voice` stops with code 401 or 403 | **Foundry User** was enough for us on December 24. If it still isn't for you ten minutes after setup: Microsoft's page on Voice Live names a second role, **Cognitive Services User**. The second command under this table gives it to you. Then wait up to ten minutes again |
 | 8 | `CERTIFICATE_VERIFY_FAILED` | The script brings its own certificates, unless `SSL_CERT_FILE` is already set in your terminal. Open a new terminal without it |
 | 9 | Setup or cleanup stops with an error | See section 8 of the Setup Guide |
+
+```bash
+git restore notebooks/lesson_8_1_extract_messages.py
+```
 
 ```bash
 az role assignment create --assignee "$(az ad signed-in-user show --query id --output tsv)" --role "Cognitive Services User" --scope "$(az cognitiveservices account show -g rg-ai103-lab -n <name> --query id --output tsv)"

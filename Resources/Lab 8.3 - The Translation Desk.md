@@ -102,7 +102,7 @@ Every command in this lab is one line. If you're reading the PDF, copy the long 
 
 ## 2. Count the languages
 
-How big is the job? This reads all 24,000 messages of the year, and calls nothing in Azure:
+How big is the job? This reads all 24,000 messages in our 2026 sample, and calls nothing in Azure:
 
 ```bash
 python notebooks/lesson_8_3_translate_messages.py languages
@@ -334,7 +334,7 @@ It takes a few minutes. Wait for the last line, `nothing left from the labs`.
 |---|---|---|
 | 1 | `No module named`, `can't open file`, `No CSV files in`, `Connection error`, a sign-in error, or `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | See rows 1 to 5 of section 8 in Lab 4.1 |
 | 2 | An error with code 401, 403, 404 or 429, or `TypeError: 'NoneType' object is not subscriptable` | See rows 2 to 5 of section 8 in Lab 8.1 |
-| 3 | `FileNotFoundError` with `lesson_8_1_extract_messages.py` | The script of Lab 8.1 is missing, or it has another name. **Sync fork** brings it back |
+| 3 | `FileNotFoundError` with `lesson_8_1_extract_messages.py` | The script of Lab 8.1 is missing, or it has another name. Never had it? Sync your fork, as in section 1. Renamed or deleted it? Run `git restore notebooks/<script>.py`, with the name from the error |
 | 4 | `inbound` or `outbound` stops with `HTTPError: 400` | Translator can't find your mini. Check that the deployment is called `gpt-5.4-mini`. If it's new, wait five minutes |
 | 5 | The script stands still for minutes, then `RuntimeError: Translator kept failing` | Your mini turned too many requests away. The end of the message says why. Check that it has a capacity of 50, and that nothing else is using it |
 | 6 | `FileNotFoundError` with a file that starts with `run_` | You ran a step without `--save`, or you aren't in the root of your fork |
