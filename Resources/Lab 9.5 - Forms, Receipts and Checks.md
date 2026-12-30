@@ -187,8 +187,8 @@ Now a page with a table and checkboxes, in Content Understanding Studio. It's a 
 2. On the Studio's home page, open the prebuilt analyzers, and choose read, `prebuilt-read`. Switch **Auto run** off
    first, and choose the version `2025-11-01`. A sample is already there. Upload `Datasets/samples/itemized-claim-sheet.pdf` instead, and run
    it. This page and the next one cost less than a cent together.
-3. Go back, choose layout, `prebuilt-layout`, and run it on the same sheet. The page starts anew: Auto run off, the version `2025-11-01`, and
-   the sheet uploaded once more.
+3. Go back, and choose layout, `prebuilt-layout`. The page starts anew: switch **Auto run** off again, choose the version `2025-11-01`, upload
+   the same sheet once more, and run it.
 
 | # | Look at | Read | Layout |
 |---|---|---|---|
