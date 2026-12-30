@@ -174,8 +174,7 @@ What would happen if the first try had gone through, but its answer was lost? __
    Which roles can create a prompt agent in Microsoft Foundry?
    ```
 
-4. It stops, and asks before it calls its tool. This time, say no. Do you see no button for that? Then leave the request open, and start a
-   new chat.
+4. It stops, and asks before it calls its tool. This time, click **Deny**. It may ask a second time. Then click **Deny** again.
 
 What does the agent do without its tool? ________________________________________________
 

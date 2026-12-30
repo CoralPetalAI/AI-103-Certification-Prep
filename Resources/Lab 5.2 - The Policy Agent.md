@@ -102,9 +102,11 @@ Every command in this lab is one line. If you're reading the PDF, copy the long 
 1. Open [ai.azure.com](https://ai.azure.com) and your project `nexa-air-lab`. On its home page, click **Agents**, then
    `nexa-disruption-agent`. Isn't it there anymore? Then make it again first: section 4 of Lab 5.1, up to its second heading, **With the
    script**.
-2. Under **Tools**, click **Add**, then **File search**. Then click **Upload files**.
-3. Under **Attach files**, pick these eleven files from `Datasets/documents/policy` in your fork. Leave out `help-center-faq-2025.html`,
-   because it's old, and the folder `fare-policy-2027-05`. Then click **Attach**:
+2. Under **Tools**, click **Upload files**, the button beside **Add**. The window **Attach files** opens. Leave **Index option** on
+   **Create a new index**. The portal makes a vector store for it, and **Vector index name** is that store's name. Write it down now,
+   because you look for it again in section 5: ________________________________.
+3. Click **browse for files**, and pick these eleven files from `Datasets/documents/policy` in your fork. Leave out
+   `help-center-faq-2025.html`, because it's old, and the folder `fare-policy-2027-05`:
 
    | # | File | # | File |
    |---|---|---|---|
@@ -115,9 +117,9 @@ Every command in this lab is one line. If you're reading the PDF, copy the long 
    | 5 | `fare-brands-guide.html` | 11 | `special-assistance-guide.html` |
    | 6 | `nexamiles-guide.html` | | |
 
-4. The portal puts them into a new vector store. Write its name down, because you look for it again in section 5. It's called
-   ________________________________.
-5. Wait until the files are ready, and click **Save**.
+4. They go up at once. Wait until each one shows **Success**. The list shows only ten at a time, so the last one is on its second page.
+   Then click **Attach**.
+5. **File search** is now under **Tools**. Click **Save**.
 6. At the top right of the chat, open **Metrics**, and clear every evaluator. They're on by default, and their scores cost
    tokens.
 7. Send this message:
@@ -267,12 +269,19 @@ command of section 2.
 
 The script deletes only its own store. The other one is still there:
 
-1. On the home page of your project, click **Data**, further down in the menu, then the tab **Vector stores**.
-2. Find the store whose name you wrote down in section 2, and delete it there. Its eleven pages are on the tab **Files**. Delete them,
-   too.
-3. Do you see no way to delete them on these pages? Then leave them. The cleanup in section 6 deletes them with the whole lab, and until
-   then they cost nothing, because the first gigabyte is free.
-4. Go back to **Vector stores**. If both are deleted, and no other lab has a store, the list is empty now.
+1. On the home page of your project, click **Data**, further down in the menu, then the tab **Vector stores**. There's the store whose
+   name you wrote down in section 2.
+2. This command deletes it together with its eleven pages. Put the store's name in the place of `my_store`:
+
+   ```bash
+   python notebooks/lesson_5_2_policy_agent.py delete-store --name my_store
+   ```
+
+3. Load the page in the portal again. If both stores are deleted, and no other lab has one, the list is empty now.
+
+You can also delete a store in the portal. Point to its row, and click **Actions**, the three dots behind its name, then **Delete**. But
+its pages stay: they're on the tab **Datasets**, each under an ID and not under its file name. They cost nothing while they're under one
+gigabyte, and the cleanup in section 6 deletes them with the whole lab.
 
 ## 6. Clean up
 
