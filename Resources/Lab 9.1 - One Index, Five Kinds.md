@@ -86,8 +86,8 @@ Every command in this lab is one line. If you're reading the PDF, copy the long 
 
 ## 2. Upload the documents to your own container
 
-You need a storage account. If you still have the one from Lab 4.6, take it, and skip the first command. Storage names can't have a hyphen, so
-take your `<name>` without it, for example `ai103lab1234abcd`. That's `<your-storage>` from here on. If you skipped setup,
+You need a storage account. If you still have the one from Lab 4.6 or 7.5, take it, and skip the first command. Storage names can't have a hyphen,
+so take your `<name>` without it, for example `ai103lab1234abcd`. That's `<your-storage>` from here on. If you skipped setup,
 `az cognitiveservices account list -g rg-ai103-lab --query "[].name" --output tsv` prints your `<name>`.
 
 Create the account with its keys off, and give yourself the role that writes to it. The first command may warn that TLS1_0 and TLS1_1 are
