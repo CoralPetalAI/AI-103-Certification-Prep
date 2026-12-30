@@ -176,8 +176,8 @@ internet. Microsoft Learn has a public MCP server for its documentation. It's fr
    You help our own developers with questions about Microsoft Foundry. Always look the answer up in Microsoft Learn first, and name the page. Keep it short.
    ```
 
-5. Under **Tools**, click **Add**, then **Add a new tool**. Open the tab **Custom**, click **Model Context Protocol (MCP)**, then
-   **Create**.
+5. Under **Tools**, click **Add**, then **Add tools**. In the window **Select a tool**, open the tab **Custom**, click **Model Context
+   Protocol (MCP)**, then **Create**.
 6. Fill in the form, and click **Connect**:
 
    | # | Field | What to enter |
@@ -195,8 +195,8 @@ internet. Microsoft Learn has a public MCP server for its documentation. It's fr
    How do I delete a vector store in Foundry Agent Service?
    ```
 
-10. The agent stops, and asks you first. Read which tool it wants to call, and what it wants to send. Then click **Approve**. It may ask
-    more than once.
+10. The agent stops, and asks you first. Read which tool it wants to call, and what it wants to send. Then click **Approve**, and
+    **Approve once** in its menu. It may ask more than once.
 11. Which page does the answer name? Open it on Microsoft Learn, and check. If it names none, ask: `Which page is that from?`
 
 It asked for the tool ________________________________, with ________________________________.

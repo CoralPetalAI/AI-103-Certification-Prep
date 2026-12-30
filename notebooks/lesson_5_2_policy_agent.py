@@ -8,6 +8,7 @@ another terminal (`python -m nexa_air_api`):
     python notebooks/lesson_5_2_policy_agent.py build-store --save store.json
     python notebooks/lesson_5_2_policy_agent.py run --store store.json --save policy_run.json
     python notebooks/lesson_5_2_policy_agent.py delete-store --store store.json
+    python notebooks/lesson_5_2_policy_agent.py delete-store --name my_store
 
 build-store writes the eleven current help pages of the policy library as plain text, one Markdown file per page
 (the text a reader sees, cut by section as in Lesson 4.3; the 2025 FAQ stays out, as the policy assistant brief
@@ -15,7 +16,8 @@ says), and uploads them to one vector store; the service chunks, embeds and inde
 version of the Lesson 5.1 agent with a file search tool on that store and version two's instructions, then holds a
 three-turn chat (booking, a refund question, a choice) and a second chat in a new conversation. Keyless (Lesson
 4.1). Cost: about three cents of tokens on gpt-5.4-mini, plus file search's own charges (tool calls, and vector
-storage per GB per day): delete the store after the lab. It loads lesson_5_1_disruption_agent.py, agent_tools.py and
+storage per GB per day): delete the store after the lab. delete-store with --name deletes a store you made in the
+portal, and its pages with it. It loads lesson_5_1_disruption_agent.py, agent_tools.py and
 lesson_4_3_rag_app.py, and Lesson 5.3's script loads this file, so keep the names. Lab 5.2 in Resources/ walks you
 through it.
 """
@@ -94,6 +96,15 @@ def build_store(openai):
             "sections": sum(len(p) - 1 for p in pages.values()), "files": files}
 
 
+def named_store(openai, name):
+    """A store that was made in the portal, found by its name, with the pages in it."""
+    hits = [s for s in openai.vector_stores.list(limit=100) if s.name == name]
+    if len(hits) != 1:
+        raise SystemExit(f"{len(hits)} stores have the name {name}. Copy it from the tab Vector stores in the portal.")
+    pages = openai.vector_stores.files.list(vector_store_id=hits[0].id, limit=100)
+    return {"vector_store_id": hits[0].id, "name": name, "files": [{"file_id": f.id} for f in pages]}
+
+
 def run_turn(openai, conversation_id, text, api_tools, identity, api):
     """One traveler message: send it, run each function call the agent asks for, until it answers. File search runs
     in the service: its calls and the citations in the answer are recorded."""
@@ -135,6 +146,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("command", choices=["build-store", "run", "delete-store"])
     ap.add_argument("--store", default="store.json", help="the file build-store saved")
+    ap.add_argument("--name", help="delete-store: the name of a store you made in the portal")
     ap.add_argument("--deployment", default="gpt-5.4-mini")
     ap.add_argument("--api", default=agent_tools.API)
     ap.add_argument("--save")
@@ -146,8 +158,8 @@ def main():
                 result = build_store(openai)
             print(f"vector store {result['name']}: {result['file_counts']['completed']} files, {result['status']}")
         elif a.command == "delete-store":
-            store = json.loads(Path(a.store).read_text(encoding="utf-8"))
             with project.get_openai_client() as openai:
+                store = named_store(openai, a.name) if a.name else json.loads(Path(a.store).read_text(encoding="utf-8"))
                 for f in store["files"]:
                     openai.files.delete(f["file_id"])
                 openai.vector_stores.delete(store["vector_store_id"])
