@@ -184,9 +184,11 @@ Now a page with a table and checkboxes, in Content Understanding Studio. It's a 
 1. Open [contentunderstanding.ai.azure.com](https://contentunderstanding.ai.azure.com), and sign in. Isn't your lab's resource connected yet? Open
    the settings, click **+ Add resource**, choose it, and click **Next**. Leave the box **Enable autodeployment for required models if no defaults
    are available** empty, because you make your deployments yourself, and click **Save**.
-2. On the Studio's home page, open the prebuilt analyzers, and choose read, `prebuilt-read`. A sample is already there. Upload
-   `Datasets/samples/itemized-claim-sheet.pdf` instead, and run it. This page and the next one cost less than a cent together.
-3. Go back, choose layout, `prebuilt-layout`, and run it on the same sheet.
+2. On the Studio's home page, open the prebuilt analyzers, and choose read, `prebuilt-read`. Switch **Auto run** off
+   first, and choose the version `2025-11-01`. A sample is already there. Upload `Datasets/samples/itemized-claim-sheet.pdf` instead, and run
+   it. This page and the next one cost less than a cent together.
+3. Go back, choose layout, `prebuilt-layout`, and run it on the same sheet. The page starts anew: Auto run off, the version `2025-11-01`, and
+   the sheet uploaded once more.
 
 | # | Look at | Read | Layout |
 |---|---|---|---|

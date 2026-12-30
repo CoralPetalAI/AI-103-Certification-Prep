@@ -270,7 +270,7 @@ az monitor log-analytics workspace table list -g rg-ai103-lab --workspace-name <
    box that filters it. Do you see the same two times? ________
 3. Click the three dots at the end of its row, then **Manage table**.
 4. Look at the total retention. Which entry would keep your spans for seven years? ________________
-5. Click **Cancel**, so that nothing changes.
+5. Click **Cancel**, so that nothing changes. If you picked another time first, the browser asks whether your unsaved edits may go: click **OK**.
 
 This is the command that would keep your action spans for seven years. **Don't run it here:** the long-term storage is billed, and you delete your lab today anyway.
 

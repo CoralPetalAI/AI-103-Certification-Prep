@@ -140,8 +140,9 @@ First hide the personal data in one message yourself, for under a cent:
    Cancelaron mi vuelo Nexa Air 137 del 21/12 y me dieron uno dos días después. No me sirve, necesito llegar a Columbus antes. Reserva SHDCLQ. Mi número de pasaporte es ZZ7969211.
    ```
 
-3. In the configuration, choose Spanish as the language, and an API version without "preview" in its name. Leave every type on. As the policy
-   type, take the entity mask: it puts the type in place of the text.
+3. In the configuration, choose Spanish as the language, and an API version without "preview" in its name. Leave every type on. Under
+   **Redaction policies**, choose **Entity Mask**. The portal shows stars, with the type under them. In your script's result, the type stands in
+   the text itself.
 4. Click **Detect**. What's hidden, besides the passport number? ________________________________
 
 5. Now choose only the five types that Nexa Air needs: email address, phone number, date of birth, credit card number, and the US and UK

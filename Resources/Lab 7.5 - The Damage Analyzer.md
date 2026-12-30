@@ -134,7 +134,8 @@ In sections 3 and 4, you also try one photo by hand. For that, connect your reso
    Studio deploys what it needs to your resource. You pay for such a model only when it's used, and it goes with the lab's resource when you
    clean up.
 
-Does the page show a version of the service, and let you choose? Then take `2025-11-01`, the released one.
+On every page of a prebuilt analyzer, do two things first: switch **Auto run** off, and choose `2025-11-01 (General availability)` in the
+list **Version**. The page starts with a preview version, and with Auto run on, it runs every file as soon as it's uploaded.
 
 ## 3. Try the prebuilt analyzer
 
@@ -148,8 +149,8 @@ Damaged, I say: ________________________________________________
 Now one of them in the Studio, for under a cent:
 
 1. On the Studio's home page, open the prebuilt analyzers, and choose image search, `prebuilt-imageSearch`. It describes a picture in words, so
-   a search can find it.
-2. Upload `BAG-004.jpg`, and run it. You get one paragraph.
+   a search can find it. Click **Try it** on its card. Switch **Auto run** off, and choose the version `2025-11-01`.
+2. Upload `BAG-004.jpg`, and click **Run analysis**. You get one paragraph.
 3. Which question of the baggage team does it answer? Which one doesn't it?
 
    My answer: ________________________________________________________________
@@ -179,15 +180,18 @@ My answer: ________________________________________________________________
 First build it by hand, for one bag. Each run costs under a cent:
 
 1. On the Studio's home page, click **Create project**, and choose **Extract content and fields with a custom schema**. Give the project a
-   name, for example `bag-by-hand`, and create it.
-2. Upload `BAG-004.jpg` again. The Studio may suggest a template or fields. You don't need them: add the five fields of `PHOTO`, with the names,
-   types, methods and descriptions of the script, and save them.
+   name, for example `bag-by-hand`, and create it. The form also wants a storage account and a container for the project's files. Look at what it
+   has filled in: choose your lab's storage account, and a container of its own, for example `bag-by-hand`.
+2. Upload `BAG-004.jpg` again, choose the template **Image Analysis**, and click **Save**. It's empty, and that's fine. Click **Add new field**
+   for each of the five fields of `PHOTO`, with the names, types, methods and descriptions of the script. For the method **Classify**, click the
+   tag beside it, and type the choices. In the Studio, write the choices with underscores: letters, digits and underscores only, for example
+   `garment_bag`. Then click **Save**.
 3. Click **Run analysis**. Now you get five answers instead of a paragraph. Check them against the photo.
 4. Change one description, and run it again. What changes?
 
    My answer: ________________________________________________________________
 
-5. Delete the project when you're done.
+5. Delete the project when you're done. Its container stays in your storage account: delete that, too.
 
 ### All the photos with the script
 

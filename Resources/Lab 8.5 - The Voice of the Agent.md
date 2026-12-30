@@ -114,10 +114,10 @@ My guess: ________________________________________________________________
 First transcribe one call yourself, for about a cent and a half:
 
 1. On your project's home page in the [Foundry portal](https://ai.azure.com), click **Services**, then **Speech**, then **Speech to text**.
-2. Upload `Datasets/media/calls/CALL-01.mp3`, and click **Start**.
+2. Upload `Datasets/media/calls/CALL-01.mp3`. The transcription starts by itself.
 3. Read the call under **Transcript**. Find the booking reference. Is it written as six characters? ________
-4. Open **JSON**: that's what your app would get. Then open **Code**, and compare it with `fast_transcribe` in the script. Is it the same
-   service? ________
+4. Open **JSON**: that's what your app would get. Then open **Call service**, and compare the code there with `fast_transcribe` in the script. Is
+   it the same service? ________
 
 ### All ten with the script
 
@@ -193,7 +193,8 @@ My answer: ________________________________________________________________
 
 Trying a voice costs under a cent:
 
-1. On your project's home page in the [Foundry portal](https://ai.azure.com), click **Services**, then **Speech**, then **Text to speech**.
+1. On your project's home page in the [Foundry portal](https://ai.azure.com), click **Services**, then **Speech**, then **Text to speech**. Then
+   open the tab **Playground**.
 2. Paste the agent's reply, the one in `REPLY`:
 
    ```text

@@ -132,7 +132,7 @@ First make one picture yourself, for about three cents:
 5. Paste in the prompt, and send it. Is it a white aircraft at a snowy gate? Is there a word or a logo in the picture that you didn't ask
    for?
 6. Near the top of the page, click the button that shows the code. Microsoft's page calls it **View code**. In the mini's playground, it's
-   **Continue in code**. Find your deployment, your prompt and your settings in it.
+   **Continue in code**. Find your deployment in it. The prompt and the size are only examples: put in your own.
 
 ### With the script
 
