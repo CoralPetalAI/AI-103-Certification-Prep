@@ -27,8 +27,9 @@ bags and six clips, and find out where they're wrong. The whole lab costs about 
 > [!NOTE]
 > We ran the prebuilt analyzer on December 19, 2026, and the photos and clips on December 20, on a Mac, in a project of our own. The numbers
 > under "ours" come from those runs. On December 26, we ran the photos twice more: 41 damaged with the old description, 43
-> with the new one in section 5. We also cropped the clip in two ways, and the fall was found in one of them. We tried the commands on a Mac
-> only, not on Windows or Linux.
+> with the new one in section 5. We also cropped the clip in two ways, and the fall was found in one of them. On December 30, we made a
+> project like the one in section 4, with a new storage account, one field and one photo. We tried the commands on a Mac only, not on Windows
+> or Linux.
 
 ## 1. Before you start
 
@@ -98,6 +99,7 @@ for [Content Understanding](https://azure.microsoft.com/pricing/details/content-
 | 1 | Contextualization, the service's own charge | $1 for a million tokens | 1,000 tokens a photo |
 | 2 | Reading a video | $1 an hour | 4.5 minutes for all six clips |
 | 3 | The mini on Data Zone Standard | $0.825 for a million tokens in, $4.95 out | about 600 tokens a photo |
+| 4 | A storage account with one photo in it, section 4 | About 2 cents a month for a whole GB | Far less than a cent |
 
 Every command in this lab is one line. If you're reading the PDF, copy the long ones, and the code of section 5, from
 `Resources/Lab 7.5 - The Damage Analyzer.md` in your fork.
@@ -177,21 +179,41 @@ My answer: ________________________________________________________________
 
 ### The same fields in the Studio
 
-First build it by hand, for one bag. Each run costs under a cent:
+First build it by hand, for one bag. Each run costs under a cent.
 
-1. On the Studio's home page, click **Create project**, and choose **Extract content and fields with a custom schema**. Give the project a
-   name, for example `bag-by-hand`, and create it. The form also wants a storage account and a container for the project's files. Look at what it
-   has filled in: choose your lab's storage account, and a container of its own, for example `bag-by-hand`.
-2. Upload `BAG-004.jpg` again, choose the template **Image Analysis**, and click **Save**. It's empty, and that's fine. Click **Add new field**
+The Studio keeps a project's files in a storage account, Azure's place for files. Inside it, the files lie in containers, which are like
+folders. Do you still have the storage account of Lab 4.6? Then take it, and skip this command. If not, make one now. Its name needs 3 to 24
+small letters and digits, no hyphen, and nobody else in Azure may have it. So take your `<name>` without the hyphen, for example
+`ai103lab1234abcd`. That's `<your-storage>` from here on. The command is the same on Windows, Mac and Linux. It took us half a minute, and it
+may warn that TLS1_0 and TLS1_1 are retired. Yours asks for TLS1_2, so that's fine:
+
+```bash
+az storage account create -g rg-ai103-lab -n <your-storage> -l eastus2 --sku Standard_LRS --kind StorageV2 --min-tls-version TLS1_2 --allow-blob-public-access false --allow-shared-key-access false --tags program=AI-103 purpose=lab
+```
+
+Its keys are off, so only a role opens it. You don't have to give one: when you create the project, the Studio gives your lab's resource the
+role **Storage Blob Data Contributor** on this account. With it, the resource can write your photo into the container, and read it again.
+
+Now go to the Studio:
+
+1. On the Studio's home page, click **Create a custom analyzer**. The form **Create a new project** opens. Give the project a name, for example
+   `bag-by-hand`, and leave **Extract content and field with custom schema** chosen.
+2. Further down, open **Advanced settings** if it's closed. The Studio has already filled it in, maybe with another storage account of yours.
+   Choose the resource group `rg-ai103-lab`, then your storage account. Click **Create a new container**, type `bag-by-hand`, and click **OK**.
+   Under **Chat completion model**, choose `gpt-5.4-mini`.
+3. Read your choices once more, and click **Create**. You see **Creating project...** for about two minutes, because the new role needs time to
+   work. Does it stop with an error? Wait a few minutes, and click **Create** again.
+4. Upload `BAG-004.jpg` again, choose the template **Image Analysis**, and click **Save**. It's empty, and that's fine. Click **Add new field**
    for each of the five fields of `PHOTO`, with the names, types, methods and descriptions of the script. For the method **Classify**, click the
    tag beside it, and type the choices. In the Studio, write the choices with underscores: letters, digits and underscores only, for example
    `garment_bag`. Then click **Save**.
-3. Click **Run analysis**. Now you get five answers instead of a paragraph. Check them against the photo.
-4. Change one description, and run it again. What changes?
+5. Click **Run analysis**. Now you get five answers instead of a paragraph. Check them against the photo.
+6. Change one description, and run it again. What changes?
 
    My answer: ________________________________________________________________
 
-5. Delete the project when you're done. Its container stays in your storage account: delete that, too.
+7. Delete the project when you're done. Its container stays in your storage account, with the photo in it. That's fine: it costs next to
+   nothing, and it goes with everything else when you clean up.
 
 ### All the photos with the script
 
@@ -350,10 +372,11 @@ python notebooks/lesson_7_5_cu_analyze.py delete
 
 It prints a line for each one: `204` means that it's gone. One that was never there gives `204`, too.
 
-Are you doing Lab 7.6 today? Then keep the lab and its mini, which costs nothing while it's idle. Clean up at the end of the last lab you do.
+Are you doing Lab 7.6 today? Then keep the lab, its storage account and its mini. The mini costs nothing while it's idle, and the storage
+account far less than a cent. Clean up at the end of the last lab you do.
 
-Otherwise clean up now. Cleanup deletes the whole group `rg-ai103-lab` without asking, and takes a few minutes. Your script and your
-saved runs stay on your computer. Wait for the last line, `nothing left from the labs`:
+Otherwise clean up now. Cleanup deletes the whole group `rg-ai103-lab` without asking, with your storage account and the files in it, and takes
+a few minutes. Your script and your saved runs stay on your computer. Wait for the last line, `nothing left from the labs`:
 
 ```bash
 python labs/lab_env.py cleanup
@@ -375,6 +398,8 @@ python labs/lab_env.py cleanup
 | 10 | `FileNotFoundError` from `crop`, or `ffmpeg` isn't found | ffmpeg isn't installed, or your terminal window is older than the installation. See section 1 |
 | 11 | `CalledProcessError` from `crop` | The box is wider than 1,280 or higher than 720, or it isn't four numbers with colons |
 | 12 | Setup, the mini's deployment or cleanup stops with an error | See section 8 of the Setup Guide, and rows 1 to 3 of section 7 in Lab 2.2 |
+| 13 | The Studio's form says `No supported storage accounts found` | The resource group in the form has no storage account. Choose `rg-ai103-lab`. Still the same? Then create the account first, see section 4 |
+| 14 | **Creating project...** ends with an error | The role that the Studio has given your lab's resource doesn't work yet. Wait a few minutes, and click **Create** again |
 
 Still stuck? Ask the Petal Agent on your dashboard, or book a one-to-one session with your instructor.
 
