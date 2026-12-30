@@ -309,7 +309,8 @@ My answer: ________________________________________________________________
 ## 9. Foundry's model router
 
 The router of section 2 is your own code. Foundry has one, too: a trained model that picks one model from a pool for each message. You
-deploy it in the portal, ask it twice by hand, then send it all twenty messages. The rest of this lab works without this section.
+deploy it in the portal, try it by hand, send it all twenty messages by script, then see in the portal who answered. The rest of this lab works
+without this section.
 
 We ran the script's part on December 23, 2026, for less than seven cents. The steps in the portal weren't part of that run. They follow
 Microsoft's page [Get started with model router](https://learn.microsoft.com/azure/foundry/openai/how-to/model-router).
@@ -320,7 +321,7 @@ Microsoft's page [Get started with model router](https://learn.microsoft.com/azu
    project `nexa-air-lab`. You're on its home page.
 2. In the menu, click **Catalog**, then the tab **Models**.
 3. Search for `model-router`, and open its page.
-4. Click **Deploy**, then **Custom settings**.
+4. Click **Custom deploy**. On the pages of other models, the same form opens with **Deploy**, then **Custom settings**.
 5. Fill in the form. The fields may stand in another order:
 
    | # | Field | What to enter |
@@ -352,8 +353,10 @@ Microsoft's page [Get started with model router](https://learn.microsoft.com/azu
    Can I get an invoice with my company's name for booking CRRW48?
    ```
 
-   With the answer, the page names the model that gave it. Which one?
-10. Start a new chat with the small bubble at the top right of the chat, and send a second message:
+   With the answer, the page names the model that gave it. Which one? Does the page answer with **We couldn't verify whether this model
+   requires a safety identifier**? Then the playground can't check the router right now. Your deployment works: skip step 10, and go on with
+   the script.
+10. If you got an answer, start a new chat with the small bubble at the top right of the chat, and send a second message:
 
     ```text
     I booked two seats together for me and my daughter and now we're in different rows. She's eight. Booking JTUVNL.
@@ -376,6 +379,10 @@ It prints each message's ID and the model that answered:
 | 1 | GPT-5.6 Luna | 18 | ________________ |
 | 2 | GPT-5.4 nano | 2 | ________________ |
 | 3 | Another one | 0 | ________________ |
+
+Now look in the portal. In the menu, click **Models**, then `model-router`, then the tab **Monitor**. Scroll down to **Requests by model**:
+you see each model that answered, and its share. The page can lag a few minutes. It counts all your requests, tries by hand and repeated
+tries too, so its shares can differ a little from the table.
 
 What does this run tell you about your own traffic, and what doesn't it?
 

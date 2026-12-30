@@ -128,9 +128,10 @@ East US 2 in Azure's public price list
 1. Open [contentunderstanding.ai.azure.com](https://contentunderstanding.ai.azure.com), and sign in. Isn't your lab's resource connected yet? Open
    the settings, click **+ Add resource**, choose it, and click **Next**. Leave the box **Enable autodeployment for required models if no defaults
    are available** empty, because you make your deployments yourself, and click **Save**.
-2. On the Studio's home page, open the prebuilt analyzers, and choose document search, `prebuilt-documentSearch`. A sample is already there.
-   Upload `Datasets/documents/policy/baggage-policy.pdf` instead, and run it. Three pages cost a few cents at most.
-3. Find "Carry-on bags". How do you see now that it's a heading? ________________________________
+2. On the Studio's home page, open the prebuilt analyzers, and choose document search, `prebuilt-documentSearch`. Switch
+   **Auto run** off first, and choose the version `2025-11-01`. A sample is already there. Upload
+   `Datasets/documents/policy/baggage-policy.pdf` instead, and run it. Three pages cost a few cents at most.
+3. Open the tab **Markdown**, and find "Carry-on bags". How do you see now that it's a heading? ________________________________
 4. Read the summary. What does it leave out that a traveler would ask for? ________________________________
 
 ### With the script
